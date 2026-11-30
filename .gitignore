@@ -3,12 +3,10 @@ __pycache__/
 *.py[cod]
 .venv/
 .env
-models/*.joblib
-models/*.sav
 containerlab/logs/*.json
 containerlab/logs/*.log
 
 
-dataset/*
+dataset/**
+!dataset/**/
 !dataset/**/.gitkeep
-!dataset/.gitkeep
