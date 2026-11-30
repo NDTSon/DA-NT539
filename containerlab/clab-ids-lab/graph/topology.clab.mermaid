@@ -1,0 +1,16 @@
+---
+title: ids-lab
+---
+graph TD
+  sw-dmz---ai-api1
+  sw-dmz---nt101-web
+  ids1---sw-ids-mgmt
+  sw-ids-mgmt---ids-admin
+  client1---sw-users
+  sw-users---fw1
+  fw1---sw-dmz
+  sw-dmz---nt101-tls
+  attacker1---sw-wan
+  sw-wan---fw1
+  fw1---ids1
+  sw-dmz---web1

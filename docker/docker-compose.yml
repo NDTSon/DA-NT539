@@ -1,0 +1,140 @@
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    networks:
+      - servers
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1/ >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: networklab
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: lab
+    ports:
+      - "5432:5432"
+    networks:
+      - servers
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d networklab"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  router1:
+    image: alpine:3.20
+    command: ["/bin/sh", "-c", "apk add --no-cache iproute2 iputils && sleep infinity"]
+    cap_add:
+      - NET_ADMIN
+    networks:
+      management:
+        ipv4_address: 172.30.10.10
+      servers:
+        ipv4_address: 172.30.20.10
+
+  switch1:
+    image: alpine:3.20
+    command: ["/bin/sh", "-c", "apk add --no-cache iproute2 iputils && sleep infinity"]
+    cap_add:
+      - NET_ADMIN
+    networks:
+      management:
+        ipv4_address: 172.30.10.21
+      servers:
+        ipv4_address: 172.30.20.21
+
+  switch2:
+    image: alpine:3.20
+    command: ["/bin/sh", "-c", "apk add --no-cache iproute2 iputils && sleep infinity"]
+    cap_add:
+      - NET_ADMIN
+    networks:
+      servers:
+        ipv4_address: 172.30.20.22
+
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    networks:
+      ids-dashboard:
+      servers:
+
+  grafana:
+    image: grafana/grafana:11.5.1
+    environment:
+      GF_SECURITY_ADMIN_USER: lab
+      GF_SECURITY_ADMIN_PASSWORD: lab
+      GF_SERVER_DOMAIN: grafana
+      GF_SERVER_ROOT_URL: http://grafana:3000/
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    networks:
+      - ids-dashboard
+
+  ai-ids:
+    build:
+      context: ..
+      dockerfile: containerlab/ai-ids.Dockerfile
+    ports:
+      - "127.0.0.1:9101:9101"
+    environment:
+      EVE_LOG_PATH: /var/log/suricata/eve.json
+      DATASET_DIR: /dataset/IDS
+      MODEL_PATH: /models/cicids2017_multiclass_v2.joblib
+      ATTACK_THRESHOLD: "0.75"
+      POLL_INTERVAL_SECONDS: "0.5"
+    volumes:
+      - ../containerlab/logs:/var/log/suricata:ro
+      - ../dataset/IDS:/dataset/IDS:ro
+      - ai_ids_model:/models
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9101/healthz', timeout=2).read()"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 3m
+    networks:
+      - servers
+
+networks:
+  management:
+    name: netlab-management
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.10.0/24
+  servers:
+    name: netlab-servers
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.20.0/24
+  ids-dashboard:
+    name: ids-dashboard
+    driver: bridge
+    internal: true
+
+volumes:
+  prometheus_data:
+  grafana_data:
+  ai_ids_model:

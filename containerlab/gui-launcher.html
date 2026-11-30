@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Containerlab node desktops</title>
+    <style>
+      body {
+        background: #0b1220;
+        color: #e5e7eb;
+        font: 16px/1.5 system-ui, sans-serif;
+        margin: 0;
+        padding: 32px;
+      }
+      main {
+        margin: 0 auto;
+        max-width: 760px;
+      }
+      svg {
+        background: #101a2b;
+        border: 1px solid #334155;
+        border-radius: 12px;
+        margin: 20px 0;
+        max-width: 100%;
+      }
+      .link {
+        stroke: #64748b;
+        stroke-width: 3;
+      }
+      .node rect {
+        fill: #1e293b;
+        stroke: #64748b;
+        stroke-width: 2;
+      }
+      .node text {
+        fill: #e2e8f0;
+        font-family: system-ui, sans-serif;
+        text-anchor: middle;
+      }
+      .desktop-node rect {
+        fill: #123553;
+        stroke: #38bdf8;
+      }
+      .desktop-node:hover rect {
+        fill: #164e73;
+        stroke: #7dd3fc;
+      }
+      .cli-node:hover rect {
+        fill: #334155;
+        stroke: #7dd3fc;
+      }
+      .monitor-zone {
+        fill: #0f172a;
+        stroke: #334155;
+        stroke-width: 2;
+        stroke-dasharray: 8 6;
+      }
+      .monitor-link {
+        stroke: #38bdf8;
+        stroke-width: 2;
+        stroke-dasharray: 6 6;
+      }
+      .monitor-label {
+        fill: #7dd3fc;
+        font-family: system-ui, sans-serif;
+        font-size: 13px;
+      }
+      .service-node rect {
+        fill: #1e293b;
+        stroke: #38bdf8;
+      }
+      a {
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .node text {
+        pointer-events: none;
+      }
+      .legend {
+        color: #94a3b8;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Containerlab node desktops</h1>
+      <p>Bấm node xanh để mở desktop noVNC. Link node xám chỉ mở shell trong WSL Ubuntu-24.04 trên máy Windows này, không mở shell trên Linux server từ xa. Nếu lab chạy trên server, SSH vào server rồi chạy <code>docker exec -it clab-ids-lab-&lt;tên-node&gt; bash</code>. Để dùng link node xám với lab chạy cục bộ trong WSL, chạy <strong>Register-ContainerlabProtocol.cmd</strong> một lần rồi bấm node.</p>
+      <svg viewBox="0 0 1000 620" role="img" aria-label="Sơ đồ mạng Containerlab và vùng quản trị IDS riêng">
+        <line class="link" x1="185" y1="290" x2="285" y2="290"/>
+        <line class="link" x1="425" y1="290" x2="485" y2="290"/>
+        <line class="link" x1="625" y1="290" x2="685" y2="290"/>
+        <line class="link" x1="185" y1="105" x2="285" y2="145"/>
+        <line class="link" x1="425" y1="145" x2="515" y2="250"/>
+        <line class="link" x1="825" y1="290" x2="865" y2="115"/>
+        <line class="link" x1="825" y1="290" x2="865" y2="290"/>
+        <line class="link" x1="825" y1="290" x2="865" y2="405"/>
+        <line class="link" x1="755" y1="325" x2="755" y2="375"/>
+        <line class="link" x1="555" y1="330" x2="555" y2="385"/>
+        <line class="link" x1="555" y1="450" x2="345" y2="525"/>
+        <line class="monitor-link" x1="600" y1="450" x2="655" y2="525"/>
+        <text class="monitor-label" x="615" y="480">eve.json</text>
+
+        <a href="http://localhost:6081/vnc.html?autoconnect=true&amp;resize=scale" target="_blank" rel="noopener">
+          <g class="node desktop-node">
+            <rect x="35" y="255" width="150" height="70" rx="12"/>
+            <text x="110" y="285" font-size="18" font-weight="700">client1</text>
+            <text x="110" y="308" font-size="13">LAN · Open desktop</text>
+          </g>
+        </a>
+        <a href="http://localhost:6082/vnc.html?autoconnect=true&amp;resize=scale" target="_blank" rel="noopener">
+          <g class="node desktop-node">
+            <rect x="35" y="70" width="150" height="70" rx="12"/>
+            <text x="110" y="100" font-size="18" font-weight="700">attacker1</text>
+            <text x="110" y="123" font-size="13">WAN mô phỏng · Open</text>
+          </g>
+        </a>
+        <a href="clabnode://open/sw-users" title="Open sw-users PowerShell shell">
+        <g class="node cli-node">
+          <rect x="285" y="255" width="140" height="70" rx="12"/>
+          <text x="355" y="285" font-size="17" font-weight="700">sw-users</text>
+          <text x="355" y="308" font-size="13">Linux bridge</text>
+        </g>
+        </a>
+        <a href="clabnode://open/sw-wan" title="Open sw-wan PowerShell shell">
+        <g class="node cli-node">
+          <rect x="285" y="110" width="140" height="70" rx="12"/>
+          <text x="355" y="140" font-size="17" font-weight="700">sw-wan</text>
+          <text x="355" y="163" font-size="13">Linux bridge</text>
+        </g>
+        </a>
+        <a href="clabnode://open/fw1" title="Open fw1 PowerShell shell">
+        <g class="node cli-node">
+          <rect x="485" y="250" width="140" height="80" rx="12"/>
+          <text x="555" y="280" font-size="17" font-weight="700">fw1</text>
+          <text x="555" y="305" font-size="13">Firewall / router</text>
+        </g>
+        </a>
+        <a href="clabnode://open/ids1" title="Open ids1 PowerShell shell">
+        <g class="node cli-node">
+          <rect x="485" y="385" width="140" height="65" rx="12"/>
+          <text x="555" y="412" font-size="17" font-weight="700">ids1</text>
+          <text x="555" y="435" font-size="13">Suricata · CLI</text>
+        </g>
+        </a>
+        <a href="clabnode://open/sw-dmz" title="Open sw-dmz PowerShell shell">
+        <g class="node cli-node">
+          <rect x="685" y="255" width="140" height="70" rx="12"/>
+          <text x="755" y="285" font-size="17" font-weight="700">sw-dmz</text>
+          <text x="755" y="308" font-size="13">Linux bridge</text>
+        </g>
+        </a>
+        <a href="clabnode://open/web1" title="Open web1 PowerShell shell">
+        <g class="node cli-node">
+          <rect x="865" y="80" width="125" height="70" rx="12"/>
+          <text x="927" y="110" font-size="16" font-weight="700">web1</text>
+          <text x="927" y="133" font-size="13">Nginx · CLI</text>
+        </g>
+        </a>
+        <a href="clabnode://open/ai-api1" title="Open ai-api1 PowerShell shell">
+        <g class="node cli-node">
+          <rect x="865" y="255" width="125" height="70" rx="12"/>
+          <text x="927" y="285" font-size="16" font-weight="700">ai-api1</text>
+          <text x="927" y="308" font-size="13">FastAPI · CLI</text>
+        </g>
+        </a>
+        <a href="clabnode://open/nt101-web" title="Open nt101-web PowerShell shell">
+        <g class="node cli-node">
+          <rect x="865" y="370" width="125" height="70" rx="12"/>
+          <text x="927" y="400" font-size="16" font-weight="700">nt101-web</text>
+          <text x="927" y="423" font-size="13">Next.js · CLI</text>
+        </g>
+        </a>
+        <a href="clabnode://open/attack-target" title="Open the service-free DMZ test target shell">
+        <g class="node cli-node">
+          <rect x="685" y="375" width="140" height="65" rx="12"/>
+          <text x="755" y="402" font-size="16" font-weight="700">attack-target</text>
+          <text x="755" y="425" font-size="13">DMZ · no service · .40</text>
+        </g>
+        </a>
+        <rect class="monitor-zone" x="265" y="485" width="725" height="120" rx="14"/>
+        <text class="monitor-label" x="285" y="509">IDS management / monitoring · private dashboard network</text>
+        <g class="node service-node">
+          <rect x="285" y="525" width="120" height="60" rx="12"/>
+          <text x="345" y="550" font-size="16" font-weight="700">sw-ids-mgmt</text>
+          <text x="345" y="572" font-size="13">isolated bridge</text>
+        </g>
+        <line class="link" x1="405" y1="555" x2="430" y2="555"/>
+        <a href="http://localhost:6083/vnc.html?autoconnect=true&amp;resize=scale" target="_blank" rel="noopener" aria-label="Open IDS admin desktop">
+          <g class="node desktop-node">
+            <rect x="430" y="525" width="140" height="60" rx="12"/>
+            <text x="500" y="550" font-size="17" font-weight="700">ids-admin</text>
+            <text x="500" y="572" font-size="13">noVNC desktop</text>
+          </g>
+        </a>
+        <g class="node service-node">
+          <rect x="600" y="525" width="110" height="60" rx="12"/>
+          <text x="655" y="550" font-size="16" font-weight="700">AI IDS</text>
+          <text x="655" y="572" font-size="13">flow metrics</text>
+        </g>
+        <line class="link" x1="710" y1="555" x2="730" y2="555"/>
+        <g class="node service-node">
+          <rect x="730" y="525" width="120" height="60" rx="12"/>
+          <text x="790" y="550" font-size="16" font-weight="700">Prometheus</text>
+          <text x="790" y="572" font-size="13">metrics</text>
+        </g>
+        <line class="link" x1="850" y1="555" x2="870" y2="555"/>
+        <g class="node service-node">
+          <rect x="870" y="525" width="100" height="60" rx="12"/>
+          <text x="920" y="550" font-size="16" font-weight="700">Grafana</text>
+          <text x="920" y="572" font-size="13">private</text>
+        </g>
+      </svg>
+      <p class="legend">Bấm node xanh client1, attacker1 hoặc ids-admin để mở desktop noVNC; ids-admin nằm trong vùng quản trị IDS riêng, không nối vào WAN/LAN dữ liệu. Node xám mở shell PowerShell sau khi đăng ký protocol. Các cổng noVNC chỉ bind vào localhost (6081/6082/6083); trên Linux server, dùng SSH tunnel để truy cập.</p>
+    </main>
+  </body>
+</html>

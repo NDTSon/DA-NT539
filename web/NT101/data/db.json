@@ -1,0 +1,1905 @@
+{
+  "users": [
+    {
+      "id": "e84baf11-8580-435b-a1a7-dcdc99ea85e8",
+      "username": "son",
+      "displayName": "a",
+      "createdAt": "2026-10-07T14:14:31.604Z",
+      "credentials": [
+        {
+          "id": "5zk90WGZlHVQI58Y2KDJ4QTc0Jnpsc4q",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE8JHaTs65x-kfhzhyiREziIMkm6fljri06iB5h1uof7PCHomyBHitUk0TM-Ug3MFvTO20uKrIyrDLBuG-gU5fzg",
+          "counter": 1,
+          "transports": [
+            "usb-drive"
+          ],
+          "deviceType": "usb-drive",
+          "backedUp": false,
+          "deviceName": "Ổ đĩa USB Keyfile (.nt101key)",
+          "createdAt": "2026-11-28T22:33:13.549Z",
+          "lastUsedAt": "2026-11-28T22:33:40.476Z",
+          "algorithm": -7,
+          "algorithmName": "ES256 (ECDSA P-256 • USB Keyfile)",
+          "publicKeyHex": "3059301306072a8648ce3d020106082a8648ce3d03010703420004f091da4eceb9c7e91f8738728911338883249ba7e58eb8b4ea2079875ba87fb3c21e89b20478ad524d1333e520dcc16f4cedb4b8aac8cab0cb06e1be814e5fce",
+          "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE8JHaTs65x+kfhzhyiREziIMkm6fl\njri06iB5h1uof7PCHomyBHitUk0TM+Ug3MFvTO20uKrIyrDLBuG+gU5fzg==\n-----END PUBLIC KEY-----"
+        },
+        {
+          "id": "NmjAYh0wPN-W80mIF79UC7xdgC09HgBr",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEbmF-w6ApVm_8UOLa0jJhxdMdAvT6-tWYpASEtjSZDW4p9gItqtIJe7Xv7p2nh66ytN95oQwP4HmoOqxy8Skypg",
+          "counter": 2,
+          "transports": [
+            "usb-drive"
+          ],
+          "deviceType": "usb-drive",
+          "backedUp": false,
+          "deviceName": "Ổ đĩa USB Keyfile (.nt101key)",
+          "createdAt": "2026-11-29T02:04:52.807Z",
+          "lastUsedAt": "2026-11-29T02:34:46.095Z",
+          "algorithm": -7,
+          "algorithmName": "ES256 (ECDSA P-256 • USB Keyfile)",
+          "publicKeyHex": "3059301306072a8648ce3d020106082a8648ce3d030107034200046e617ec3a029566ffc50e2dad23261c5d31d02f4fafad598a40484b634990d6e29f6022daad2097bb5efee9da787aeb2b4df79a10c0fe079a83aac72f12932a6",
+          "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEbmF+w6ApVm/8UOLa0jJhxdMdAvT6\n+tWYpASEtjSZDW4p9gItqtIJe7Xv7p2nh66ytN95oQwP4HmoOqxy8Skypg==\n-----END PUBLIC KEY-----"
+        }
+      ],
+      "currentChallenge": "sGUwLTGJROKSSbP6_2G1QrQhzR9gblUtM3TDoSmRg5I",
+      "role": "user"
+    },
+    {
+      "id": "0b1d2e4c-e881-4e23-93f6-7f155f549de2",
+      "username": "s",
+      "displayName": "s",
+      "createdAt": "2026-10-07T14:19:44.213Z",
+      "credentials": [
+        {
+          "id": "4Sd24Hocs2ZP9EiH3dc0jSwYuDTGygv8PPPgatwW-G8",
+          "publicKey": "pQECAyYgASFYIOKK8xiFiW4jrkiHSBWpTZwkIp5j9f_lFSbcqJBYCvP0Ilgg0mIPBJaZV43Z8KZFaTJ2aordYH6otOq_KjDgiV6xZa0",
+          "counter": 4,
+          "transports": [
+            "internal"
+          ],
+          "deviceType": "singleDevice",
+          "backedUp": false,
+          "deviceName": "Windows Hello (Sinh trắc / TPM)",
+          "createdAt": "2026-10-07T14:19:56.351Z",
+          "lastUsedAt": "2026-11-28T09:59:54.668Z",
+          "algorithm": -7,
+          "algorithmName": "ES256 (ECDSA P-256)",
+          "publicKeyHex": "a5010203262001215820e28af31885896e23ae48874815a94d9c24229e63f5ffe51526dca890580af3f4225820d2620f049699578dd9f0a6456932766a8add607ea8b4eabf2a30e0895eb165ad",
+          "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYIOKK8xiFiW4jrkiHSBWpTZwkIp5j9f/lFSbcqJBYCvP0Ilgg0mIP\nBJaZV43Z8KZFaTJ2aordYH6otOq/KjDgiV6xZa0=\n-----END PUBLIC KEY-----"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "id": "a6a9edbe-bd4f-4268-8078-6002fea509b3",
+      "username": "Q",
+      "displayName": "Q",
+      "createdAt": "2026-10-07T14:50:32.213Z",
+      "credentials": [
+        {
+          "id": "nCVo40UipGduB55WvUrRFg",
+          "publicKey": "pQECAyYgASFYIHSaQoUSn412FdtpjL44cfBH9rlrTb4sCnFEFQgKfScSIlggWkwRjPCux5WBNZ3zVN8n9oQiIa7yRnq5WHaiGlKOHGE",
+          "counter": 0,
+          "transports": [
+            "hybrid",
+            "internal"
+          ],
+          "deviceType": "multiDevice",
+          "backedUp": true,
+          "deviceName": "Điện thoại thông minh (Passkey)",
+          "createdAt": "2026-10-07T14:51:00.936Z",
+          "lastUsedAt": "2026-11-28T09:40:00.577Z",
+          "algorithm": -7,
+          "algorithmName": "ES256 (ECDSA P-256)",
+          "publicKeyHex": "a5010203262001215820749a4285129f8d7615db698cbe3871f047f6b96b4dbe2c0a714415080a7d27122258205a4c118cf0aec79581359df354df27f6842221aef2467ab95876a21a528e1c61",
+          "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYIHSaQoUSn412FdtpjL44cfBH9rlrTb4sCnFEFQgKfScSIlggWkwR\njPCux5WBNZ3zVN8n9oQiIa7yRnq5WHaiGlKOHGE=\n-----END PUBLIC KEY-----"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "id": "4f88fd69-b78e-4f46-b445-bfa744223973",
+      "username": "theson",
+      "displayName": "son",
+      "createdAt": "2026-11-28T09:39:23.613Z",
+      "credentials": [
+        {
+          "id": "u70T1E_6MQEVNvxttJoQWnUs4gRBsu4W",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHhm1M1hWCDedFpDhzpCJ5njwWvGGnwcOaiigt-2HzQfqkaX8sGCUtDrsXF1FmbcTYzI5FUYUdri9vf5j1gJDkw",
+          "counter": 2,
+          "transports": [
+            "usb-drive"
+          ],
+          "deviceType": "usb-drive",
+          "backedUp": false,
+          "deviceName": "Ổ đĩa USB Keyfile (.nt101key)",
+          "createdAt": "2026-11-28T09:39:23.613Z",
+          "lastUsedAt": "2026-11-28T10:00:15.122Z",
+          "algorithm": -7,
+          "algorithmName": "ES256 (ECDSA P-256 • USB Keyfile)",
+          "publicKeyHex": "3059301306072a8648ce3d020106082a8648ce3d030107034200041e19b533585608379d1690e1ce9089e678f05af1869f070e6a28a0b7ed87cd07ea91a5fcb06094b43aec5c5d4599b71363323915461476b8bdbdfe63d6024393",
+          "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHhm1M1hWCDedFpDhzpCJ5njwWvGG\nnwcOaiigt+2HzQfqkaX8sGCUtDrsXF1FmbcTYzI5FUYUdri9vf5j1gJDkw==\n-----END PUBLIC KEY-----"
+        }
+      ],
+      "role": "admin"
+    },
+    {
+      "id": "122f75a2-1830-4115-8eb9-bd0245fbd837",
+      "username": "sss",
+      "displayName": "sss",
+      "createdAt": "2026-11-28T22:20:11.080Z",
+      "credentials": [],
+      "currentChallenge": "ZL6fE1D2W1ZNb-ktZi35q6IVsp999LiLfcbDaDQ33Eg",
+      "role": "user"
+    },
+    {
+      "id": "d6165caf-3623-42a4-b96e-c0e0af7c9a3b",
+      "username": "sonn",
+      "displayName": "sonn",
+      "createdAt": "2026-11-29T00:25:13.044Z",
+      "credentials": [
+        {
+          "id": "NPTTHJikf_uStTPcxkJK79iGKlGvpmlu",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEsq4-SPe_4Ug5HhF7IOROjgreJ0ELBWcrfOkSlL9sqgUp__NcIPiZgaEca4fZF2EjyZkWKOrQ4waqQencRms9Dw",
+          "counter": 3,
+          "transports": [
+            "usb-drive"
+          ],
+          "deviceType": "usb-drive",
+          "backedUp": false,
+          "deviceName": "Ổ đĩa USB Keyfile (.nt101key)",
+          "createdAt": "2026-11-29T00:25:13.044Z",
+          "lastUsedAt": "2026-11-29T00:50:34.910Z",
+          "algorithm": -7,
+          "algorithmName": "ES256 (ECDSA P-256 • USB Keyfile)",
+          "publicKeyHex": "3059301306072a8648ce3d020106082a8648ce3d03010703420004b2ae3e48f7bfe148391e117b20e44e8e0ade27410b05672b7ce91294bf6caa0529fff35c20f89981a11c6b87d9176123c9991628ead0e306aa41e9dc466b3d0f",
+          "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEsq4+SPe/4Ug5HhF7IOROjgreJ0EL\nBWcrfOkSlL9sqgUp//NcIPiZgaEca4fZF2EjyZkWKOrQ4waqQencRms9Dw==\n-----END PUBLIC KEY-----"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "id": "d1ca43dd-9f66-438a-8070-d09899d3d125",
+      "username": "ss",
+      "displayName": "ss",
+      "createdAt": "2026-11-29T01:05:10.067Z",
+      "credentials": [],
+      "currentChallenge": "6RVM7MwCyIUpvgvOiwORDlWC0lJOZC8k2MpVuahaizs",
+      "role": "user"
+    },
+    {
+      "id": "533767fd-af21-4fd6-9ed2-03fbf8afacd0",
+      "username": "qq",
+      "displayName": "qq",
+      "createdAt": "2026-11-29T01:18:29.558Z",
+      "credentials": [
+        {
+          "id": "JIqydFhsNkvPCF_ZGA8mg6k0DZ5ChfcPxososy_wBbs",
+          "publicKey": "pQECAyYgASFYICBx4WF7Kr6ku57IYSlvR2WHPskUyQBzHiCjU0lNND_hIlggcHSrlmkKSk8lim5vEOcxYFwehIGxnC32BxXIGLiPaE4",
+          "counter": 2,
+          "transports": [
+            "internal"
+          ],
+          "deviceType": "singleDevice",
+          "backedUp": false,
+          "deviceName": "Windows Hello (Sinh trắc / TPM)",
+          "createdAt": "2026-11-29T01:18:29.691Z",
+          "lastUsedAt": "2026-11-29T01:18:48.026Z",
+          "algorithm": -7,
+          "algorithmName": "ES256 (ECDSA P-256)",
+          "publicKeyHex": "a50102032620012158202071e1617b2abea4bb9ec861296f4765873ec914c900731e20a353494d343fe12258207074ab96690a4a4f258a6e6f10e731605c1e8481b19c2df60715c818b88f684e",
+          "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYICBx4WF7Kr6ku57IYSlvR2WHPskUyQBzHiCjU0lNND/hIlggcHSr\nlmkKSk8lim5vEOcxYFwehIGxnC32BxXIGLiPaE4=\n-----END PUBLIC KEY-----"
+        },
+        {
+          "id": "Z12BuYef1yIVUMlxTYb_jOhUds8PzW-7Fio3PoJhjbI",
+          "publicKey": "pQECAyYgASFYIIFw803RerLqJnFIakJIkEzMZLnKp5Vk2lfK5ELKXCTQIlggM_VDHfhwuRUN2je1OtLAnQMK5gRBfWg8zGWqBNft5CY",
+          "counter": 1,
+          "transports": [
+            "internal"
+          ],
+          "deviceType": "singleDevice",
+          "backedUp": false,
+          "deviceName": "Windows Hello (Sinh trắc / TPM)",
+          "createdAt": "2026-11-29T02:05:45.960Z",
+          "lastUsedAt": "2026-11-29T02:05:45.960Z",
+          "algorithm": -7,
+          "algorithmName": "ES256 (ECDSA P-256)",
+          "publicKeyHex": "a50102032620012158208170f34dd17ab2ea2671486a4248904ccc64b9caa79564da57cae442ca5c24d022582033f5431df870b9150dda37b53ad2c09d030ae604417d683ccc65aa04d7ede426",
+          "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYIIFw803RerLqJnFIakJIkEzMZLnKp5Vk2lfK5ELKXCTQIlggM/VD\nHfhwuRUN2je1OtLAnQMK5gRBfWg8zGWqBNft5CY=\n-----END PUBLIC KEY-----"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "id": "472a1841-39a1-4f82-ba1e-5110175a7366",
+      "username": "qqq",
+      "displayName": "qqq",
+      "createdAt": "2026-11-29T01:42:01.170Z",
+      "credentials": [
+        {
+          "id": "FVLGvKg3WrNtCoQSsBYrqMm0ilTAQi2gP7gG_ZCYoLg",
+          "publicKey": "pQECAyYgASFYIH0KY3sFqM_uD_CJVx8qlmq7ruRRRQDvT64AS8oTE--GIlgg_RS8pVwrsvXnfbypQpF2iuGOrzuauH8a1vVQes3ENH8",
+          "counter": 4,
+          "transports": [
+            "internal"
+          ],
+          "deviceType": "singleDevice",
+          "backedUp": false,
+          "deviceName": "Windows Hello (Sinh trắc / TPM)",
+          "createdAt": "2026-11-29T01:42:17.038Z",
+          "lastUsedAt": "2026-11-29T01:52:42.813Z",
+          "algorithm": -7,
+          "algorithmName": "ES256 (ECDSA P-256)",
+          "publicKeyHex": "a50102032620012158207d0a637b05a8cfee0ff089571f2a966abbaee4514500ef4fae004bca1313ef86225820fd14bca55c2bb2f5e77dbca94291768ae18eaf3b9ab87f1ad6f5507acdc4347f",
+          "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYIH0KY3sFqM/uD/CJVx8qlmq7ruRRRQDvT64AS8oTE++GIlgg/RS8\npVwrsvXnfbypQpF2iuGOrzuauH8a1vVQes3ENH8=\n-----END PUBLIC KEY-----"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "id": "aa7f7ca6-f112-4188-925d-ff996ed7a9e9",
+      "username": "â",
+      "displayName": "â",
+      "createdAt": "2026-11-29T02:11:15.783Z",
+      "credentials": [
+        {
+          "id": "wb1T2jNGoMGusdLNPK9yr51LGTJW_c6y9DCQpeRVK5g",
+          "publicKey": "pQECAyYgASFYILa1mIhx2F-DTfqL-cJqapET8PXMdTmJd2ypPXrblbXyIlgg4E_-_17hRob0DXPkPv37QSSsl1OMBG1uOMRD83b91D0",
+          "counter": 1,
+          "transports": [
+            "internal"
+          ],
+          "deviceType": "singleDevice",
+          "backedUp": false,
+          "deviceName": "Windows Hello (Sinh trắc / TPM)",
+          "createdAt": "2026-11-29T02:11:15.830Z",
+          "lastUsedAt": "2026-11-29T02:11:15.830Z",
+          "algorithm": -7,
+          "algorithmName": "ES256 (ECDSA P-256)",
+          "publicKeyHex": "a5010203262001215820b6b5988871d85f834dfa8bf9c26a6a9113f0f5cc753989776ca93d7adb95b5f2225820e04ffeff5ee14686f40d73e43efdfb4124ac97538c046d6e38c443f376fdd43d",
+          "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYILa1mIhx2F+DTfqL+cJqapET8PXMdTmJd2ypPXrblbXyIlgg4E/+\n/17hRob0DXPkPv37QSSsl1OMBG1uOMRD83b91D0=\n-----END PUBLIC KEY-----"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "id": "8dbfb069-dcb1-4db7-b2bc-7a1814252708",
+      "username": "bb",
+      "displayName": "bb",
+      "createdAt": "2026-11-29T02:16:24.295Z",
+      "credentials": [
+        {
+          "id": "18txkAUNcwQdxK0gUX6Algagi4U4cBw0UEiGlsW8_Lo",
+          "publicKey": "pQECAyYgASFYIND2CxcQR2p4EpVqlDWah-X195llpI8eIDVYvBgdznOqIlggIM-Md1LH9KRuNbyCJr83z4DH1yyyvpVJRX85gcTBCPE",
+          "counter": 1,
+          "transports": [
+            "internal"
+          ],
+          "deviceType": "singleDevice",
+          "backedUp": false,
+          "deviceName": "Windows Hello (Sinh trắc / TPM)",
+          "createdAt": "2026-11-29T02:16:24.323Z",
+          "lastUsedAt": "2026-11-29T02:16:24.323Z",
+          "algorithm": -7,
+          "algorithmName": "ES256 (ECDSA P-256)",
+          "publicKeyHex": "a5010203262001215820d0f60b1710476a7812956a94359a87e5f5f79965a48f1e203558bc181dce73aa22582020cf8c7752c7f4a46e35bc8226bf37cf80c7d72cb2be9549457f3981c4c108f1",
+          "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYIND2CxcQR2p4EpVqlDWah+X195llpI8eIDVYvBgdznOqIlggIM+M\nd1LH9KRuNbyCJr83z4DH1yyyvpVJRX85gcTBCPE=\n-----END PUBLIC KEY-----"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "logs": [
+    {
+      "id": "c4489076-655a-46d4-93d0-e9106bdf462e",
+      "timestamp": "2026-11-29T02:34:46.114Z",
+      "username": "son",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "10.10.20.31",
+      "origin": "https://10.10.20.31",
+      "challenge": "9vJpPLvfKVYWgcYenRbSKMgPrgtmg2Am3IdFMTrtxf8",
+      "credentialId": "NmjAYh0wPN-W80mIF79UC7xdgC09HgBr",
+      "algorithmName": "ES256 (ECDSA P-256 • USB Keyfile)",
+      "publicKeyHex": "3059301306072a8648ce3d020106082a8648ce3d030107034200046e617ec3a029566ffc50e2dad23261c5d31d02f4fafad598a40484b634990d6e29f6022daad2097bb5efee9da787aeb2b4df79a10c0fe079a83aac72f12932a6",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEbmF+w6ApVm/8UOLa0jJhxdMdAvT6\n+tWYpASEtjSZDW4p9gItqtIJe7Xv7p2nh66ytN95oQwP4HmoOqxy8Skypg==\n-----END PUBLIC KEY-----",
+      "signatureHex": "1802fd64d9b7577211ea925b47fb8ce0d97b89bce265ac73bc20917e9574adab2ebdbae4306bd28dde2a75ecb1a6db99fc0e727fbef384840d727d60015e9862",
+      "rawClientDataJSON": "{\"type\":\"usb-keyfile.get\",\"challenge\":\"9vJpPLvfKVYWgcYenRbSKMgPrgtmg2Am3IdFMTrtxf8\",\"origin\":\"https://10.10.20.31\",\"rpId\":\"10.10.20.31\",\"crossOrigin\":false}",
+      "deviceType": "usb-drive",
+      "deviceName": "Ổ đĩa USB Keyfile (.nt101key)",
+      "transports": [
+        "usb-drive"
+      ],
+      "clientData": {
+        "type": "usb-keyfile.get",
+        "challenge": "9vJpPLvfKVYWgcYenRbSKMgPrgtmg2Am3IdFMTrtxf8",
+        "origin": "https://10.10.20.31",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "27fb28d46ff9c9b584e68fe4c35f987890b1346d50eab8f077d0d2b459fcb035",
+        "flags": {
+          "userPresent": true,
+          "userVerified": false,
+          "attestedCredentialData": false,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 1
+        },
+        "counter": 2
+      },
+      "details": "Xác thực thành công qua Ổ đĩa USB Keyfile (.nt101key). SignCounter tăng từ 1 lên 2"
+    },
+    {
+      "id": "db545678-4aaa-4098-adec-7006ddd8e8c1",
+      "timestamp": "2026-11-29T02:26:10.055Z",
+      "username": "son",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "nt101.test",
+      "origin": "https://nt101.test",
+      "challenge": "PGV0pTM7-djZuBEKK72kHrizSc3mY6Fy9x9Wfh4b434",
+      "credentialId": "NmjAYh0wPN-W80mIF79UC7xdgC09HgBr",
+      "algorithmName": "ES256 (ECDSA P-256 • USB Keyfile)",
+      "publicKeyHex": "3059301306072a8648ce3d020106082a8648ce3d030107034200046e617ec3a029566ffc50e2dad23261c5d31d02f4fafad598a40484b634990d6e29f6022daad2097bb5efee9da787aeb2b4df79a10c0fe079a83aac72f12932a6",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEbmF+w6ApVm/8UOLa0jJhxdMdAvT6\n+tWYpASEtjSZDW4p9gItqtIJe7Xv7p2nh66ytN95oQwP4HmoOqxy8Skypg==\n-----END PUBLIC KEY-----",
+      "signatureHex": "13ae2db379f7a88842eccdd71c2c90bc0f2ba0c6c1180f25e5e4645e2839f7309d96da68466e3c663747937d2d698ea19a726264990c4abbc00fba9a3b8a2ba7",
+      "rawClientDataJSON": "{\"type\":\"usb-keyfile.get\",\"challenge\":\"PGV0pTM7-djZuBEKK72kHrizSc3mY6Fy9x9Wfh4b434\",\"origin\":\"https://nt101.test\",\"rpId\":\"nt101.test\",\"crossOrigin\":false}",
+      "deviceType": "usb-drive",
+      "deviceName": "Ổ đĩa USB Keyfile (.nt101key)",
+      "transports": [
+        "usb-drive"
+      ],
+      "clientData": {
+        "type": "usb-keyfile.get",
+        "challenge": "PGV0pTM7-djZuBEKK72kHrizSc3mY6Fy9x9Wfh4b434",
+        "origin": "https://nt101.test",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "cfde90e4fa2cc5e14a671fcc19627c350e18dda352bec50f6110f2a31c33044d",
+        "flags": {
+          "userPresent": true,
+          "userVerified": false,
+          "attestedCredentialData": false,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 1
+        },
+        "counter": 1
+      },
+      "details": "Xác thực thành công qua Ổ đĩa USB Keyfile (.nt101key). SignCounter tăng từ 0 lên 1"
+    },
+    {
+      "id": "ea209910-8504-4a8d-9491-ec048f4674bf",
+      "timestamp": "2026-11-29T02:17:45.595Z",
+      "username": "bb",
+      "action": "AUTHENTICATION",
+      "status": "FAILED",
+      "rpId": "nt101.test",
+      "origin": "https://nt101.test:4000",
+      "challenge": "d2PzlP1Ye93iO1E9nIqtfM-okAG-Ct3r-XOUn0XWSjQ",
+      "errorMessage": "PHISHING ATTACK PHÁT HIỆN: Origin nhận được [https://nt101.test:4000] không khớp với Relying Party Origin đã cấu hình.",
+      "details": "Cơ chế Origin Binding của trình duyệt ghi nhận domain thật của tab đang duyệt là https://nt101.test:4000. Khóa FIDO2 gắn chặt với nt101.test nên việc trích xuất khóa trên trang giả mạo hoàn toàn bất khả thi."
+    },
+    {
+      "id": "6a5f7108-e850-4429-a384-3dcdea27a5c8",
+      "timestamp": "2026-11-29T02:16:24.334Z",
+      "username": "bb",
+      "action": "REGISTRATION",
+      "status": "SUCCESS",
+      "rpId": "nt101.test",
+      "origin": "https://nt101.test",
+      "challenge": "rs92QCTKyxi_I1eG3uVPZiKdmQNuE3UElrKI8yKp7Rc",
+      "credentialId": "18txkAUNcwQdxK0gUX6Algagi4U4cBw0UEiGlsW8_Lo",
+      "algorithmName": "ES256 (ECDSA P-256)",
+      "publicKeyHex": "a5010203262001215820d0f60b1710476a7812956a94359a87e5f5f79965a48f1e203558bc181dce73aa22582020cf8c7752c7f4a46e35bc8226bf37cf80c7d72cb2be9549457f3981c4c108f1",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYIND2CxcQR2p4EpVqlDWah+X195llpI8eIDVYvBgdznOqIlggIM+M\nd1LH9KRuNbyCJr83z4DH1yyyvpVJRX85gcTBCPE=\n-----END PUBLIC KEY-----",
+      "rawAuthDataHex": "cfde90e4fa2cc5e14a671fcc19627c350e18dda352bec50f6110f2a31c33044d4500000001010203040506070801020304050607080020d7cb7190050d73041dc4ad20517e809606a08b8538701c3450488696c5bcfcbaa5010203262001215820d0f60b1710476a7812956a94359a87e5f5f79965a48f1e203558bc181dce73aa22582020cf8c7752c7f4a46e35bc8226bf37cf80c7d72cb2be9549457f3981c4c108f1",
+      "rawClientDataJSON": "{\"type\":\"webauthn.create\",\"challenge\":\"rs92QCTKyxi_I1eG3uVPZiKdmQNuE3UElrKI8yKp7Rc\",\"origin\":\"https://nt101.test\",\"crossOrigin\":false}",
+      "deviceType": "platform",
+      "deviceName": "Windows Hello (Sinh trắc / TPM)",
+      "transports": [
+        "internal"
+      ],
+      "clientData": {
+        "type": "webauthn.create",
+        "challenge": "rs92QCTKyxi_I1eG3uVPZiKdmQNuE3UElrKI8yKp7Rc",
+        "origin": "https://nt101.test",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "cfde90e4fa2cc5e14a671fcc19627c350e18dda352bec50f6110f2a31c33044d",
+        "flags": {
+          "userPresent": true,
+          "userVerified": true,
+          "attestedCredentialData": true,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 69
+        },
+        "counter": 1,
+        "aaguidHex": "01020304050607080102030405060708"
+      },
+      "details": "Đăng ký thành công Windows Hello (Sinh trắc / TPM). SignCount=1"
+    },
+    {
+      "id": "cde99bc7-341b-490c-8fd0-02e4b8df1e70",
+      "timestamp": "2026-11-29T02:11:15.849Z",
+      "username": "â",
+      "action": "REGISTRATION",
+      "status": "SUCCESS",
+      "rpId": "nt101.test",
+      "origin": "https://nt101.test",
+      "challenge": "XHkUGRX3fKZsnHXY8b9NGKkNPW-T2NeYlcCUUF7HrQM",
+      "credentialId": "wb1T2jNGoMGusdLNPK9yr51LGTJW_c6y9DCQpeRVK5g",
+      "algorithmName": "ES256 (ECDSA P-256)",
+      "publicKeyHex": "a5010203262001215820b6b5988871d85f834dfa8bf9c26a6a9113f0f5cc753989776ca93d7adb95b5f2225820e04ffeff5ee14686f40d73e43efdfb4124ac97538c046d6e38c443f376fdd43d",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYILa1mIhx2F+DTfqL+cJqapET8PXMdTmJd2ypPXrblbXyIlgg4E/+\n/17hRob0DXPkPv37QSSsl1OMBG1uOMRD83b91D0=\n-----END PUBLIC KEY-----",
+      "rawAuthDataHex": "cfde90e4fa2cc5e14a671fcc19627c350e18dda352bec50f6110f2a31c33044d4500000001010203040506070801020304050607080020c1bd53da3346a0c1aeb1d2cd3caf72af9d4b193256fdceb2f43090a5e4552b98a5010203262001215820b6b5988871d85f834dfa8bf9c26a6a9113f0f5cc753989776ca93d7adb95b5f2225820e04ffeff5ee14686f40d73e43efdfb4124ac97538c046d6e38c443f376fdd43d",
+      "rawClientDataJSON": "{\"type\":\"webauthn.create\",\"challenge\":\"XHkUGRX3fKZsnHXY8b9NGKkNPW-T2NeYlcCUUF7HrQM\",\"origin\":\"https://nt101.test\",\"crossOrigin\":false}",
+      "deviceType": "platform",
+      "deviceName": "Windows Hello (Sinh trắc / TPM)",
+      "transports": [
+        "internal"
+      ],
+      "clientData": {
+        "type": "webauthn.create",
+        "challenge": "XHkUGRX3fKZsnHXY8b9NGKkNPW-T2NeYlcCUUF7HrQM",
+        "origin": "https://nt101.test",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "cfde90e4fa2cc5e14a671fcc19627c350e18dda352bec50f6110f2a31c33044d",
+        "flags": {
+          "userPresent": true,
+          "userVerified": true,
+          "attestedCredentialData": true,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 69
+        },
+        "counter": 1,
+        "aaguidHex": "01020304050607080102030405060708"
+      },
+      "details": "Đăng ký thành công Windows Hello (Sinh trắc / TPM). SignCount=1"
+    },
+    {
+      "id": "1d72654a-1abb-465c-b4aa-8563ff29bf98",
+      "timestamp": "2026-11-29T02:05:45.969Z",
+      "username": "qq",
+      "action": "REGISTRATION",
+      "status": "SUCCESS",
+      "rpId": "nt101.test",
+      "origin": "https://nt101.test",
+      "challenge": "SKGm6TkKSg21ISTqvURro4SVERA_GnJB4049tRbiCPE",
+      "credentialId": "Z12BuYef1yIVUMlxTYb_jOhUds8PzW-7Fio3PoJhjbI",
+      "algorithmName": "ES256 (ECDSA P-256)",
+      "publicKeyHex": "a50102032620012158208170f34dd17ab2ea2671486a4248904ccc64b9caa79564da57cae442ca5c24d022582033f5431df870b9150dda37b53ad2c09d030ae604417d683ccc65aa04d7ede426",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYIIFw803RerLqJnFIakJIkEzMZLnKp5Vk2lfK5ELKXCTQIlggM/VD\nHfhwuRUN2je1OtLAnQMK5gRBfWg8zGWqBNft5CY=\n-----END PUBLIC KEY-----",
+      "rawAuthDataHex": "cfde90e4fa2cc5e14a671fcc19627c350e18dda352bec50f6110f2a31c33044d4500000001010203040506070801020304050607080020675d81b9879fd7221550c9714d86ff8ce85476cf0fcd6fbb162a373e82618db2a50102032620012158208170f34dd17ab2ea2671486a4248904ccc64b9caa79564da57cae442ca5c24d022582033f5431df870b9150dda37b53ad2c09d030ae604417d683ccc65aa04d7ede426",
+      "rawClientDataJSON": "{\"type\":\"webauthn.create\",\"challenge\":\"SKGm6TkKSg21ISTqvURro4SVERA_GnJB4049tRbiCPE\",\"origin\":\"https://nt101.test\",\"crossOrigin\":false}",
+      "deviceType": "platform",
+      "deviceName": "Windows Hello (Sinh trắc / TPM)",
+      "transports": [
+        "internal"
+      ],
+      "clientData": {
+        "type": "webauthn.create",
+        "challenge": "SKGm6TkKSg21ISTqvURro4SVERA_GnJB4049tRbiCPE",
+        "origin": "https://nt101.test",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "cfde90e4fa2cc5e14a671fcc19627c350e18dda352bec50f6110f2a31c33044d",
+        "flags": {
+          "userPresent": true,
+          "userVerified": true,
+          "attestedCredentialData": true,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 69
+        },
+        "counter": 1,
+        "aaguidHex": "01020304050607080102030405060708"
+      },
+      "details": "Đăng ký thành công Windows Hello (Sinh trắc / TPM). SignCount=1"
+    },
+    {
+      "id": "6d8984aa-e8c8-4f5c-9205-311ec1a55c93",
+      "timestamp": "2026-11-29T02:04:52.816Z",
+      "username": "son",
+      "action": "REGISTRATION",
+      "status": "SUCCESS",
+      "rpId": "nt101.test",
+      "origin": "https://nt101.test",
+      "challenge": "v9tQD-21GbR25FHfjsDIzfVBkZli8mGnipoiLEAywUU",
+      "credentialId": "NmjAYh0wPN-W80mIF79UC7xdgC09HgBr",
+      "algorithmName": "ES256 (ECDSA P-256 • USB Keyfile)",
+      "publicKeyHex": "3059301306072a8648ce3d020106082a8648ce3d030107034200046e617ec3a029566ffc50e2dad23261c5d31d02f4fafad598a40484b634990d6e29f6022daad2097bb5efee9da787aeb2b4df79a10c0fe079a83aac72f12932a6",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEbmF+w6ApVm/8UOLa0jJhxdMdAvT6\n+tWYpASEtjSZDW4p9gItqtIJe7Xv7p2nh66ytN95oQwP4HmoOqxy8Skypg==\n-----END PUBLIC KEY-----",
+      "rawClientDataJSON": "{\"type\":\"usb-keyfile.create\",\"challenge\":\"v9tQD-21GbR25FHfjsDIzfVBkZli8mGnipoiLEAywUU\",\"origin\":\"https://nt101.test\",\"crossOrigin\":false}",
+      "deviceType": "usb-drive",
+      "deviceName": "Ổ đĩa USB Keyfile (.nt101key)",
+      "transports": [
+        "usb-drive"
+      ],
+      "clientData": {
+        "type": "usb-keyfile.create",
+        "challenge": "v9tQD-21GbR25FHfjsDIzfVBkZli8mGnipoiLEAywUU",
+        "origin": "https://nt101.test",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "cfde90e4fa2cc5e14a671fcc19627c350e18dda352bec50f6110f2a31c33044d",
+        "flags": {
+          "userPresent": true,
+          "userVerified": false,
+          "attestedCredentialData": true,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 65
+        },
+        "counter": 0
+      },
+      "details": "Đăng ký thành công Ổ đĩa USB Keyfile (.nt101key) (ECDSA P-256). File khóa lưu trên ổ USB."
+    },
+    {
+      "id": "c79e9892-3134-4e2e-9f48-44057fa009c1",
+      "timestamp": "2026-11-29T01:52:42.823Z",
+      "username": "qqq",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "nt101.test",
+      "origin": "https://nt101.test",
+      "challenge": "vDUBmnz8KavWhNYjW7HcCIhZ_bTN2sT6OJrKAVBVOGg",
+      "credentialId": "FVLGvKg3WrNtCoQSsBYrqMm0ilTAQi2gP7gG_ZCYoLg",
+      "algorithmName": "ES256 (ECDSA P-256)",
+      "publicKeyHex": "a50102032620012158207d0a637b05a8cfee0ff089571f2a966abbaee4514500ef4fae004bca1313ef86225820fd14bca55c2bb2f5e77dbca94291768ae18eaf3b9ab87f1ad6f5507acdc4347f",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYIH0KY3sFqM/uD/CJVx8qlmq7ruRRRQDvT64AS8oTE++GIlgg/RS8\npVwrsvXnfbypQpF2iuGOrzuauH8a1vVQes3ENH8=\n-----END PUBLIC KEY-----",
+      "signatureHex": "30450220438cf3c9b94edc1804269567fd4724f4ec5cc7b699b38b3d3207ab5d7b939089022100e11b7f9d25f327d8637a501812ee33f8ddb492da3da589d0674013b1ce352e7f",
+      "rawAuthDataHex": "cfde90e4fa2cc5e14a671fcc19627c350e18dda352bec50f6110f2a31c33044d0500000004",
+      "rawClientDataJSON": "{\"type\":\"webauthn.get\",\"challenge\":\"vDUBmnz8KavWhNYjW7HcCIhZ_bTN2sT6OJrKAVBVOGg\",\"origin\":\"https://nt101.test\",\"crossOrigin\":false}",
+      "deviceType": "singleDevice",
+      "deviceName": "Windows Hello (Sinh trắc / TPM)",
+      "transports": [
+        "internal"
+      ],
+      "clientData": {
+        "type": "webauthn.get",
+        "challenge": "vDUBmnz8KavWhNYjW7HcCIhZ_bTN2sT6OJrKAVBVOGg",
+        "origin": "https://nt101.test",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "cfde90e4fa2cc5e14a671fcc19627c350e18dda352bec50f6110f2a31c33044d",
+        "flags": {
+          "userPresent": true,
+          "userVerified": true,
+          "attestedCredentialData": false,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 5
+        },
+        "counter": 4
+      },
+      "details": "Xác thực thành công qua Windows Hello (Sinh trắc / TPM). SignCounter tăng từ 3 lên 4"
+    },
+    {
+      "id": "a11b3580-49af-4a87-85ca-cd3a5c23f366",
+      "timestamp": "2026-11-29T01:52:07.385Z",
+      "username": "qqq",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "nt101.test",
+      "origin": "https://nt101.test",
+      "challenge": "eHpNQJY4Xb4O7eZkSQ_tmP_eM2vWAL_WfTte_5n_LsU",
+      "credentialId": "FVLGvKg3WrNtCoQSsBYrqMm0ilTAQi2gP7gG_ZCYoLg",
+      "algorithmName": "ES256 (ECDSA P-256)",
+      "publicKeyHex": "a50102032620012158207d0a637b05a8cfee0ff089571f2a966abbaee4514500ef4fae004bca1313ef86225820fd14bca55c2bb2f5e77dbca94291768ae18eaf3b9ab87f1ad6f5507acdc4347f",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYIH0KY3sFqM/uD/CJVx8qlmq7ruRRRQDvT64AS8oTE++GIlgg/RS8\npVwrsvXnfbypQpF2iuGOrzuauH8a1vVQes3ENH8=\n-----END PUBLIC KEY-----",
+      "signatureHex": "304502206a02f356a71b7c285962a907dffd357bb1afb86be18df46b7e5b2bf5b9abd78c022100ce90c7be135511557a35dc18742afb048623f7bff16ec14afe011b8c385fd788",
+      "rawAuthDataHex": "cfde90e4fa2cc5e14a671fcc19627c350e18dda352bec50f6110f2a31c33044d0500000003",
+      "rawClientDataJSON": "{\"type\":\"webauthn.get\",\"challenge\":\"eHpNQJY4Xb4O7eZkSQ_tmP_eM2vWAL_WfTte_5n_LsU\",\"origin\":\"https://nt101.test\",\"crossOrigin\":false}",
+      "deviceType": "singleDevice",
+      "deviceName": "Windows Hello (Sinh trắc / TPM)",
+      "transports": [
+        "internal"
+      ],
+      "clientData": {
+        "type": "webauthn.get",
+        "challenge": "eHpNQJY4Xb4O7eZkSQ_tmP_eM2vWAL_WfTte_5n_LsU",
+        "origin": "https://nt101.test",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "cfde90e4fa2cc5e14a671fcc19627c350e18dda352bec50f6110f2a31c33044d",
+        "flags": {
+          "userPresent": true,
+          "userVerified": true,
+          "attestedCredentialData": false,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 5
+        },
+        "counter": 3
+      },
+      "details": "Xác thực thành công qua Windows Hello (Sinh trắc / TPM). SignCounter tăng từ 2 lên 3"
+    },
+    {
+      "id": "144f4936-3d07-4c0c-870d-3b9482b6fbee",
+      "timestamp": "2026-11-29T01:42:26.776Z",
+      "username": "qqq",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "nt101.test",
+      "origin": "https://nt101.test",
+      "challenge": "sEOfGvR2BOS5lyNFQxKc16qyQhTaXAtSZxy5xhQ-WME",
+      "credentialId": "FVLGvKg3WrNtCoQSsBYrqMm0ilTAQi2gP7gG_ZCYoLg",
+      "algorithmName": "ES256 (ECDSA P-256)",
+      "publicKeyHex": "a50102032620012158207d0a637b05a8cfee0ff089571f2a966abbaee4514500ef4fae004bca1313ef86225820fd14bca55c2bb2f5e77dbca94291768ae18eaf3b9ab87f1ad6f5507acdc4347f",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYIH0KY3sFqM/uD/CJVx8qlmq7ruRRRQDvT64AS8oTE++GIlgg/RS8\npVwrsvXnfbypQpF2iuGOrzuauH8a1vVQes3ENH8=\n-----END PUBLIC KEY-----",
+      "signatureHex": "3045022100c848cb9dab1a7593d4c3f600fc0cbbed1a7ea3e0e22818779871b0629c30687b022014e5351fb314a28b3ae2cb2776757c3bafe3e305fe43b34443af23e144b7b191",
+      "rawAuthDataHex": "cfde90e4fa2cc5e14a671fcc19627c350e18dda352bec50f6110f2a31c33044d0500000002",
+      "rawClientDataJSON": "{\"type\":\"webauthn.get\",\"challenge\":\"sEOfGvR2BOS5lyNFQxKc16qyQhTaXAtSZxy5xhQ-WME\",\"origin\":\"https://nt101.test\",\"crossOrigin\":false}",
+      "deviceType": "singleDevice",
+      "deviceName": "Windows Hello (Sinh trắc / TPM)",
+      "transports": [
+        "internal"
+      ],
+      "clientData": {
+        "type": "webauthn.get",
+        "challenge": "sEOfGvR2BOS5lyNFQxKc16qyQhTaXAtSZxy5xhQ-WME",
+        "origin": "https://nt101.test",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "cfde90e4fa2cc5e14a671fcc19627c350e18dda352bec50f6110f2a31c33044d",
+        "flags": {
+          "userPresent": true,
+          "userVerified": true,
+          "attestedCredentialData": false,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 5
+        },
+        "counter": 2
+      },
+      "details": "Xác thực thành công qua Windows Hello (Sinh trắc / TPM). SignCounter tăng từ 1 lên 2"
+    },
+    {
+      "id": "487ed331-4ebd-40b3-ab92-c16ac33b1995",
+      "timestamp": "2026-11-29T01:42:17.047Z",
+      "username": "qqq",
+      "action": "REGISTRATION",
+      "status": "SUCCESS",
+      "rpId": "nt101.test",
+      "origin": "https://nt101.test",
+      "challenge": "fP3i0S5Rj8Tcw9OvMMpzmta1aNhKhk-8F_lYW_5OrBQ",
+      "credentialId": "FVLGvKg3WrNtCoQSsBYrqMm0ilTAQi2gP7gG_ZCYoLg",
+      "algorithmName": "ES256 (ECDSA P-256)",
+      "publicKeyHex": "a50102032620012158207d0a637b05a8cfee0ff089571f2a966abbaee4514500ef4fae004bca1313ef86225820fd14bca55c2bb2f5e77dbca94291768ae18eaf3b9ab87f1ad6f5507acdc4347f",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYIH0KY3sFqM/uD/CJVx8qlmq7ruRRRQDvT64AS8oTE++GIlgg/RS8\npVwrsvXnfbypQpF2iuGOrzuauH8a1vVQes3ENH8=\n-----END PUBLIC KEY-----",
+      "rawAuthDataHex": "cfde90e4fa2cc5e14a671fcc19627c350e18dda352bec50f6110f2a31c33044d45000000010102030405060708010203040506070800201552c6bca8375ab36d0a8412b0162ba8c9b48a54c0422da03fb806fd9098a0b8a50102032620012158207d0a637b05a8cfee0ff089571f2a966abbaee4514500ef4fae004bca1313ef86225820fd14bca55c2bb2f5e77dbca94291768ae18eaf3b9ab87f1ad6f5507acdc4347f",
+      "rawClientDataJSON": "{\"type\":\"webauthn.create\",\"challenge\":\"fP3i0S5Rj8Tcw9OvMMpzmta1aNhKhk-8F_lYW_5OrBQ\",\"origin\":\"https://nt101.test\",\"crossOrigin\":false}",
+      "deviceType": "platform",
+      "deviceName": "Windows Hello (Sinh trắc / TPM)",
+      "transports": [
+        "internal"
+      ],
+      "clientData": {
+        "type": "webauthn.create",
+        "challenge": "fP3i0S5Rj8Tcw9OvMMpzmta1aNhKhk-8F_lYW_5OrBQ",
+        "origin": "https://nt101.test",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "cfde90e4fa2cc5e14a671fcc19627c350e18dda352bec50f6110f2a31c33044d",
+        "flags": {
+          "userPresent": true,
+          "userVerified": true,
+          "attestedCredentialData": true,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 69
+        },
+        "counter": 1,
+        "aaguidHex": "01020304050607080102030405060708"
+      },
+      "details": "Đăng ký thành công Windows Hello (Sinh trắc / TPM). SignCount=1"
+    },
+    {
+      "id": "aefccc15-b7af-4e8e-a7cc-1ae45ab4b33d",
+      "timestamp": "2026-11-29T01:18:48.036Z",
+      "username": "qq",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "nt101.test",
+      "origin": "https://nt101.test",
+      "challenge": "V7wXCZN0a86SegqN4gphLs7rRGH7wY20xG7z2vj8K0w",
+      "credentialId": "JIqydFhsNkvPCF_ZGA8mg6k0DZ5ChfcPxososy_wBbs",
+      "algorithmName": "ES256 (ECDSA P-256)",
+      "publicKeyHex": "a50102032620012158202071e1617b2abea4bb9ec861296f4765873ec914c900731e20a353494d343fe12258207074ab96690a4a4f258a6e6f10e731605c1e8481b19c2df60715c818b88f684e",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYICBx4WF7Kr6ku57IYSlvR2WHPskUyQBzHiCjU0lNND/hIlggcHSr\nlmkKSk8lim5vEOcxYFwehIGxnC32BxXIGLiPaE4=\n-----END PUBLIC KEY-----",
+      "signatureHex": "30440220198c340965b7a9810217ceb1e7d1ec36f157584c02e18b6d18dee7be4462bec002200b5fb839c7ed2b8895357f61974746001a81c93cb122da9c771a9c5352f69a69",
+      "rawAuthDataHex": "cfde90e4fa2cc5e14a671fcc19627c350e18dda352bec50f6110f2a31c33044d0500000002",
+      "rawClientDataJSON": "{\"type\":\"webauthn.get\",\"challenge\":\"V7wXCZN0a86SegqN4gphLs7rRGH7wY20xG7z2vj8K0w\",\"origin\":\"https://nt101.test\",\"crossOrigin\":false}",
+      "deviceType": "singleDevice",
+      "deviceName": "Windows Hello (Sinh trắc / TPM)",
+      "transports": [
+        "internal"
+      ],
+      "clientData": {
+        "type": "webauthn.get",
+        "challenge": "V7wXCZN0a86SegqN4gphLs7rRGH7wY20xG7z2vj8K0w",
+        "origin": "https://nt101.test",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "cfde90e4fa2cc5e14a671fcc19627c350e18dda352bec50f6110f2a31c33044d",
+        "flags": {
+          "userPresent": true,
+          "userVerified": true,
+          "attestedCredentialData": false,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 5
+        },
+        "counter": 2
+      },
+      "details": "Xác thực thành công qua Windows Hello (Sinh trắc / TPM). SignCounter tăng từ 1 lên 2"
+    },
+    {
+      "id": "079e7f88-3198-4a74-a628-021451194a39",
+      "timestamp": "2026-11-29T01:18:29.703Z",
+      "username": "qq",
+      "action": "REGISTRATION",
+      "status": "SUCCESS",
+      "rpId": "nt101.test",
+      "origin": "https://nt101.test",
+      "challenge": "n820uzg62l4XKQbh72SX85Tg-FiuXencXkBiovtSHjM",
+      "credentialId": "JIqydFhsNkvPCF_ZGA8mg6k0DZ5ChfcPxososy_wBbs",
+      "algorithmName": "ES256 (ECDSA P-256)",
+      "publicKeyHex": "a50102032620012158202071e1617b2abea4bb9ec861296f4765873ec914c900731e20a353494d343fe12258207074ab96690a4a4f258a6e6f10e731605c1e8481b19c2df60715c818b88f684e",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYICBx4WF7Kr6ku57IYSlvR2WHPskUyQBzHiCjU0lNND/hIlggcHSr\nlmkKSk8lim5vEOcxYFwehIGxnC32BxXIGLiPaE4=\n-----END PUBLIC KEY-----",
+      "rawAuthDataHex": "cfde90e4fa2cc5e14a671fcc19627c350e18dda352bec50f6110f2a31c33044d4500000001010203040506070801020304050607080020248ab274586c364bcf085fd9180f2683a9340d9e4285f70fc68b28b32ff005bba50102032620012158202071e1617b2abea4bb9ec861296f4765873ec914c900731e20a353494d343fe12258207074ab96690a4a4f258a6e6f10e731605c1e8481b19c2df60715c818b88f684e",
+      "rawClientDataJSON": "{\"type\":\"webauthn.create\",\"challenge\":\"n820uzg62l4XKQbh72SX85Tg-FiuXencXkBiovtSHjM\",\"origin\":\"https://nt101.test\",\"crossOrigin\":false}",
+      "deviceType": "platform",
+      "deviceName": "Windows Hello (Sinh trắc / TPM)",
+      "transports": [
+        "internal"
+      ],
+      "clientData": {
+        "type": "webauthn.create",
+        "challenge": "n820uzg62l4XKQbh72SX85Tg-FiuXencXkBiovtSHjM",
+        "origin": "https://nt101.test",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "cfde90e4fa2cc5e14a671fcc19627c350e18dda352bec50f6110f2a31c33044d",
+        "flags": {
+          "userPresent": true,
+          "userVerified": true,
+          "attestedCredentialData": true,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 69
+        },
+        "counter": 1,
+        "aaguidHex": "01020304050607080102030405060708"
+      },
+      "details": "Đăng ký thành công Windows Hello (Sinh trắc / TPM). SignCount=1"
+    },
+    {
+      "id": "9b6c0f68-f9c7-4fc3-9396-1ced29b9e3ec",
+      "timestamp": "2026-11-29T00:50:34.920Z",
+      "username": "sonn",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "10.10.20.31",
+      "origin": "https://10.10.20.31",
+      "challenge": "TLXViAp3eONvrnM0MsTy3eS32Qf-CQ4S4Qsm9epRm-c",
+      "credentialId": "NPTTHJikf_uStTPcxkJK79iGKlGvpmlu",
+      "algorithmName": "ES256 (ECDSA P-256 • USB Keyfile)",
+      "publicKeyHex": "3059301306072a8648ce3d020106082a8648ce3d03010703420004b2ae3e48f7bfe148391e117b20e44e8e0ade27410b05672b7ce91294bf6caa0529fff35c20f89981a11c6b87d9176123c9991628ead0e306aa41e9dc466b3d0f",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEsq4+SPe/4Ug5HhF7IOROjgreJ0EL\nBWcrfOkSlL9sqgUp//NcIPiZgaEca4fZF2EjyZkWKOrQ4waqQencRms9Dw==\n-----END PUBLIC KEY-----",
+      "signatureHex": "1263b85a37762d65f0e740efe93a99bcf4783b1ea04df9ffc46fea057afeee12a41fb3fccc9a6c84c1392a34f3b51f63271d70ed7a55f967aa14b68a0dc7afb5",
+      "rawClientDataJSON": "{\"type\":\"usb-keyfile.get\",\"challenge\":\"TLXViAp3eONvrnM0MsTy3eS32Qf-CQ4S4Qsm9epRm-c\",\"origin\":\"https://10.10.20.31\",\"rpId\":\"10.10.20.31\",\"crossOrigin\":false}",
+      "deviceType": "usb-drive",
+      "deviceName": "Ổ đĩa USB Keyfile (.nt101key)",
+      "transports": [
+        "usb-drive"
+      ],
+      "clientData": {
+        "type": "usb-keyfile.get",
+        "challenge": "TLXViAp3eONvrnM0MsTy3eS32Qf-CQ4S4Qsm9epRm-c",
+        "origin": "https://10.10.20.31",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "27fb28d46ff9c9b584e68fe4c35f987890b1346d50eab8f077d0d2b459fcb035",
+        "flags": {
+          "userPresent": true,
+          "userVerified": false,
+          "attestedCredentialData": false,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 1
+        },
+        "counter": 3
+      },
+      "details": "Xác thực thành công qua Ổ đĩa USB Keyfile (.nt101key). SignCounter tăng từ 2 lên 3"
+    },
+    {
+      "id": "151517fd-00aa-48d3-83ca-529bbfd10a57",
+      "timestamp": "2026-11-29T00:45:06.407Z",
+      "username": "sonn",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "nt101.test",
+      "origin": "https://nt101.test",
+      "challenge": "ze5hxBSsxG0EqxP-CgJoEWz2SRpl2Z4Cjs3QW8UF8OA",
+      "credentialId": "NPTTHJikf_uStTPcxkJK79iGKlGvpmlu",
+      "algorithmName": "ES256 (ECDSA P-256 • USB Keyfile)",
+      "publicKeyHex": "3059301306072a8648ce3d020106082a8648ce3d03010703420004b2ae3e48f7bfe148391e117b20e44e8e0ade27410b05672b7ce91294bf6caa0529fff35c20f89981a11c6b87d9176123c9991628ead0e306aa41e9dc466b3d0f",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEsq4+SPe/4Ug5HhF7IOROjgreJ0EL\nBWcrfOkSlL9sqgUp//NcIPiZgaEca4fZF2EjyZkWKOrQ4waqQencRms9Dw==\n-----END PUBLIC KEY-----",
+      "signatureHex": "f862b83e58878818e640f99abe54ff61a55cfae205a029d79fdb9beb07ec8271f3799c478b58c7a51b72c5eb04a07c62098cd87f144f85bb079e63108d240a17",
+      "rawClientDataJSON": "{\"type\":\"usb-keyfile.get\",\"challenge\":\"ze5hxBSsxG0EqxP-CgJoEWz2SRpl2Z4Cjs3QW8UF8OA\",\"origin\":\"https://nt101.test\",\"rpId\":\"nt101.test\",\"crossOrigin\":false}",
+      "deviceType": "usb-drive",
+      "deviceName": "Ổ đĩa USB Keyfile (.nt101key)",
+      "transports": [
+        "usb-drive"
+      ],
+      "clientData": {
+        "type": "usb-keyfile.get",
+        "challenge": "ze5hxBSsxG0EqxP-CgJoEWz2SRpl2Z4Cjs3QW8UF8OA",
+        "origin": "https://nt101.test",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "cfde90e4fa2cc5e14a671fcc19627c350e18dda352bec50f6110f2a31c33044d",
+        "flags": {
+          "userPresent": true,
+          "userVerified": false,
+          "attestedCredentialData": false,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 1
+        },
+        "counter": 2
+      },
+      "details": "Xác thực thành công qua Ổ đĩa USB Keyfile (.nt101key). SignCounter tăng từ 1 lên 2"
+    },
+    {
+      "id": "4423a767-40bf-488f-9617-1e82b09e65e0",
+      "timestamp": "2026-11-29T00:43:04.875Z",
+      "username": "sonn",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "nt101.test",
+      "origin": "https://nt101.test",
+      "challenge": "WMHpVc3dq_rbaCC3ehDeJOv3ABmwEzKwDYE-192FMdI",
+      "credentialId": "NPTTHJikf_uStTPcxkJK79iGKlGvpmlu",
+      "algorithmName": "ES256 (ECDSA P-256 • USB Keyfile)",
+      "publicKeyHex": "3059301306072a8648ce3d020106082a8648ce3d03010703420004b2ae3e48f7bfe148391e117b20e44e8e0ade27410b05672b7ce91294bf6caa0529fff35c20f89981a11c6b87d9176123c9991628ead0e306aa41e9dc466b3d0f",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEsq4+SPe/4Ug5HhF7IOROjgreJ0EL\nBWcrfOkSlL9sqgUp//NcIPiZgaEca4fZF2EjyZkWKOrQ4waqQencRms9Dw==\n-----END PUBLIC KEY-----",
+      "signatureHex": "e68e9563c181966d6b36c4f9774036b34ac58b1af3b0f7ee2afd2f5140610998e7bad9df1d54ee7ccc0365fa7982e79e560a212e8f182a794436854ca5376af3",
+      "rawClientDataJSON": "{\"type\":\"usb-keyfile.get\",\"challenge\":\"WMHpVc3dq_rbaCC3ehDeJOv3ABmwEzKwDYE-192FMdI\",\"origin\":\"https://nt101.test\",\"rpId\":\"nt101.test\",\"crossOrigin\":false}",
+      "deviceType": "usb-drive",
+      "deviceName": "Ổ đĩa USB Keyfile (.nt101key)",
+      "transports": [
+        "usb-drive"
+      ],
+      "clientData": {
+        "type": "usb-keyfile.get",
+        "challenge": "WMHpVc3dq_rbaCC3ehDeJOv3ABmwEzKwDYE-192FMdI",
+        "origin": "https://nt101.test",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "cfde90e4fa2cc5e14a671fcc19627c350e18dda352bec50f6110f2a31c33044d",
+        "flags": {
+          "userPresent": true,
+          "userVerified": false,
+          "attestedCredentialData": false,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 1
+        },
+        "counter": 1
+      },
+      "details": "Xác thực thành công qua Ổ đĩa USB Keyfile (.nt101key). SignCounter tăng từ 0 lên 1"
+    },
+    {
+      "id": "f0173889-bb9c-4cc4-b9e9-54bf05f41d3f",
+      "timestamp": "2026-11-29T00:25:13.051Z",
+      "username": "sonn",
+      "action": "REGISTRATION",
+      "status": "SUCCESS",
+      "rpId": "nt101.test",
+      "origin": "https://nt101.test",
+      "challenge": "TO2d0jZI1unG80QGuFDsOixb6ZIPoQGB15eCNYQ601E",
+      "credentialId": "NPTTHJikf_uStTPcxkJK79iGKlGvpmlu",
+      "algorithmName": "ES256 (ECDSA P-256 • USB Keyfile)",
+      "publicKeyHex": "3059301306072a8648ce3d020106082a8648ce3d03010703420004b2ae3e48f7bfe148391e117b20e44e8e0ade27410b05672b7ce91294bf6caa0529fff35c20f89981a11c6b87d9176123c9991628ead0e306aa41e9dc466b3d0f",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEsq4+SPe/4Ug5HhF7IOROjgreJ0EL\nBWcrfOkSlL9sqgUp//NcIPiZgaEca4fZF2EjyZkWKOrQ4waqQencRms9Dw==\n-----END PUBLIC KEY-----",
+      "rawClientDataJSON": "{\"type\":\"usb-keyfile.create\",\"challenge\":\"TO2d0jZI1unG80QGuFDsOixb6ZIPoQGB15eCNYQ601E\",\"origin\":\"https://nt101.test\",\"crossOrigin\":false}",
+      "deviceType": "usb-drive",
+      "deviceName": "Ổ đĩa USB Keyfile (.nt101key)",
+      "transports": [
+        "usb-drive"
+      ],
+      "clientData": {
+        "type": "usb-keyfile.create",
+        "challenge": "TO2d0jZI1unG80QGuFDsOixb6ZIPoQGB15eCNYQ601E",
+        "origin": "https://nt101.test",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "cfde90e4fa2cc5e14a671fcc19627c350e18dda352bec50f6110f2a31c33044d",
+        "flags": {
+          "userPresent": true,
+          "userVerified": false,
+          "attestedCredentialData": true,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 65
+        },
+        "counter": 0
+      },
+      "details": "Đăng ký thành công Ổ đĩa USB Keyfile (.nt101key) (ECDSA P-256). File khóa lưu trên ổ USB."
+    },
+    {
+      "id": "01b396a9-5f7f-4ea3-9e10-ec6e063d794f",
+      "timestamp": "2026-11-29T00:20:42.528Z",
+      "username": "phishing_victim",
+      "action": "AUTHENTICATION",
+      "status": "FAILED",
+      "rpId": "nt101.test",
+      "origin": "https://nt101.test:4000",
+      "challenge": "AcAqea8GShc2jU1NmWatu1C5t0EyBfupvYvkV8vkJ9g",
+      "errorMessage": "PHISHING ATTACK PHÁT HIỆN: Origin nhận được [https://nt101.test:4000] không khớp với Relying Party Origin đã cấu hình.",
+      "details": "Cơ chế Origin Binding của trình duyệt ghi nhận domain thật của tab đang duyệt là https://nt101.test:4000. Khóa FIDO2 gắn chặt với nt101.test nên việc trích xuất khóa trên trang giả mạo hoàn toàn bất khả thi."
+    },
+    {
+      "id": "96d7e53f-04d3-461f-8be6-f7defc2789c0",
+      "timestamp": "2026-11-29T00:20:20.177Z",
+      "username": "user_demo",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "nt101.test",
+      "origin": "https://nt101.test:8443",
+      "challenge": "z_Cy26fIvpmdZhxeH4O2-lHdF-6vZc7TZswQH7b-hYU",
+      "details": "Xác thực thành công. Origin [https://nt101.test:8443] trùng khớp 100% với RP ID [nt101.test]."
+    },
+    {
+      "id": "4b6f0e1d-854d-41fa-8482-cf79ff987c0d",
+      "timestamp": "2026-11-28T23:20:29.153Z",
+      "username": "user_demo",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "nt101.test",
+      "origin": "https://nt101.test:8443",
+      "challenge": "9pb8j9pvWSccUF5lTgP1mYb5UhM0FgJ73sqxKTNvjho",
+      "details": "Xác thực thành công. Origin [https://nt101.test:8443] trùng khớp 100% với RP ID [nt101.test]."
+    },
+    {
+      "id": "356af246-14d4-4f14-96b5-5054a4af8e75",
+      "timestamp": "2026-11-28T23:20:29.124Z",
+      "username": "phishing_victim",
+      "action": "AUTHENTICATION",
+      "status": "FAILED",
+      "rpId": "nt101.test",
+      "origin": "https://nt101.test:4000",
+      "challenge": "HvZOnW5I0Uq3HeiJcEW6B6TjQYmsTGW-xgqr3x9c3CY",
+      "errorMessage": "PHISHING ATTACK PHÁT HIỆN: Origin nhận được [https://nt101.test:4000] không khớp với Relying Party Origin đã cấu hình.",
+      "details": "Cơ chế Origin Binding của trình duyệt ghi nhận domain thật của tab đang duyệt là https://nt101.test:4000. Khóa FIDO2 gắn chặt với nt101.test nên việc trích xuất khóa trên trang giả mạo hoàn toàn bất khả thi."
+    },
+    {
+      "id": "9024c00b-c78e-4ac3-b17e-0bcdf2b360ac",
+      "timestamp": "2026-11-28T23:19:04.050Z",
+      "username": "phishing_victim",
+      "action": "AUTHENTICATION",
+      "status": "FAILED",
+      "rpId": "nt101.test",
+      "origin": "https://nt101.test",
+      "challenge": "WzynQ3nP89CFx8RME755cxq06D1MLRcfBV4xSDMibUA",
+      "errorMessage": "PHISHING ATTACK PHÁT HIỆN: Origin nhận được [https://nt101.test] không khớp với Relying Party Origin đã cấu hình.",
+      "details": "Cơ chế Origin Binding của trình duyệt ghi nhận domain thật của tab đang duyệt là https://nt101.test. Khóa FIDO2 gắn chặt với nt101.test nên việc trích xuất khóa trên trang giả mạo hoàn toàn bất khả thi."
+    },
+    {
+      "id": "834420fa-bf3c-497b-8c1b-76b539c000e2",
+      "timestamp": "2026-11-28T22:33:40.489Z",
+      "username": "son",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "localhost",
+      "origin": "http://localhost:3005",
+      "challenge": "s-usIQrgpDXFbfWrDMO785_ya5uZZGAaXVQd9NQqY6s",
+      "credentialId": "5zk90WGZlHVQI58Y2KDJ4QTc0Jnpsc4q",
+      "algorithmName": "ES256 (ECDSA P-256 • USB Keyfile)",
+      "publicKeyHex": "3059301306072a8648ce3d020106082a8648ce3d03010703420004f091da4eceb9c7e91f8738728911338883249ba7e58eb8b4ea2079875ba87fb3c21e89b20478ad524d1333e520dcc16f4cedb4b8aac8cab0cb06e1be814e5fce",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE8JHaTs65x+kfhzhyiREziIMkm6fl\njri06iB5h1uof7PCHomyBHitUk0TM+Ug3MFvTO20uKrIyrDLBuG+gU5fzg==\n-----END PUBLIC KEY-----",
+      "signatureHex": "38e2409c6968dd6afaafec5042f4e63cf49e6c57656ed2859192d92a223ed1dcde457a17c99fd31ede4034467c4e252ab6c2c53e105d564a78825cc8e8ed42a6",
+      "rawClientDataJSON": "{\"type\":\"usb-keyfile.get\",\"challenge\":\"s-usIQrgpDXFbfWrDMO785_ya5uZZGAaXVQd9NQqY6s\",\"origin\":\"http://localhost:3005\",\"rpId\":\"localhost\",\"crossOrigin\":false}",
+      "deviceType": "usb-drive",
+      "deviceName": "Ổ đĩa USB Keyfile (.nt101key)",
+      "transports": [
+        "usb-drive"
+      ],
+      "clientData": {
+        "type": "usb-keyfile.get",
+        "challenge": "s-usIQrgpDXFbfWrDMO785_ya5uZZGAaXVQd9NQqY6s",
+        "origin": "http://localhost:3005",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d9763",
+        "flags": {
+          "userPresent": true,
+          "userVerified": false,
+          "attestedCredentialData": false,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 1
+        },
+        "counter": 1
+      },
+      "details": "Xác thực thành công qua Ổ đĩa USB Keyfile (.nt101key). SignCounter tăng từ 0 lên 1"
+    },
+    {
+      "id": "8e96f6a5-edf7-48d2-85c7-2ad99d05355b",
+      "timestamp": "2026-11-28T22:33:13.556Z",
+      "username": "son",
+      "action": "REGISTRATION",
+      "status": "SUCCESS",
+      "rpId": "localhost",
+      "origin": "http://localhost:3005",
+      "challenge": "PeDomygHGIdltFug2w5eZubiiIU2eQp6JJ9Or6tDVjg",
+      "credentialId": "5zk90WGZlHVQI58Y2KDJ4QTc0Jnpsc4q",
+      "algorithmName": "ES256 (ECDSA P-256 • USB Keyfile)",
+      "publicKeyHex": "3059301306072a8648ce3d020106082a8648ce3d03010703420004f091da4eceb9c7e91f8738728911338883249ba7e58eb8b4ea2079875ba87fb3c21e89b20478ad524d1333e520dcc16f4cedb4b8aac8cab0cb06e1be814e5fce",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE8JHaTs65x+kfhzhyiREziIMkm6fl\njri06iB5h1uof7PCHomyBHitUk0TM+Ug3MFvTO20uKrIyrDLBuG+gU5fzg==\n-----END PUBLIC KEY-----",
+      "rawClientDataJSON": "{\"type\":\"usb-keyfile.create\",\"challenge\":\"PeDomygHGIdltFug2w5eZubiiIU2eQp6JJ9Or6tDVjg\",\"origin\":\"http://localhost:3005\",\"crossOrigin\":false}",
+      "deviceType": "usb-drive",
+      "deviceName": "Ổ đĩa USB Keyfile (.nt101key)",
+      "transports": [
+        "usb-drive"
+      ],
+      "clientData": {
+        "type": "usb-keyfile.create",
+        "challenge": "PeDomygHGIdltFug2w5eZubiiIU2eQp6JJ9Or6tDVjg",
+        "origin": "http://localhost:3005",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d9763",
+        "flags": {
+          "userPresent": true,
+          "userVerified": false,
+          "attestedCredentialData": true,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 65
+        },
+        "counter": 0
+      },
+      "details": "Đăng ký thành công Ổ đĩa USB Keyfile (.nt101key) (ECDSA P-256). File khóa lưu trên ổ USB."
+    },
+    {
+      "id": "c88f5e99-1ffb-4d2e-a6d3-9c5f0446cbb4",
+      "timestamp": "2026-11-28T10:00:15.126Z",
+      "username": "theson",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "localhost",
+      "origin": "http://localhost:3005",
+      "challenge": "aPsLz710Bibx2Mo3uSUQdEg65bYeK5Odz0jluqoL26Q",
+      "credentialId": "u70T1E_6MQEVNvxttJoQWnUs4gRBsu4W",
+      "algorithmName": "ES256 (ECDSA P-256 • USB Keyfile)",
+      "publicKeyHex": "3059301306072a8648ce3d020106082a8648ce3d030107034200041e19b533585608379d1690e1ce9089e678f05af1869f070e6a28a0b7ed87cd07ea91a5fcb06094b43aec5c5d4599b71363323915461476b8bdbdfe63d6024393",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHhm1M1hWCDedFpDhzpCJ5njwWvGG\nnwcOaiigt+2HzQfqkaX8sGCUtDrsXF1FmbcTYzI5FUYUdri9vf5j1gJDkw==\n-----END PUBLIC KEY-----",
+      "signatureHex": "b54bcab501e2cedf63ce264159e7e677e85e99d12d35d71cc2f3d84eed2ef0a2394c0adc207fcd4ef34d912ab99d58d91e6e4d4ace3b16419b3b7fcfbae4c863",
+      "rawClientDataJSON": "{\"type\":\"usb-keyfile.get\",\"challenge\":\"aPsLz710Bibx2Mo3uSUQdEg65bYeK5Odz0jluqoL26Q\",\"origin\":\"http://localhost:3005\",\"rpId\":\"localhost\",\"crossOrigin\":false}",
+      "deviceType": "usb-drive",
+      "deviceName": "Ổ đĩa USB Keyfile (.nt101key)",
+      "transports": [
+        "usb-drive"
+      ],
+      "clientData": {
+        "type": "usb-keyfile.get",
+        "challenge": "aPsLz710Bibx2Mo3uSUQdEg65bYeK5Odz0jluqoL26Q",
+        "origin": "http://localhost:3005",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d9763",
+        "flags": {
+          "userPresent": true,
+          "userVerified": false,
+          "attestedCredentialData": false,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 1
+        },
+        "counter": 2
+      },
+      "details": "Xác thực thành công qua Ổ đĩa USB Keyfile (.nt101key). SignCounter tăng từ 1 lên 2"
+    },
+    {
+      "id": "48e26d79-19c9-46d9-81fc-5f09ff411c98",
+      "timestamp": "2026-11-28T09:59:54.675Z",
+      "username": "s",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "localhost",
+      "origin": "http://localhost:3005",
+      "challenge": "8C54uBQRiYrMR7tEj22UMRjo5jAaGs8ee2pisEGn84M",
+      "credentialId": "4Sd24Hocs2ZP9EiH3dc0jSwYuDTGygv8PPPgatwW-G8",
+      "algorithmName": "ES256 (ECDSA P-256)",
+      "publicKeyHex": "a5010203262001215820e28af31885896e23ae48874815a94d9c24229e63f5ffe51526dca890580af3f4225820d2620f049699578dd9f0a6456932766a8add607ea8b4eabf2a30e0895eb165ad",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYIOKK8xiFiW4jrkiHSBWpTZwkIp5j9f/lFSbcqJBYCvP0Ilgg0mIP\nBJaZV43Z8KZFaTJ2aordYH6otOq/KjDgiV6xZa0=\n-----END PUBLIC KEY-----",
+      "signatureHex": "3046022100a5be223f1d18bf6df3432d3800f3ea7ca7d118410f07ac1d92bee17e413a4ee1022100ab790249b79820b096b49abcf09798a7d1846ee3c404419fdeed2a552c6a6637",
+      "rawAuthDataHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d97630500000004",
+      "rawClientDataJSON": "{\"type\":\"webauthn.get\",\"challenge\":\"8C54uBQRiYrMR7tEj22UMRjo5jAaGs8ee2pisEGn84M\",\"origin\":\"http://localhost:3005\",\"crossOrigin\":false}",
+      "deviceType": "singleDevice",
+      "deviceName": "Windows Hello (Sinh trắc / TPM)",
+      "transports": [
+        "internal"
+      ],
+      "clientData": {
+        "type": "webauthn.get",
+        "challenge": "8C54uBQRiYrMR7tEj22UMRjo5jAaGs8ee2pisEGn84M",
+        "origin": "http://localhost:3005",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d9763",
+        "flags": {
+          "userPresent": true,
+          "userVerified": true,
+          "attestedCredentialData": false,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 5
+        },
+        "counter": 4
+      },
+      "details": "Xác thực thành công qua Windows Hello (Sinh trắc / TPM). SignCounter tăng từ 3 lên 4"
+    },
+    {
+      "id": "0e986bea-0c48-47f5-b01d-ff7f9e2b9221",
+      "timestamp": "2026-11-28T09:44:50.122Z",
+      "username": "theson",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "localhost",
+      "origin": "http://localhost:3005",
+      "challenge": "CzuAXAjWwkWpgCfJIPVkzdSaTkHOVYHPh_3n9D79kwI",
+      "credentialId": "u70T1E_6MQEVNvxttJoQWnUs4gRBsu4W",
+      "algorithmName": "ES256 (ECDSA P-256 • USB Keyfile)",
+      "publicKeyHex": "3059301306072a8648ce3d020106082a8648ce3d030107034200041e19b533585608379d1690e1ce9089e678f05af1869f070e6a28a0b7ed87cd07ea91a5fcb06094b43aec5c5d4599b71363323915461476b8bdbdfe63d6024393",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHhm1M1hWCDedFpDhzpCJ5njwWvGG\nnwcOaiigt+2HzQfqkaX8sGCUtDrsXF1FmbcTYzI5FUYUdri9vf5j1gJDkw==\n-----END PUBLIC KEY-----",
+      "signatureHex": "776498c57bf1ae92b9c88dc6ed76585d8fb9478ce1a4b085a74c1b2ab8dcd0f2c21ad09f901022a67eaa9b91fe8bad319adbd332e9c9a8fed8c682ff31653200",
+      "rawClientDataJSON": "{\"type\":\"usb-keyfile.get\",\"challenge\":\"CzuAXAjWwkWpgCfJIPVkzdSaTkHOVYHPh_3n9D79kwI\",\"origin\":\"http://localhost:3005\",\"rpId\":\"localhost\",\"crossOrigin\":false}",
+      "deviceType": "usb-drive",
+      "deviceName": "Ổ đĩa USB Keyfile (.nt101key)",
+      "transports": [
+        "usb-drive"
+      ],
+      "clientData": {
+        "type": "usb-keyfile.get",
+        "challenge": "CzuAXAjWwkWpgCfJIPVkzdSaTkHOVYHPh_3n9D79kwI",
+        "origin": "http://localhost:3005",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d9763",
+        "flags": {
+          "userPresent": true,
+          "userVerified": false,
+          "attestedCredentialData": false,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 1
+        },
+        "counter": 1
+      },
+      "details": "Xác thực thành công qua Ổ đĩa USB Keyfile (.nt101key). SignCounter tăng từ 0 lên 1"
+    },
+    {
+      "id": "502f9d9f-1cc5-417f-8470-47eaea89065c",
+      "timestamp": "2026-11-28T09:40:12.360Z",
+      "username": "Q",
+      "action": "AUTHENTICATION",
+      "status": "FAILED",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "NsINXN8Mvru5uJGb89RaYvhcatNMT4rsZWvvXI8mML4",
+      "credentialId": "nCVo40UipGduB55WvUrRFg",
+      "errorMessage": "REPLAY ATTACK PHÁT HIỆN: Thử thách (Challenge Nonce) đã bị sử dụng trong phiên trước hoặc đã hết hạn TTL (W3C §7.2).",
+      "details": "Hệ thống từ chối yêu cầu do máy chủ áp dụng nguyên tắc Single-Use Nonce & Timestamp TTL. Gói tin xác thực bị phát lại bị chặn đứng."
+    },
+    {
+      "id": "49a2e7d9-5ede-4794-87df-7d8607ad47b1",
+      "timestamp": "2026-11-28T09:40:12.021Z",
+      "username": "Q",
+      "action": "AUTHENTICATION",
+      "status": "FAILED",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "NsINXN8Mvru5uJGb89RaYvhcatNMT4rsZWvvXI8mML4",
+      "credentialId": "nCVo40UipGduB55WvUrRFg",
+      "errorMessage": "REPLAY ATTACK PHÁT HIỆN: Thử thách (Challenge Nonce) đã bị sử dụng trong phiên trước hoặc đã hết hạn TTL (W3C §7.2).",
+      "details": "Hệ thống từ chối yêu cầu do máy chủ áp dụng nguyên tắc Single-Use Nonce & Timestamp TTL. Gói tin xác thực bị phát lại bị chặn đứng."
+    },
+    {
+      "id": "5542df78-d6b9-4120-ae48-9927a807c0b6",
+      "timestamp": "2026-11-28T09:40:00.580Z",
+      "username": "Q",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "localhost",
+      "origin": "http://localhost:3005",
+      "challenge": "NsINXN8Mvru5uJGb89RaYvhcatNMT4rsZWvvXI8mML4",
+      "credentialId": "nCVo40UipGduB55WvUrRFg",
+      "algorithmName": "ES256 (ECDSA P-256)",
+      "publicKeyHex": "a5010203262001215820749a4285129f8d7615db698cbe3871f047f6b96b4dbe2c0a714415080a7d27122258205a4c118cf0aec79581359df354df27f6842221aef2467ab95876a21a528e1c61",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYIHSaQoUSn412FdtpjL44cfBH9rlrTb4sCnFEFQgKfScSIlggWkwR\njPCux5WBNZ3zVN8n9oQiIa7yRnq5WHaiGlKOHGE=\n-----END PUBLIC KEY-----",
+      "signatureHex": "3046022100e0e81b319ab12f3c2100f0783543ab6350c1e615698f56392a909d44c76a9a11022100c72ad2ac5f6967698adc20c617584b901790105fa88f137b7c84c28763c624b6",
+      "rawAuthDataHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d97631900000000",
+      "rawClientDataJSON": "{\"type\":\"webauthn.get\",\"challenge\":\"NsINXN8Mvru5uJGb89RaYvhcatNMT4rsZWvvXI8mML4\",\"origin\":\"http://localhost:3005\",\"crossOrigin\":false}",
+      "deviceType": "multiDevice",
+      "deviceName": "Điện thoại thông minh (Passkey)",
+      "transports": [
+        "hybrid",
+        "internal"
+      ],
+      "clientData": {
+        "type": "webauthn.get",
+        "challenge": "NsINXN8Mvru5uJGb89RaYvhcatNMT4rsZWvvXI8mML4",
+        "origin": "http://localhost:3005",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d9763",
+        "flags": {
+          "userPresent": true,
+          "userVerified": false,
+          "attestedCredentialData": false,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 25
+        },
+        "counter": 0
+      },
+      "details": "Xác thực thành công qua Điện thoại thông minh (Passkey). SignCounter tăng từ 0 lên 0"
+    },
+    {
+      "id": "7ab81f06-4f0e-48bd-90b2-0bbb6709d46c",
+      "timestamp": "2026-11-28T09:39:23.620Z",
+      "username": "theson",
+      "action": "REGISTRATION",
+      "status": "SUCCESS",
+      "rpId": "localhost",
+      "origin": "http://localhost:3005",
+      "challenge": "Cl5u9N4P656rnGX0n5tiikSA5Vf8DiktAbyA3sQZYqw",
+      "credentialId": "u70T1E_6MQEVNvxttJoQWnUs4gRBsu4W",
+      "algorithmName": "ES256 (ECDSA P-256 • USB Keyfile)",
+      "publicKeyHex": "3059301306072a8648ce3d020106082a8648ce3d030107034200041e19b533585608379d1690e1ce9089e678f05af1869f070e6a28a0b7ed87cd07ea91a5fcb06094b43aec5c5d4599b71363323915461476b8bdbdfe63d6024393",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHhm1M1hWCDedFpDhzpCJ5njwWvGG\nnwcOaiigt+2HzQfqkaX8sGCUtDrsXF1FmbcTYzI5FUYUdri9vf5j1gJDkw==\n-----END PUBLIC KEY-----",
+      "rawClientDataJSON": "{\"type\":\"usb-keyfile.create\",\"challenge\":\"Cl5u9N4P656rnGX0n5tiikSA5Vf8DiktAbyA3sQZYqw\",\"origin\":\"http://localhost:3005\",\"crossOrigin\":false}",
+      "deviceType": "usb-drive",
+      "deviceName": "Ổ đĩa USB Keyfile (.nt101key)",
+      "transports": [
+        "usb-drive"
+      ],
+      "clientData": {
+        "type": "usb-keyfile.create",
+        "challenge": "Cl5u9N4P656rnGX0n5tiikSA5Vf8DiktAbyA3sQZYqw",
+        "origin": "http://localhost:3005",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d9763",
+        "flags": {
+          "userPresent": true,
+          "userVerified": false,
+          "attestedCredentialData": true,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 65
+        },
+        "counter": 0
+      },
+      "details": "Đăng ký thành công Ổ đĩa USB Keyfile (.nt101key) (ECDSA P-256). File khóa lưu trên ổ USB."
+    },
+    {
+      "id": "fa3e4677-e3d4-469b-a399-1e7415ae1358",
+      "timestamp": "2026-10-21T06:34:02.564Z",
+      "username": "Q",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "nsHx3e--6myC0TiGj1npy_-SW3Q7YCfFw408eNBOuTM",
+      "credentialId": "nCVo40UipGduB55WvUrRFg",
+      "algorithmName": "ES256 (ECDSA P-256)",
+      "publicKeyHex": "a5010203262001215820749a4285129f8d7615db698cbe3871f047f6b96b4dbe2c0a714415080a7d27122258205a4c118cf0aec79581359df354df27f6842221aef2467ab95876a21a528e1c61",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYIHSaQoUSn412FdtpjL44cfBH9rlrTb4sCnFEFQgKfScSIlggWkwR\njPCux5WBNZ3zVN8n9oQiIa7yRnq5WHaiGlKOHGE=\n-----END PUBLIC KEY-----",
+      "signatureHex": "3046022100c187c5c5ea81fa3cbd72924253caa5449f913a475b2063014bcfde4a1072d3560221008421ff56f67d885976602acc0d84e39ef62f16770e2afd73a3551af6a46274f3",
+      "rawAuthDataHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d97631d00000000",
+      "rawClientDataJSON": "{\"type\":\"webauthn.get\",\"challenge\":\"nsHx3e--6myC0TiGj1npy_-SW3Q7YCfFw408eNBOuTM\",\"origin\":\"http://localhost:3000\",\"crossOrigin\":false}",
+      "clientData": {
+        "type": "webauthn.get",
+        "challenge": "nsHx3e--6myC0TiGj1npy_-SW3Q7YCfFw408eNBOuTM",
+        "origin": "http://localhost:3000",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d9763",
+        "flags": {
+          "userPresent": true,
+          "userVerified": true,
+          "attestedCredentialData": false,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 29
+        },
+        "counter": 0
+      },
+      "details": "Xác thực thành công qua Public-Key Cryptography. SignCounter tăng từ 0 lên 0"
+    },
+    {
+      "id": "9f649777-5e99-4cc7-aa66-6710a473bc95",
+      "timestamp": "2026-10-21T06:33:07.609Z",
+      "username": "s",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "OL6zLEeJVlCzPxVaWE9GFb4-MXJ3KJV8CQIz3qaOyFg",
+      "credentialId": "4Sd24Hocs2ZP9EiH3dc0jSwYuDTGygv8PPPgatwW-G8",
+      "algorithmName": "ES256 (ECDSA P-256)",
+      "publicKeyHex": "a5010203262001215820e28af31885896e23ae48874815a94d9c24229e63f5ffe51526dca890580af3f4225820d2620f049699578dd9f0a6456932766a8add607ea8b4eabf2a30e0895eb165ad",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYIOKK8xiFiW4jrkiHSBWpTZwkIp5j9f/lFSbcqJBYCvP0Ilgg0mIP\nBJaZV43Z8KZFaTJ2aordYH6otOq/KjDgiV6xZa0=\n-----END PUBLIC KEY-----",
+      "signatureHex": "3045022063fb0f2fbb469cb890a533fb017f41fa8afb13907eb03df76c96db9f7c2c33ea022100fc3f18178a1e885b4d099141dc1bc92868aaeaa1e271325472b162f3d9f6763d",
+      "rawAuthDataHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d97630500000003",
+      "rawClientDataJSON": "{\"type\":\"webauthn.get\",\"challenge\":\"OL6zLEeJVlCzPxVaWE9GFb4-MXJ3KJV8CQIz3qaOyFg\",\"origin\":\"http://localhost:3000\",\"crossOrigin\":false}",
+      "clientData": {
+        "type": "webauthn.get",
+        "challenge": "OL6zLEeJVlCzPxVaWE9GFb4-MXJ3KJV8CQIz3qaOyFg",
+        "origin": "http://localhost:3000",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d9763",
+        "flags": {
+          "userPresent": true,
+          "userVerified": true,
+          "attestedCredentialData": false,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 5
+        },
+        "counter": 3
+      },
+      "details": "Xác thực thành công qua Public-Key Cryptography. SignCounter tăng từ 2 lên 3"
+    },
+    {
+      "id": "687cb577-6a61-414d-afec-228da104c65e",
+      "timestamp": "2026-10-11T16:33:14.040Z",
+      "username": "Q",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "1E8bLLgiOWtHzRs7ddzr9QQFdx9KpE4lAzkxRgMD7do",
+      "credentialId": "nCVo40UipGduB55WvUrRFg",
+      "algorithmName": "ES256 (ECDSA P-256)",
+      "publicKeyHex": "a5010203262001215820749a4285129f8d7615db698cbe3871f047f6b96b4dbe2c0a714415080a7d27122258205a4c118cf0aec79581359df354df27f6842221aef2467ab95876a21a528e1c61",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYIHSaQoUSn412FdtpjL44cfBH9rlrTb4sCnFEFQgKfScSIlggWkwR\njPCux5WBNZ3zVN8n9oQiIa7yRnq5WHaiGlKOHGE=\n-----END PUBLIC KEY-----",
+      "signatureHex": "3044022029da302fda324abd60b268dfbdeb2dbec119a7fa251a785779abb19340bd9c31022020c73c6913a7d79a300147f6fbdec21dec2c50ba2494d68c4bd8b7163b833428",
+      "rawAuthDataHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d97631d00000000",
+      "rawClientDataJSON": "{\"type\":\"webauthn.get\",\"challenge\":\"1E8bLLgiOWtHzRs7ddzr9QQFdx9KpE4lAzkxRgMD7do\",\"origin\":\"http://localhost:3000\",\"crossOrigin\":false}",
+      "clientData": {
+        "type": "webauthn.get",
+        "challenge": "1E8bLLgiOWtHzRs7ddzr9QQFdx9KpE4lAzkxRgMD7do",
+        "origin": "http://localhost:3000",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d9763",
+        "flags": {
+          "userPresent": true,
+          "userVerified": true,
+          "attestedCredentialData": false,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 29
+        },
+        "counter": 0
+      },
+      "details": "Xác thực thành công qua Public-Key Cryptography. SignCounter tăng từ 0 lên 0"
+    },
+    {
+      "id": "36313b53-ce63-41ed-be23-e9358d2a2409",
+      "timestamp": "2026-10-11T16:32:41.649Z",
+      "username": "Q",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "VTVjwtKRP_Kd-GbO__KMIx37YCIT6jMOsOrpwlLm6nc",
+      "credentialId": "nCVo40UipGduB55WvUrRFg",
+      "algorithmName": "ES256 (ECDSA P-256)",
+      "publicKeyHex": "a5010203262001215820749a4285129f8d7615db698cbe3871f047f6b96b4dbe2c0a714415080a7d27122258205a4c118cf0aec79581359df354df27f6842221aef2467ab95876a21a528e1c61",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYIHSaQoUSn412FdtpjL44cfBH9rlrTb4sCnFEFQgKfScSIlggWkwR\njPCux5WBNZ3zVN8n9oQiIa7yRnq5WHaiGlKOHGE=\n-----END PUBLIC KEY-----",
+      "signatureHex": "3044022059f01f4ce638e0b823b6a1f6b4599d11802e305f8423e9089c04bb51448f27b5022028c1dc9c65d079e6000c7bd2fcc512505dac3257e52079ece0157d8b9e6e2465",
+      "rawAuthDataHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d97631900000000",
+      "rawClientDataJSON": "{\"type\":\"webauthn.get\",\"challenge\":\"VTVjwtKRP_Kd-GbO__KMIx37YCIT6jMOsOrpwlLm6nc\",\"origin\":\"http://localhost:3000\",\"crossOrigin\":false}",
+      "clientData": {
+        "type": "webauthn.get",
+        "challenge": "VTVjwtKRP_Kd-GbO__KMIx37YCIT6jMOsOrpwlLm6nc",
+        "origin": "http://localhost:3000",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d9763",
+        "flags": {
+          "userPresent": true,
+          "userVerified": false,
+          "attestedCredentialData": false,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 25
+        },
+        "counter": 0
+      },
+      "details": "Xác thực thành công qua Public-Key Cryptography. SignCounter tăng từ 0 lên 0"
+    },
+    {
+      "id": "444cf008-104a-4afe-bf64-a55bb14222a9",
+      "timestamp": "2026-10-07T16:27:51.156Z",
+      "username": "s",
+      "action": "AUTHENTICATION",
+      "status": "FAILED",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "DPZI5TC85TBWdVPpE6th3suZxdbnuhRthYAhgSqCJoI",
+      "credentialId": "4Sd24Hocs2ZP9EiH3dc0jSwYuDTGygv8PPPgatwW-G8",
+      "errorMessage": "REPLAY ATTACK PHÁT HIỆN: Thử thách (Challenge Nonce) đã bị sử dụng trong phiên trước hoặc đã hết hạn TTL (W3C §7.2).",
+      "details": "Hệ thống từ chối yêu cầu do máy chủ áp dụng nguyên tắc Single-Use Nonce & Timestamp TTL. Gói tin xác thực bị phát lại bị chặn đứng."
+    },
+    {
+      "id": "b23077b5-9a35-419f-843b-614cdb231b2d",
+      "timestamp": "2026-10-07T16:25:36.939Z",
+      "username": "phishing_victim",
+      "action": "AUTHENTICATION",
+      "status": "FAILED",
+      "rpId": "localhost",
+      "origin": "http://localhost:4000",
+      "challenge": "5oS3sIVNosrUgA32gAyldTbjR5s6QxCik-nxFkF_2RA",
+      "errorMessage": "PHISHING ATTACK PHÁT HIỆN: Origin nhận được [http://localhost:4000] không khớp với Relying Party ID đã cấu hình.",
+      "details": "Cơ chế Origin Binding của trình duyệt ghi nhận domain thật của tab đang duyệt là http://localhost:4000. Khóa FIDO2 gắn chặt với localhost nên việc trích xuất khóa trên trang giả mạo hoàn toàn bất khả thi."
+    },
+    {
+      "id": "f5e77146-9373-460f-905f-9d1d2efd1bc8",
+      "timestamp": "2026-10-07T16:25:36.899Z",
+      "username": "user_demo",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "ZKqPMaHiypPgHBgcQBZMGXGIrUntokgdQZJszFdFL9o",
+      "details": "Xác thực thành công. Origin [http://localhost:3000] trùng khớp 100% với RP ID [localhost]."
+    },
+    {
+      "id": "f1a65c2d-3465-4ede-ba44-989319397990",
+      "timestamp": "2026-10-07T16:25:36.870Z",
+      "username": "s",
+      "action": "AUTHENTICATION",
+      "status": "FAILED",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "DPZI5TC85TBWdVPpE6th3suZxdbnuhRthYAhgSqCJoI",
+      "errorMessage": "REPLAY ATTACK PHÁT HIỆN: Thử thách (Challenge Nonce) đã bị sử dụng trong phiên trước hoặc đã hết hạn TTL (W3C §7.2).",
+      "details": "Hệ thống từ chối yêu cầu do máy chủ áp dụng nguyên tắc Single-Use Nonce & Timestamp TTL. Gói tin xác thực bị phát lại bị chặn đứng."
+    },
+    {
+      "id": "a9e21f7f-cdf8-42a8-8e7d-b37ece17397e",
+      "timestamp": "2026-10-07T16:17:35.509Z",
+      "username": "phishing_victim",
+      "action": "AUTHENTICATION",
+      "status": "FAILED",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "Xov8ghFjhmeVu5IjgGIW9E1yVW_Z4g5vyLKdg1TyaFM",
+      "errorMessage": "REPLAY ATTACK PHÁT HIỆN: Thử thách (Challenge Nonce) đã bị sử dụng trong phiên trước hoặc đã hết hạn TTL (W3C §7.2).",
+      "details": "Hệ thống từ chối yêu cầu do máy chủ áp dụng nguyên tắc Single-Use Nonce & Timestamp TTL. Gói tin xác thực bị phát lại bị chặn đứng."
+    },
+    {
+      "id": "4aa3116e-b6ad-4db1-b9f6-6ba1a75ade8e",
+      "timestamp": "2026-10-07T16:17:32.256Z",
+      "username": "phishing_victim",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "Zv6IuaTx9GuQViluGmc1GRkkM8newIV-ZwhljQhncaE",
+      "details": "Xác thực thành công. Origin [http://localhost:3000] trùng khớp 100% với RP ID [localhost]."
+    },
+    {
+      "id": "ff6ba752-c520-4f9d-93ab-93a59fb1f780",
+      "timestamp": "2026-10-07T16:17:24.085Z",
+      "username": "phishing_victim",
+      "action": "AUTHENTICATION",
+      "status": "FAILED",
+      "rpId": "localhost",
+      "origin": "http://localhost: 3000",
+      "challenge": "kzsxxn5p5MZuCqWItTBgy980eJrDWgM-nhvxb-cGGuk",
+      "errorMessage": "PHISHING ATTACK PHÁT HIỆN: Origin nhận được [http://localhost: 3000] không khớp với Relying Party ID đã cấu hình.",
+      "details": "Cơ chế Origin Binding của trình duyệt ghi nhận domain thật của tab đang duyệt là http://localhost: 3000. Khóa FIDO2 gắn chặt với localhost nên việc trích xuất khóa trên trang giả mạo hoàn toàn bất khả thi."
+    },
+    {
+      "id": "f52b345c-f80e-414f-8632-0766df56e3c5",
+      "timestamp": "2026-10-07T16:16:58.826Z",
+      "username": "phishing_victim",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "rIGMZjZvx-KZ8KM2zZ_dr6P82G1040NYEF6eOWvaDBI",
+      "details": "Xác thực thành công. Origin [http://localhost:3000] trùng khớp 100% với RP ID [localhost]."
+    },
+    {
+      "id": "2d875606-5c21-4f25-b93f-6792d160f1a8",
+      "timestamp": "2026-10-07T16:15:37.138Z",
+      "username": "phishing_victim",
+      "action": "AUTHENTICATION",
+      "status": "FAILED",
+      "rpId": "localhost",
+      "origin": "http://vietcombank.fake",
+      "challenge": "Xov8ghFjhmeVu5IjgGIW9E1yVW_Z4g5vyLKdg1TyaFM",
+      "errorMessage": "PHISHING ATTACK PHÁT HIỆN: Origin nhận được [http://vietcombank.fake] không khớp với Relying Party ID đã cấu hình.",
+      "details": "Cơ chế Origin Binding của trình duyệt ghi nhận domain thật của tab đang duyệt là http://vietcombank.fake. Khóa FIDO2 gắn chặt với localhost nên việc trích xuất khóa trên trang giả mạo hoàn toàn bất khả thi."
+    },
+    {
+      "id": "0b81182e-7ed4-4a28-acf8-9e2b435903a5",
+      "timestamp": "2026-10-07T16:15:37.107Z",
+      "username": "phishing_victim",
+      "action": "AUTHENTICATION",
+      "status": "FAILED",
+      "rpId": "localhost",
+      "origin": "http://localhost:4000",
+      "challenge": "BX8zyIfUZo3862aFlIf7GePnrzTCCRt4Ds7YO5D6qz8",
+      "errorMessage": "PHISHING ATTACK PHÁT HIỆN: Origin nhận được [http://localhost:4000] không khớp với Relying Party ID đã cấu hình.",
+      "details": "Cơ chế Origin Binding của trình duyệt ghi nhận domain thật của tab đang duyệt là http://localhost:4000. Khóa FIDO2 gắn chặt với localhost nên việc trích xuất khóa trên trang giả mạo hoàn toàn bất khả thi."
+    },
+    {
+      "id": "43938615-9302-479c-8930-d9a32c973706",
+      "timestamp": "2026-10-07T16:15:37.054Z",
+      "username": "user_demo",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "localhost",
+      "origin": "localhost:3000",
+      "challenge": "ihYvCGichekdCMj5x1XdoontuE1UtbQ7XsWJhKwOrBk",
+      "details": "Xác thực thành công. Origin [localhost:3000] trùng khớp 100% với RP ID [localhost]."
+    },
+    {
+      "id": "091e52b7-f1a8-48cd-860b-4b38547d3ddc",
+      "timestamp": "2026-10-07T16:15:37.027Z",
+      "username": "user_demo",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "rMkaE22du97i8GF02DVu9P65Mw0gC0YDljW017kUoW0",
+      "details": "Xác thực thành công. Origin [http://localhost:3000] trùng khớp 100% với RP ID [localhost]."
+    },
+    {
+      "id": "40e59211-f8f2-4a94-95e8-554046378e77",
+      "timestamp": "2026-10-07T16:11:48.241Z",
+      "username": "phishing_victim",
+      "action": "AUTHENTICATION",
+      "status": "FAILED",
+      "rpId": "localhost",
+      "origin": "localhost:3000",
+      "challenge": "QYwjmLm7W5K_urWySug-Uh34r6vqGVdHAjAXWLebXLU",
+      "errorMessage": "PHISHING ATTACK PHÁT HIỆN: Origin nhận được [localhost:3000] không khớp với Relying Party ID đã cấu hình.",
+      "details": "Cơ chế Origin Binding của trình duyệt ghi nhận domain thật của tab đang duyệt là localhost:3000. Khóa FIDO2 gắn chặt với localhost nên việc trích xuất khóa trên trang giả mạo hoàn toàn bất khả thi."
+    },
+    {
+      "id": "35a86ba2-d0ec-4788-95a0-905daa5870a2",
+      "timestamp": "2026-10-07T16:11:40.080Z",
+      "username": "user_demo",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "661RHNfEQGFJZYigaJJNiG4z-xKHjICssIyQv4pxBOI",
+      "details": "Xác thực thành công. Origin [http://localhost:3000] trùng khớp 100% với RP ID [localhost]."
+    },
+    {
+      "id": "b3c9c71d-cc96-4fb1-a1a0-a263f6e087b1",
+      "timestamp": "2026-10-07T16:08:40.038Z",
+      "username": "s",
+      "action": "AUTHENTICATION",
+      "status": "FAILED",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "b-DI0aJeFSvuGT844_iG6RLfTajpsW5gzegYgr-soxw",
+      "errorMessage": "PHISHING ATTACK PHÁT HIỆN: Origin nhận được [http://localhost:3000] không khớp với Relying Party ID đã cấu hình.",
+      "details": "Cơ chế Origin Binding của trình duyệt ghi nhận domain thật của tab đang duyệt là http://localhost:3000. Khóa FIDO2 gắn chặt với localhost nên việc trích xuất khóa trên trang giả mạo hoàn toàn bất khả thi."
+    },
+    {
+      "id": "eabee5d1-26f2-4a94-9943-f3695afa8cf6",
+      "timestamp": "2026-10-07T15:54:17.330Z",
+      "username": "s",
+      "action": "AUTHENTICATION",
+      "status": "FAILED",
+      "rpId": "localhost",
+      "origin": "http://localhost:4000",
+      "challenge": "5UX8m5Q2rFeeor3n8MQibJAuRmkaQJahd1tCIiN3xL0",
+      "errorMessage": "PHISHING ATTACK PHÁT HIỆN: Origin nhận được [http://localhost:4000] không khớp với Relying Party ID đã cấu hình.",
+      "details": "Cơ chế Origin Binding của trình duyệt ghi nhận domain thật của tab đang duyệt là http://localhost:4000. Khóa FIDO2 gắn chặt với localhost nên việc trích xuất khóa trên trang giả mạo hoàn toàn bất khả thi."
+    },
+    {
+      "id": "8ba3fbe7-7386-47c8-94fe-224ae4648b64",
+      "timestamp": "2026-10-07T15:54:13.369Z",
+      "username": "s",
+      "action": "AUTHENTICATION",
+      "status": "FAILED",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "DPZI5TC85TBWdVPpE6th3suZxdbnuhRthYAhgSqCJoI",
+      "credentialId": "4Sd24Hocs2ZP9EiH3dc0jSwYuDTGygv8PPPgatwW-G8",
+      "errorMessage": "REPLAY ATTACK PHÁT HIỆN: Thử thách (Challenge Nonce) đã bị sử dụng trong phiên trước hoặc đã hết hạn TTL (W3C §7.2).",
+      "details": "Hệ thống từ chối yêu cầu do máy chủ áp dụng nguyên tắc Single-Use Nonce & Timestamp TTL. Gói tin xác thực bị phát lại bị chặn đứng."
+    },
+    {
+      "id": "1bb5a652-3e1e-453a-97a1-6a693355dae9",
+      "timestamp": "2026-10-07T15:41:21.681Z",
+      "username": "s",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "DPZI5TC85TBWdVPpE6th3suZxdbnuhRthYAhgSqCJoI",
+      "credentialId": "4Sd24Hocs2ZP9EiH3dc0jSwYuDTGygv8PPPgatwW-G8",
+      "algorithmName": "ES256 (ECDSA P-256)",
+      "publicKeyHex": "a5010203262001215820e28af31885896e23ae48874815a94d9c24229e63f5ffe51526dca890580af3f4225820d2620f049699578dd9f0a6456932766a8add607ea8b4eabf2a30e0895eb165ad",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYIOKK8xiFiW4jrkiHSBWpTZwkIp5j9f/lFSbcqJBYCvP0Ilgg0mIP\nBJaZV43Z8KZFaTJ2aordYH6otOq/KjDgiV6xZa0=\n-----END PUBLIC KEY-----",
+      "signatureHex": "3046022100e6887700dd115da1878b464f82f8078bc829d2cc2cabde4f105b3e5292b64c49022100ae2f2d952713db93ac406ce9dc57dd1d8131b92b74895c08d7d66e058d9c30f4",
+      "rawAuthDataHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d97630500000002",
+      "rawClientDataJSON": "{\"type\":\"webauthn.get\",\"challenge\":\"DPZI5TC85TBWdVPpE6th3suZxdbnuhRthYAhgSqCJoI\",\"origin\":\"http://localhost:3000\",\"crossOrigin\":false}",
+      "clientData": {
+        "type": "webauthn.get",
+        "challenge": "DPZI5TC85TBWdVPpE6th3suZxdbnuhRthYAhgSqCJoI",
+        "origin": "http://localhost:3000",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d9763",
+        "flags": {
+          "userPresent": true,
+          "userVerified": true,
+          "attestedCredentialData": false,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 5
+        },
+        "counter": 2
+      },
+      "details": "Xác thực thành công qua Public-Key Cryptography. SignCounter tăng từ 1 lên 2"
+    },
+    {
+      "id": "ce6193fc-5900-4202-8f39-d6a770b9a2f4",
+      "timestamp": "2026-10-07T15:17:06.454Z",
+      "username": "s",
+      "action": "AUTHENTICATION",
+      "status": "FAILED",
+      "rpId": "localhost",
+      "origin": "http://vietcombank-phishing-fake.net:4000",
+      "challenge": "uj2h3tdnO0eWySF6fm7le1X3IA-pGiwMDIkCgzx8-jQ",
+      "errorMessage": "PHISHING ATTACK PHÁT HIỆN: Origin nhận được [http://vietcombank-phishing-fake.net:4000] không khớp với Relying Party ID đã cấu hình.",
+      "details": "Cơ chế Origin Binding của trình duyệt ghi nhận domain thật của tab đang duyệt là http://vietcombank-phishing-fake.net:4000. Khóa FIDO2 gắn chặt với localhost nên việc trích xuất khóa trên trang giả mạo hoàn toàn bất khả thi."
+    },
+    {
+      "id": "5bae2f70-3cb1-4d65-a15d-dc40a7111095",
+      "timestamp": "2026-10-07T15:16:19.034Z",
+      "username": "s",
+      "action": "AUTHENTICATION",
+      "status": "FAILED",
+      "rpId": "localhost",
+      "origin": "http://vietcombank-phishing-fake.net:4000",
+      "challenge": "PZ-6eGM9d4UfatTBw0UGBO5PWWtC6cL6UhUrAnm2oyk",
+      "errorMessage": "PHISHING ATTACK PHÁT HIỆN: Origin nhận được [http://vietcombank-phishing-fake.net:4000] không khớp với Relying Party ID đã cấu hình.",
+      "details": "Cơ chế Origin Binding của trình duyệt ghi nhận domain thật của tab đang duyệt là http://vietcombank-phishing-fake.net:4000. Khóa FIDO2 gắn chặt với localhost nên việc trích xuất khóa trên trang giả mạo hoàn toàn bất khả thi."
+    },
+    {
+      "id": "ddc34c84-fe66-408b-bfac-1435d92e606d",
+      "timestamp": "2026-10-07T15:16:17.058Z",
+      "username": "s",
+      "action": "AUTHENTICATION",
+      "status": "FAILED",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "RaYQ603HA-yJc8mPhZnWJnNIwHvMjs6B3AuDyVXXh50",
+      "credentialId": "4Sd24Hocs2ZP9EiH3dc0jSwYuDTGygv8PPPgatwW-G8",
+      "errorMessage": "REPLAY ATTACK PHÁT HIỆN: Thử thách (Challenge Nonce) đã bị sử dụng trong phiên trước hoặc đã hết hạn TTL (W3C §7.2).",
+      "details": "Hệ thống từ chối yêu cầu do máy chủ áp dụng nguyên tắc Single-Use Nonce & Timestamp TTL. Gói tin xác thực bị phát lại bị chặn đứng."
+    },
+    {
+      "id": "7eadf3e3-8517-4b90-ad26-ca0dada8cf37",
+      "timestamp": "2026-10-07T15:16:16.340Z",
+      "username": "s",
+      "action": "AUTHENTICATION",
+      "status": "FAILED",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "RaYQ603HA-yJc8mPhZnWJnNIwHvMjs6B3AuDyVXXh50",
+      "credentialId": "4Sd24Hocs2ZP9EiH3dc0jSwYuDTGygv8PPPgatwW-G8",
+      "errorMessage": "REPLAY ATTACK PHÁT HIỆN: Thử thách (Challenge Nonce) đã bị sử dụng trong phiên trước hoặc đã hết hạn TTL (W3C §7.2).",
+      "details": "Hệ thống từ chối yêu cầu do máy chủ áp dụng nguyên tắc Single-Use Nonce & Timestamp TTL. Gói tin xác thực bị phát lại bị chặn đứng."
+    },
+    {
+      "id": "1e14cc19-a939-4b39-847c-4fc8a2982a2e",
+      "timestamp": "2026-10-07T15:15:56.222Z",
+      "username": "s",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "RaYQ603HA-yJc8mPhZnWJnNIwHvMjs6B3AuDyVXXh50",
+      "credentialId": "4Sd24Hocs2ZP9EiH3dc0jSwYuDTGygv8PPPgatwW-G8",
+      "algorithmName": "ES256 (ECDSA P-256)",
+      "publicKeyHex": "a5010203262001215820e28af31885896e23ae48874815a94d9c24229e63f5ffe51526dca890580af3f4225820d2620f049699578dd9f0a6456932766a8add607ea8b4eabf2a30e0895eb165ad",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYIOKK8xiFiW4jrkiHSBWpTZwkIp5j9f/lFSbcqJBYCvP0Ilgg0mIP\nBJaZV43Z8KZFaTJ2aordYH6otOq/KjDgiV6xZa0=\n-----END PUBLIC KEY-----",
+      "signatureHex": "3046022100f634926ebc99cd2dfe47bf5e38711f046a5b9dc1246aedbc803a47139e47a56b02210080aec6ab904aa017091a578d16dd71ef737ca2983b40f7e446baedf6aec8915b",
+      "rawAuthDataHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d97630500000001",
+      "rawClientDataJSON": "{\"type\":\"webauthn.get\",\"challenge\":\"RaYQ603HA-yJc8mPhZnWJnNIwHvMjs6B3AuDyVXXh50\",\"origin\":\"http://localhost:3000\",\"crossOrigin\":false}",
+      "clientData": {
+        "type": "webauthn.get",
+        "challenge": "RaYQ603HA-yJc8mPhZnWJnNIwHvMjs6B3AuDyVXXh50",
+        "origin": "http://localhost:3000",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d9763",
+        "flags": {
+          "userPresent": true,
+          "userVerified": true,
+          "attestedCredentialData": false,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 5
+        },
+        "counter": 1
+      },
+      "details": "Xác thực thành công qua Public-Key Cryptography. SignCounter tăng từ 0 lên 1"
+    },
+    {
+      "id": "9cbccccc-02e6-401c-948a-498c8367ca8b",
+      "timestamp": "2026-10-07T14:54:29.963Z",
+      "username": "Q",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "iAgbEObkNdkFUtCiGYCa31mimEo_BaP8z9CbkyKyAxo",
+      "credentialId": "nCVo40UipGduB55WvUrRFg",
+      "algorithmName": "ES256 (ECDSA P-256)",
+      "publicKeyHex": "a5010203262001215820749a4285129f8d7615db698cbe3871f047f6b96b4dbe2c0a714415080a7d27122258205a4c118cf0aec79581359df354df27f6842221aef2467ab95876a21a528e1c61",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYIHSaQoUSn412FdtpjL44cfBH9rlrTb4sCnFEFQgKfScSIlggWkwR\njPCux5WBNZ3zVN8n9oQiIa7yRnq5WHaiGlKOHGE=\n-----END PUBLIC KEY-----",
+      "signatureHex": "304502206f7ba88a3bb5916e28282b6727cdfe4cb66a1c220b3b483432e09e35d5ca3218022100bf38a00a80db716489e9d7e847fcde375bdbaaa92195a3318918723452a440c4",
+      "clientData": {
+        "type": "webauthn.get",
+        "challenge": "iAgbEObkNdkFUtCiGYCa31mimEo_BaP8z9CbkyKyAxo",
+        "origin": "http://localhost:3000",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d9763",
+        "flags": {
+          "userPresent": true,
+          "userVerified": true,
+          "attestedCredentialData": false,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 29
+        },
+        "counter": 0
+      },
+      "details": "Xác thực thành công qua Public-Key Cryptography. SignCounter tăng từ 0 lên 0"
+    },
+    {
+      "id": "4a5ade20-13d0-4507-aa0a-48a353ee975c",
+      "timestamp": "2026-10-07T14:51:50.458Z",
+      "username": "Q",
+      "action": "AUTHENTICATION",
+      "status": "SUCCESS",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "1WiNJfMWbHQj6VPO4yJYkQCdBkClF7YHSv1Dnv0r2D8",
+      "credentialId": "nCVo40UipGduB55WvUrRFg",
+      "algorithmName": "ES256 (ECDSA P-256)",
+      "publicKeyHex": "a5010203262001215820749a4285129f8d7615db698cbe3871f047f6b96b4dbe2c0a714415080a7d27122258205a4c118cf0aec79581359df354df27f6842221aef2467ab95876a21a528e1c61",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYIHSaQoUSn412FdtpjL44cfBH9rlrTb4sCnFEFQgKfScSIlggWkwR\njPCux5WBNZ3zVN8n9oQiIa7yRnq5WHaiGlKOHGE=\n-----END PUBLIC KEY-----",
+      "signatureHex": "304502205dd1cac6be1c6c93cc36443a89e641df95f477728ca96ac567bcdf1163da524502210084ae2f1831b1a2162e9fa8d5741ed059f6dc17cec7e16c9f756378d1cf551a54",
+      "clientData": {
+        "type": "webauthn.get",
+        "challenge": "1WiNJfMWbHQj6VPO4yJYkQCdBkClF7YHSv1Dnv0r2D8",
+        "origin": "http://localhost:3000",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d9763",
+        "flags": {
+          "userPresent": true,
+          "userVerified": true,
+          "attestedCredentialData": false,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 29
+        },
+        "counter": 0
+      },
+      "details": "Xác thực thành công qua Public-Key Cryptography. SignCounter tăng từ 0 lên 0"
+    },
+    {
+      "id": "f019501a-4fcc-4969-aee3-1afdd9d4649f",
+      "timestamp": "2026-10-07T14:51:00.946Z",
+      "username": "Q",
+      "action": "REGISTRATION",
+      "status": "SUCCESS",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "P40oAxiGhknGCaMu8LSjRmyQCrtnqNlzbAz2iom78bk",
+      "credentialId": "nCVo40UipGduB55WvUrRFg",
+      "algorithmName": "ES256 (ECDSA P-256)",
+      "publicKeyHex": "a5010203262001215820749a4285129f8d7615db698cbe3871f047f6b96b4dbe2c0a714415080a7d27122258205a4c118cf0aec79581359df354df27f6842221aef2467ab95876a21a528e1c61",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYIHSaQoUSn412FdtpjL44cfBH9rlrTb4sCnFEFQgKfScSIlggWkwR\njPCux5WBNZ3zVN8n9oQiIa7yRnq5WHaiGlKOHGE=\n-----END PUBLIC KEY-----",
+      "clientData": {
+        "type": "webauthn.create",
+        "challenge": "P40oAxiGhknGCaMu8LSjRmyQCrtnqNlzbAz2iom78bk",
+        "origin": "http://localhost:3000",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d9763",
+        "flags": {
+          "userPresent": true,
+          "userVerified": true,
+          "attestedCredentialData": true,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 93
+        },
+        "counter": 0,
+        "aaguidHex": "ea9b8d664d011d213ce4b6b48cb575d4"
+      },
+      "details": "Đăng ký thành công khóa FIDO2. SignCount=0"
+    },
+    {
+      "id": "3d1ad785-c435-4c1f-a0e7-7b12d7755b51",
+      "timestamp": "2026-10-07T14:19:56.354Z",
+      "username": "s",
+      "action": "REGISTRATION",
+      "status": "SUCCESS",
+      "rpId": "localhost",
+      "origin": "http://localhost:3000",
+      "challenge": "pMmRZSl9r_6lmXgf4nLeuW7qne59q56ll8DYUWnKZ_0",
+      "credentialId": "4Sd24Hocs2ZP9EiH3dc0jSwYuDTGygv8PPPgatwW-G8",
+      "algorithmName": "ES256 (ECDSA P-256)",
+      "publicKeyHex": "a5010203262001215820e28af31885896e23ae48874815a94d9c24229e63f5ffe51526dca890580af3f4225820d2620f049699578dd9f0a6456932766a8add607ea8b4eabf2a30e0895eb165ad",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\npQECAyYgASFYIOKK8xiFiW4jrkiHSBWpTZwkIp5j9f/lFSbcqJBYCvP0Ilgg0mIP\nBJaZV43Z8KZFaTJ2aordYH6otOq/KjDgiV6xZa0=\n-----END PUBLIC KEY-----",
+      "clientData": {
+        "type": "webauthn.create",
+        "challenge": "pMmRZSl9r_6lmXgf4nLeuW7qne59q56ll8DYUWnKZ_0",
+        "origin": "http://localhost:3000",
+        "crossOrigin": false
+      },
+      "authenticatorData": {
+        "rpIdHashHex": "49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d9763",
+        "flags": {
+          "userPresent": true,
+          "userVerified": true,
+          "attestedCredentialData": true,
+          "extensionDataIncluded": false,
+          "rawFlagsByte": 69
+        },
+        "counter": 0,
+        "aaguidHex": "9ddd1817af5a4672a2b93e3dd95000a9"
+      },
+      "details": "Đăng ký thành công khóa FIDO2. SignCount=0"
+    }
+  ],
+  "authChallenges": [
+    {
+      "challengeHash": "8302a1eb3022e65eb3e94707a998e2ba99791275a04d66ec3cb076fb391c661d",
+      "rpId": "nt101.test",
+      "origin": "https://nt101.test",
+      "createdAt": "2026-11-29T02:04:35.621Z",
+      "expiresAt": "2026-11-29T02:09:35.621Z",
+      "status": "pending"
+    },
+    {
+      "challengeHash": "200079288f4a77aa3872e1ae0713f1ddb744175ff61b021bcabccd9c64a09b99",
+      "rpId": "nt101.test",
+      "origin": "https://nt101.test",
+      "createdAt": "2026-11-29T02:11:06.888Z",
+      "expiresAt": "2026-11-29T02:16:06.888Z",
+      "status": "pending"
+    }
+  ]
+}

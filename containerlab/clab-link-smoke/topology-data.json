@@ -1,0 +1,104 @@
+{
+  "name": "link-smoke",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "clab",
+      "mgmt": {
+        "network": "clab",
+        "bridge": "br-c528b0366a9e",
+        "ipv4-subnet": "172.20.20.0/24",
+        "ipv4-gw": "172.20.20.1",
+        "ipv6-subnet": "3fff:172:20:20::/64",
+        "ipv6-gw": "3fff:172:20:20::1",
+        "external-access": true,
+        "ipam": {
+          "provider": "containerlab"
+        }
+      }
+    }
+  },
+  "ssh-pub-keys": [],
+  "nodes": {
+    "a": {
+      "index": "0",
+      "shortname": "a",
+      "longname": "clab-link-smoke-a",
+      "fqdn": "a.link-smoke.io",
+      "group": "",
+      "labdir": "/mnt/c/DA-NT539/containerlab/clab-link-smoke/a",
+      "kind": "linux",
+      "image": "local/ids-lab-node:1.0",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.11",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::b",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-c528b0366a9e",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/mnt/c/DA-NT539/containerlab/clab-link-smoke/a",
+        "clab-node-longname": "clab-link-smoke-a",
+        "clab-node-name": "a",
+        "clab-node-type": "",
+        "clab-owner": "root",
+        "clab-topo-file": "/mnt/c/DA-NT539/containerlab/link-smoke.clab.yml",
+        "containerlab": "link-smoke"
+      },
+      "port-bindings": [
+      ]
+    },
+    "b": {
+      "index": "1",
+      "shortname": "b",
+      "longname": "clab-link-smoke-b",
+      "fqdn": "b.link-smoke.io",
+      "group": "",
+      "labdir": "/mnt/c/DA-NT539/containerlab/clab-link-smoke/b",
+      "kind": "linux",
+      "image": "local/ids-lab-node:1.0",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.12",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::c",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-c528b0366a9e",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/mnt/c/DA-NT539/containerlab/clab-link-smoke/b",
+        "clab-node-longname": "clab-link-smoke-b",
+        "clab-node-name": "b",
+        "clab-node-type": "",
+        "clab-owner": "root",
+        "clab-topo-file": "/mnt/c/DA-NT539/containerlab/link-smoke.clab.yml",
+        "containerlab": "link-smoke"
+      },
+      "port-bindings": [
+      ]
+    }
+  },
+  "links": [
+    {
+      "endpoints": {
+        "a": {
+          "node": "a",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:64:31:be",
+          "peer": "z"
+        },
+        "z": {
+          "node": "b",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:17:e0:ad",
+          "peer": "a"
+        }
+      }
+    }
+  ]
+}

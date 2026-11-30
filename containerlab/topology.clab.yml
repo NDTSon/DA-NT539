@@ -1,0 +1,119 @@
+name: ids-lab
+
+topology:
+  defaults:
+    kind: linux
+    image: local/ids-lab-node:1.0
+
+  nodes:
+    client1:
+      image: local/ids-lab-desktop:1.0
+      ports:
+        - "127.0.0.1:6081:6080"
+      binds:
+        - __clabDir__/../.tls/nt101/ca.crt:/usr/local/share/ca-certificates/nt101-containerlab-ca.crt:ro
+      exec:
+        - /usr/local/lib/ids-lab/endpoint-init.sh 10.10.10.10 10.10.10.1 10.10.20.0/24
+        - /usr/local/lib/ids-lab/desktop-init.sh
+
+    attacker1:
+      image: local/ids-lab-desktop:1.0
+      ports:
+        - "127.0.0.1:6082:6080"
+      binds:
+        - __clabDir__/../.tls/nt101/ca.crt:/usr/local/share/ca-certificates/nt101-containerlab-ca.crt:ro
+      exec:
+        - /usr/local/lib/ids-lab/endpoint-init.sh 198.51.100.20 198.51.100.1 10.10.20.0/24
+        - /usr/local/lib/ids-lab/desktop-init.sh
+
+    sw-users:
+      exec:
+        - /usr/local/lib/ids-lab/bridge-init.sh eth1 eth2
+
+    fw1:
+      exec:
+        - /usr/local/lib/ids-lab/firewall-init.sh
+
+    sw-dmz:
+      exec:
+        - /usr/local/lib/ids-lab/bridge-init.sh eth1 eth2 eth3 eth4 eth5 eth6
+
+    sw-wan:
+      exec:
+        - /usr/local/lib/ids-lab/bridge-init.sh eth1 eth2
+
+    web1:
+      ports:
+        - "8081:80"
+      exec:
+        - /usr/local/lib/ids-lab/web-init.sh
+
+    ai-api1:
+      image: local/ids-lab-api:1.0
+      ports:
+        - "8000:8000"
+      binds:
+        - __clabDir__/../scripts/api-init.sh:/usr/local/sbin/api-init.sh:ro
+      exec:
+        - /bin/sh /usr/local/sbin/api-init.sh
+
+    nt101-web:
+      image: local/nt101-web:1.0
+      ports:
+        - "8082:3005"
+      binds:
+        - __clabDir__/../../web/NT101/data:/app/data
+        - __clabDir__/../scripts/nt101-web-init.sh:/usr/local/sbin/nt101-web-init.sh:ro
+      exec:
+        - /bin/sh /usr/local/sbin/nt101-web-init.sh
+
+    nt101-tls:
+      ports:
+        - "127.0.0.1:8443:443"
+      binds:
+        - __clabDir__/../config/nt101-tls-proxy.conf:/etc/nginx/sites-available/default:ro
+        - __clabDir__/../scripts/nt101-tls-init.sh:/usr/local/sbin/nt101-tls-init.sh:ro
+        - __clabDir__/../.tls/nt101:/etc/nginx/nt101-tls:ro
+      exec:
+        - /bin/sh /usr/local/sbin/nt101-tls-init.sh
+
+    attack-target:
+      exec:
+        - /usr/local/lib/ids-lab/endpoint-init.sh 10.10.20.40 10.10.20.1 198.51.100.0/24
+
+    ids1:
+      binds:
+        - __clabDir__/../logs:/var/log/suricata
+        - __clabDir__/../config/local.rules:/etc/suricata/rules/local.rules:ro
+      exec:
+        - /usr/local/lib/ids-lab/ids-init.sh
+        - ip link set eth2 up
+        - ip address add 10.10.30.2/24 dev eth2
+
+    sw-ids-mgmt:
+      exec:
+        - /usr/local/lib/ids-lab/bridge-init.sh eth1 eth2
+
+    ids-admin:
+      group: IDS management
+      image: local/ids-lab-desktop:1.0
+      ports:
+        - "127.0.0.1:6083:6080"
+      binds:
+        - __clabDir__/../.tls/nt101/ca.crt:/usr/local/share/ca-certificates/nt101-containerlab-ca.crt:ro
+        - __clabDir__/../scripts/ids-admin-init.sh:/usr/local/sbin/ids-admin-init.sh:ro
+
+  links:
+    - endpoints: ["client1:eth1", "sw-users:eth1"]
+    - endpoints: ["sw-users:eth2", "fw1:eth1"]
+    - endpoints: ["fw1:eth2", "sw-dmz:eth1"]
+    - endpoints: ["sw-dmz:eth2", "web1:eth1"]
+    - endpoints: ["sw-dmz:eth3", "ai-api1:eth1"]
+    - endpoints: ["sw-dmz:eth4", "nt101-web:eth1"]
+    - endpoints: ["sw-dmz:eth5", "nt101-tls:eth1"]
+    - endpoints: ["sw-dmz:eth6", "attack-target:eth1"]
+    - endpoints: ["attacker1:eth1", "sw-wan:eth1"]
+    - endpoints: ["sw-wan:eth2", "fw1:eth3"]
+    - endpoints: ["fw1:eth4", "ids1:eth1"]
+    - endpoints: ["ids1:eth2", "sw-ids-mgmt:eth1"]
+    - endpoints: ["sw-ids-mgmt:eth2", "ids-admin:eth1"]

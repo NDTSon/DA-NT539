@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.venv/
+.env
+models/*.joblib
+models/*.sav
+containerlab/logs/*.json
+containerlab/logs/*.log
+containerlab/.tls/
+
+
+dataset/

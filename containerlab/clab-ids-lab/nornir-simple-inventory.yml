@@ -1,0 +1,71 @@
+---
+ai-api1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.2
+attack-target:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.15
+attacker1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.3
+client1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.9
+fw1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.4
+ids-admin:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.13
+ids1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.5
+nt101-tls:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.12
+nt101-web:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.11
+sw-dmz:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.6
+sw-ids-mgmt:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.14
+sw-users:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.7
+sw-wan:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.8
+web1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.10
