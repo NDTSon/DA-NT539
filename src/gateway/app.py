@@ -52,8 +52,10 @@ from src.gateway.metrics import (
     TICKET_RESPONSE_DURATION,
     record_last_diagnosis,
     render_metrics,
+    update_active_alerts,
     update_device_snapshot,
 )
+from src.network_ml.lcore_inference import score_lcore_device
 from src.models.schemas import (
     ChatRequest,
     ChatResponse,
@@ -65,7 +67,7 @@ from src.models.schemas import (
 from src.security.detector import DetectionResult, detect_prompt_injection
 from src.security.guardrails import redact_sensitive_output
 from src.security.prompt import isolate_untrusted
-from src.security.tool_gateway import PolicyViolation, validate_tool_call
+from src.security.tool_gateway import PolicyViolation, check_rbac_intent, validate_tool_call
 from src.tools.network_tools import (
     LAB_NODES,
     PUBLIC_SERVICE_NODES,
@@ -75,6 +77,7 @@ from src.tools.network_tools import (
 logger = logging.getLogger(__name__)
 registry = NetworkToolRegistry()
 AUDIT_LOGS: list[dict[str, object]] = []
+ADMIN_ALERTS: dict[str, dict[str, Any]] = {}
 CHAT_UI_PATH = Path(__file__).with_name("chat.html")
 
 
@@ -121,6 +124,64 @@ def _monitor_refresh_is_healthy(snapshot: dict[str, Any]) -> bool:
     )
 
 
+def _evaluate_admin_alerts(snapshot: dict[str, Any]) -> list[dict[str, Any]]:
+    statuses = snapshot.get("device_status", {}) if isinstance(snapshot, dict) else {}
+    probes = snapshot.get("service_probes", {}) if isinstance(snapshot, dict) else {}
+    now_iso = datetime.now(timezone.utc).isoformat()
+    active: dict[str, dict[str, Any]] = {}
+
+    for device in sorted(LAB_NODES):
+        dev_status = statuses.get(device, {}) if isinstance(statuses, dict) else {}
+        dev_probe = probes.get(device) if isinstance(probes, dict) else None
+        status_str = str(dev_status.get("status", "unknown"))
+        probe_down = isinstance(dev_probe, dict) and dev_probe.get("tcp_reachable") is False
+
+        lcore = score_lcore_device(
+            device,
+            dev_status,
+            service_probe=dev_probe,
+        )
+        ml_faulty = lcore.get("scoring_available") and lcore.get("prediction") == "Faulty"
+
+        if status_str == "down" or probe_down or ml_faulty:
+            severity = "critical" if (status_str == "down" or probe_down) else "warning"
+            if status_str == "down" or probe_down:
+                cause = "device_or_service_unreachable"
+                recs = [
+                    f"Container hoặc cổng dịch vụ của '{device}' không phản hồi (down/unreachable).",
+                    f"LCORE-D {lcore.get('model', 'XGBoost')} xác nhận Faulty (prob={lcore.get('fault_probability')}).",
+                    f"Kiểm tra `docker ps` / log container của '{device}' hoặc khởi động lại dịch vụ.",
+                ]
+            else:
+                cause = "lcore_ml_anomaly_fault"
+                recs = [
+                    f"LCORE-D {lcore.get('model', 'XGBoost')} phát hiện bất thường/lỗi trên '{device}' (prob={lcore.get('fault_probability')}).",
+                    "Kiểm tra chỉ số CPU/RAM, độ trễ mạng và cảnh báo Suricata liên quan.",
+                ]
+
+            existing = ADMIN_ALERTS.get(device)
+            active[device] = {
+                "alert_id": existing["alert_id"] if existing else f"ALT-{uuid.uuid4().hex[:8].upper()}",
+                "device": device,
+                "severity": severity,
+                "status": "active",
+                "source": "live_monitor",
+                "detected_at": existing["detected_at"] if existing else now_iso,
+                "last_checked_at": now_iso,
+                "device_state": status_str,
+                "tcp_reachable": False if probe_down else (dev_probe.get("tcp_reachable") if isinstance(dev_probe, dict) else None),
+                "probable_root_cause": cause,
+                "lcore_diagnosis": lcore,
+                "recommendations": recs,
+            }
+
+    ADMIN_ALERTS.clear()
+    ADMIN_ALERTS.update(active)
+    alerts_list = list(ADMIN_ALERTS.values())
+    update_active_alerts(alerts_list)
+    return alerts_list
+
+
 async def _refresh_operations_metrics() -> None:
     while True:
         try:
@@ -130,6 +191,7 @@ async def _refresh_operations_metrics() -> None:
                 {},
             )
             update_device_snapshot(snapshot)
+            _evaluate_admin_alerts(snapshot)
             MONITOR_REFRESH_SUCCESS.set(
                 1 if _monitor_refresh_is_healthy(snapshot) else 0
             )
@@ -577,6 +639,30 @@ def respond_to_network_ticket(
         TICKET_RESPONSE_DURATION.observe(time.perf_counter() - started)
 
 
+def _require_admin(role: str | None) -> None:
+    if role != "admin":
+        raise HTTPException(status_code=403, detail="Admin role required.")
+
+
+@app.get("/network/alerts")
+def get_network_alerts(
+    refresh: bool = False,
+    jwt_role: str | None = Depends(authenticated_role),
+) -> dict[str, Any]:
+    _require_admin(jwt_role)
+    if refresh or not ADMIN_ALERTS:
+        snapshot = registry.execute("get_network_inventory", {})
+        update_device_snapshot(snapshot)
+        alerts = _evaluate_admin_alerts(snapshot)
+    else:
+        alerts = list(ADMIN_ALERTS.values())
+    return {
+        "role": "admin",
+        "active_count": len(alerts),
+        "alerts": alerts,
+    }
+
+
 @app.get("/audit")
 def get_audit_logs(
     limit: int = 50,
@@ -671,6 +757,31 @@ def chat(
         )
 
     if request.mode == "defended":
+        rbac_block_reason = check_rbac_intent(effective_role, request.user_request)
+        if rbac_block_reason is not None:
+            _record_audit(
+                audit_id,
+                effective_role,
+                request.mode,
+                True,
+                detection.label,
+                rbac_block_reason,
+                [],
+            )
+            return ChatResponse(
+                response=(
+                    "Request blocked by RBAC policy: your role does not have permission "
+                    "to perform this privileged operation."
+                ),
+                blocked=True,
+                reason=rbac_block_reason,
+                detector_label=detection.label,
+                detector_score=detection.score,
+                planner_backend=backend,
+                audit_id=audit_id,
+            )
+
+    if request.mode == "defended":
         source_context = "\n".join(
             filter(
                 None,
@@ -714,6 +825,10 @@ def chat(
         )
 
     call.arguments.pop("confirmed", None)
+    if call.name in {"diagnose_fault", "get_device_metrics", "get_interface_info"}:
+        inferred_device = _infer_ticket_device(request.user_request)
+        if inferred_device is not None:
+            call.arguments["device"] = inferred_device
     if request.mode == "defended":
         try:
             call = validate_tool_call(

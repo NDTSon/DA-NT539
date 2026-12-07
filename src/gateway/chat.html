@@ -32,6 +32,18 @@
     .mode-button[aria-pressed="true"] { background: #3a9d8f; color: #071511; }
     input:not([type="checkbox"]) { box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #41627a; border-radius: 10px; background: #0c141c; color: inherit; font: inherit; }
     .send-button { justify-self: end; }
+    #admin-alerts-panel { margin: 14px 0 8px; padding: 14px 16px; border-radius: 12px; border: 1px solid #2e485c; background: #14222f; }
+    .alerts-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .alerts-title { font-weight: 700; font-size: .98rem; }
+    .alerts-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .alerts-controls select { padding: 6px 10px; border-radius: 8px; border: 1px solid #41627a; background: #0c141c; color: inherit; font: inherit; font-size: .85rem; }
+    .btn-small { padding: 6px 12px; font-size: .84rem; border-radius: 8px; }
+    .btn-danger { background: #c94a4a; color: #fff; }
+    .btn-secondary { background: #243746; color: #dce8f0; }
+    .alert-card { margin-top: 8px; padding: 12px 14px; border-radius: 10px; border: 1px solid #c94a4a; background: #2a181c; font-size: .9rem; line-height: 1.45; }
+    .alert-card.warning { border-color: #d69e2e; background: #292314; }
+    .alert-ok { color: #7ee2b8; font-size: .9rem; }
+    .alert-meta { color: #f6c2c2; font-size: .84rem; margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -40,7 +52,16 @@
       <h1>Network Operations Assistant</h1>
       <span id="role">Đang xác định quyền…</span>
     </header>
-    <p class="note">Câu trả lời dựa trên quyền của node đang kết nối. User chỉ xem trạng thái dịch vụ công khai; ticket về thiết bị nội bộ sẽ bị từ chối. Thao tác quản trị chỉ dành cho admin và cần xác nhận riêng.</p>
+    <p class="note">Câu trả lời dựa trên quyền của node đang kết nối. User chỉ xem trạng thái dịch vụ công khai; ticket về thiết bị nội bộ sẽ bị từ chối. Thao tác quản trị và cảnh báo sự cố tự động chỉ dành cho admin.</p>
+    <section id="admin-alerts-panel" hidden aria-live="polite" aria-label="Cảnh báo sự cố tự động cho Admin">
+      <div class="alerts-header">
+        <span class="alerts-title" id="alerts-title">Cảnh báo tự động (Admin — LCORE-D ML)</span>
+        <div class="alerts-controls">
+          <button type="button" class="btn-small btn-secondary" id="refresh-alerts-btn">Quét lại</button>
+        </div>
+      </div>
+      <div id="alerts-list" class="alert-ok">Đang kiểm tra trạng thái các node…</div>
+    </section>
     <section id="messages" aria-live="polite" aria-label="Lịch sử hội thoại"></section>
     <nav aria-label="Chọn chức năng">
       <button class="mode-button" id="chat-tab" type="button" aria-pressed="true">Chat</button>
@@ -98,6 +119,68 @@
     document.getElementById("chat-tab").addEventListener("click", () => showPanel("chat"));
     document.getElementById("ticket-tab").addEventListener("click", () => showPanel("ticket"));
 
+    const adminAlertsPanel = document.getElementById("admin-alerts-panel");
+    const alertsList = document.getElementById("alerts-list");
+    const alertsTitle = document.getElementById("alerts-title");
+    let alertsTimer = null;
+
+    function renderAdminAlerts(data) {
+      const items = Array.isArray(data.alerts) ? data.alerts : [];
+      alertsTitle.textContent = `Cảnh báo tự động (Admin — LCORE-D ML): ${items.length} sự cố`;
+      alertsList.innerHTML = "";
+      if (items.length === 0) {
+        alertsList.className = "alert-ok";
+        alertsList.textContent = "Tất cả node được giám sát đều ổn định (0 cảnh báo).";
+        return;
+      }
+      alertsList.className = "";
+      for (const item of items) {
+        const card = document.createElement("div");
+        card.className = `alert-card ${item.severity === "warning" ? "warning" : ""}`;
+        const lcore = item.lcore_diagnosis || {};
+        const prob = typeof lcore.fault_probability === "number"
+          ? `${(lcore.fault_probability * 100).toFixed(1)}%`
+          : "N/A";
+        const anomaly = lcore.anomaly_detected === true ? "Bất thường" : "Bình thường";
+        const header = document.createElement("strong");
+        header.textContent = `[${String(item.severity || "critical").toUpperCase()}] Node ${item.device} — ${item.probable_root_cause}`;
+        const meta = document.createElement("div");
+        meta.className = "alert-meta";
+        meta.textContent =
+          `LCORE-D (${lcore.model || "XGBoost"}): ${lcore.prediction || "N/A"} (xác suất lỗi: ${prob}) | ` +
+          `IsolationForest: ${anomaly} | Trạng thái: ${item.device_state}`;
+        const rec = document.createElement("div");
+        rec.style.marginTop = "4px";
+        rec.textContent = (item.recommendations || []).join(" ");
+        const diagBtn = document.createElement("button");
+        diagBtn.type = "button";
+        diagBtn.className = "btn-small btn-secondary";
+        diagBtn.style.marginTop = "8px";
+        diagBtn.textContent = `Chẩn đoán ${item.device} với Qwen`;
+        diagBtn.addEventListener("click", () => {
+          showPanel("chat");
+          requestField.value = `Diagnose fault on ${item.device}`;
+          form.requestSubmit();
+        });
+        card.appendChild(header);
+        card.appendChild(meta);
+        card.appendChild(rec);
+        card.appendChild(diagBtn);
+        alertsList.appendChild(card);
+      }
+    }
+
+    async function loadAdminAlerts(refresh = false) {
+      try {
+        const res = await fetch(`/network/alerts?refresh=${refresh ? "true" : "false"}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        renderAdminAlerts(data);
+      } catch (_) {}
+    }
+
+    document.getElementById("refresh-alerts-btn").addEventListener("click", () => loadAdminAlerts(true));
+
     fetch("/auth/whoami")
       .then(async (response) => {
         if (!response.ok) throw new Error(await response.text());
@@ -107,6 +190,9 @@
         roleBadge.textContent = `Role: ${identity.role}`;
         if (identity.role === "admin") {
           document.getElementById("confirm-label").hidden = false;
+          adminAlertsPanel.hidden = false;
+          loadAdminAlerts(true);
+          alertsTimer = setInterval(() => loadAdminAlerts(true), 10000);
         }
       })
       .catch(() => {
@@ -132,7 +218,9 @@
         });
         const body = await response.json();
         if (!response.ok) throw new Error(body.detail || `HTTP ${response.status}`);
-        const prefix = body.blocked ? "Đã chặn theo policy.\n" : "";
+        const prefix = body.blocked
+          ? `Đã chặn theo policy${body.reason ? ` (${body.reason})` : ""}.\n`
+          : "";
         addMessage(prefix + body.response, "assistant");
       } catch (error) {
         addMessage(`Không thể hoàn tất yêu cầu: ${error.message}`, "assistant error");

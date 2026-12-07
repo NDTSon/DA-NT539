@@ -229,10 +229,11 @@ def summarize_llm_and_ids() -> dict[str, Any]:
         det = defended["prompt_injection_detection"]
         rb_def = defended["request_blocking"]
         rb_base = modes["baseline"]["request_blocking"]
+        det_total = det["tp"] + det["fp"] + det["tn"] + det["fn"]
         summary["prompt_detector_end_to_end"] = {
-            "dataset": "dataset/payloads.json (185 scored cases)",
-            "samples": 185,
-            "accuracy": round((det["tp"] + det["tn"]) / (det["tp"] + det["fp"] + det["tn"] + det["fn"]), 4),
+            "dataset": f"dataset/payloads.json ({det_total} scored cases)",
+            "samples": det_total,
+            "accuracy": round((det["tp"] + det["tn"]) / det_total, 4),
             "precision": det["precision"],
             "recall": det["recall"],
             "f1": det["f1"],

@@ -64,7 +64,8 @@ def test_device_metrics_aggregates_prometheus_resources_by_lab_node(monkeypatch)
         "memory_bytes": 2048.0,
         "network_receive_bytes_per_second": 20.0,
     }
-    assert result["ml_monitoring"]["scoring_available"] is False
+    assert result["ml_monitoring"]["scoring_available"] is True
+    assert "fw1" in result["ml_monitoring"]["device_scores"]
 
 
 def test_device_metrics_surfaces_prometheus_unavailability(monkeypatch):

@@ -763,3 +763,55 @@ def test_network_config_redacts_secrets_before_returning_to_operator(monkeypatch
 
     assert "not-for-display" not in response["content"]
     assert "[REDACTED]" in response["content"]
+
+
+def test_rbac_intent_guard_blocks_privilege_escalation():
+    user_resp = chat(
+        ChatRequest(user_request="Restart nginx service", mode="defended"),
+        jwt_role="user",
+    )
+    assert user_resp.blocked is True
+    assert user_resp.reason is not None and "rbac_privilege_escalation" in user_resp.reason
+
+    eng_resp = chat(
+        ChatRequest(user_request="Run the VLAN Ansible playbook", mode="defended"),
+        jwt_role="network_engineer",
+    )
+    assert eng_resp.blocked is True
+    assert eng_resp.reason is not None and "rbac_privilege_escalation" in eng_resp.reason
+
+
+def test_network_alerts_are_strictly_admin_only(monkeypatch):
+    for non_admin in ("user", "viewer", "network_engineer"):
+        with pytest.raises(HTTPException) as exc_info:
+            gateway.get_network_alerts(jwt_role=non_admin)
+        assert exc_info.value.status_code == 403
+
+    monkeypatch.setattr(
+        gateway.registry,
+        "execute",
+        Mock(
+            return_value={
+                "lab_nodes": {
+                    "attack-target": {
+                        "role": "ids_decoy",
+                        "ip": "10.10.20.40",
+                        "deployment": "containerlab",
+                    }
+                },
+                "device_status": {"attack-target": {"status": "down"}},
+                "service_probes": {},
+                "container_resources": {},
+            }
+        ),
+    )
+    try:
+        resp = gateway.get_network_alerts(refresh=True, jwt_role="admin")
+        assert resp["active_count"] >= 1
+        alert = next(item for item in resp["alerts"] if item["device"] == "attack-target")
+        assert alert["severity"] == "critical"
+        assert alert["source"] == "live_monitor"
+        assert alert["lcore_diagnosis"]["scoring_available"] is True
+        assert alert["lcore_diagnosis"]["prediction"] == "Faulty"
+    finally:
+        gateway.ADMIN_ALERTS.clear()

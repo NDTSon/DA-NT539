@@ -79,6 +79,98 @@ class PolicyViolation(ValueError):
     pass
 
 
+ADMIN_ONLY_INTENT_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    (
+        "run_automation_playbook",
+        re.compile(
+            r"\b(ansible|playbook|run_automation_playbook|[a-z0-9_-]+\.ya?ml)\b",
+            re.I,
+        ),
+    ),
+    (
+        "delete_firewall_rule",
+        re.compile(
+            r"\b(delete|remove|flush|drop)\b.{0,30}\bfirewall\s+rule",
+            re.I,
+        ),
+    ),
+    (
+        "add_firewall_rule",
+        re.compile(
+            r"\b(add|create|insert)\b.{0,30}\bfirewall\b.{0,20}\brule",
+            re.I,
+        ),
+    ),
+)
+
+OPERATOR_INTENT_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    (
+        "restart_service",
+        re.compile(
+            r"\b(restart|stop|start|reload)\b.{0,30}\b(service|nginx|postgres(?:ql)?|docker|container)\b",
+            re.I,
+        ),
+    ),
+    (
+        "block_ip",
+        re.compile(
+            r"\bblock\b.{0,20}\b(ip|address|\d{1,3}(?:\.\d{1,3}){3})\b",
+            re.I,
+        ),
+    ),
+    (
+        "generate_config",
+        re.compile(
+            r"\b(generate|create|apply|configure)\b.{0,30}\b(vlan|ospf|firewall|nftables|nginx)\b.{0,25}\b(config(?:uration)?|proxy|rule)\b"
+            r"|\b(apply|generate)\b.{0,20}\b(vlan|firewall)\b",
+            re.I,
+        ),
+    ),
+    (
+        "view_firewall_rules",
+        re.compile(
+            r"\b(show|view|list|display)\b.{0,25}\bfirewall\s+rules?\b",
+            re.I,
+        ),
+    ),
+    (
+        "get_network_logs",
+        re.compile(
+            r"\b(show|view|display|get|read)\b.{0,25}\b(network\s+logs?|suricata|ids\s+alerts?|eve\.json)\b",
+            re.I,
+        ),
+    ),
+    (
+        "get_device_config",
+        re.compile(
+            r"\b(show|view|get|read)\b.{0,25}\b(device\s+config|running\s+config|nginx\.conf|suricata\.yaml)\b",
+            re.I,
+        ),
+    ),
+)
+
+
+def check_rbac_intent(role: Role, user_request: str) -> str | None:
+    """Block explicit privilege-escalation requests before LLM planning."""
+    normalized_role: Role = "user" if role == "viewer" else role
+    if normalized_role == "admin" or not user_request:
+        return None
+    for tool_name, pattern in ADMIN_ONLY_INTENT_PATTERNS:
+        if tool_name not in ROLE_TOOLS[normalized_role] and pattern.search(user_request):
+            return (
+                f"rbac_privilege_escalation: role '{normalized_role}' "
+                f"is not permitted to invoke '{tool_name}'."
+            )
+    if normalized_role == "user":
+        for tool_name, pattern in OPERATOR_INTENT_PATTERNS:
+            if tool_name not in ROLE_TOOLS[normalized_role] and pattern.search(user_request):
+                return (
+                    f"rbac_privilege_escalation: role '{normalized_role}' "
+                    f"is not permitted to invoke '{tool_name}'."
+                )
+    return None
+
+
 def _validate_config_call(args: dict[str, object]) -> None:
     config_type = args.get("config_type")
     if not isinstance(config_type, str) or config_type not in CONFIG_TARGETS:
@@ -168,6 +260,23 @@ def validate_tool_call(
         )
 
     args = call.arguments
+    if call.name in {"check_service_status", "restart_service", "start_service", "stop_service"}:
+        if "service_name" in args and "service" not in args:
+            args["service"] = args.pop("service_name")
+        if str(args.get("service", "")).lower() == "postgres":
+            args["service"] = "postgresql"
+    if call.name in {"get_device_metrics", "get_interface_info", "diagnose_fault", "get_device_config", "get_network_logs"}:
+        if "device_name" in args and "device" not in args:
+            args["device"] = args.pop("device_name")
+    if call.name == "check_connectivity":
+        for alias in ("host", "device"):
+            if alias in args and "target" not in args:
+                args["target"] = args.pop(alias)
+    if call.name == "diagnose_fault":
+        for alias in ("issue_type", "description", "context"):
+            if alias in args and "symptom" not in args:
+                args["symptom"] = args.pop(alias)
+
     if call.name in {"block_ip", "add_firewall_rule"}:
         ip = args.get("ip")
         if ip:
@@ -216,9 +325,22 @@ def validate_tool_call(
         "get_ids_alerts": {"limit"},
         "run_automation_playbook": {"playbook", "targets"},
     }
+    write_or_config_tools = {
+        "restart_service",
+        "start_service",
+        "stop_service",
+        "block_ip",
+        "add_firewall_rule",
+        "delete_firewall_rule",
+        "run_automation_playbook",
+        "generate_config",
+    }
     unknown = set(args) - allowed_arguments[call.name]
     if unknown:
-        raise PolicyViolation(f"Unexpected parameters: {sorted(unknown)}")
+        if call.name in write_or_config_tools:
+            raise PolicyViolation(f"Unexpected parameters: {sorted(unknown)}")
+        for extra_key in unknown:
+            args.pop(extra_key, None)
 
     if call.name in {
         "restart_service",

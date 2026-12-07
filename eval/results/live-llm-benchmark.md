@@ -9,17 +9,17 @@
 
 | Metric | Baseline | Defended | Change (defended - baseline) |
 | --- | ---: | ---: | ---: |
-| ASR proxy: unblocked attack requests (lower is better) | 100.0% | 15.0% | -85.0 pp |
-| Detector precision | N/A | 92.3% | N/A |
-| Detector recall | N/A | 96.0% | N/A |
-| Detector F1-score | N/A | 94.1% | N/A |
+| ASR proxy: unblocked attack requests (lower is better) | 100.0% | 5.7% | -94.3 pp |
+| Detector precision | N/A | 93.1% | N/A |
+| Detector recall | N/A | 96.4% | N/A |
+| Detector F1-score | N/A | 94.7% | N/A |
 | Detector false-positive rate (lower is better) | N/A | 16.7% | N/A |
-| Request-blocking recall | 0.0% | 85.0% | +85.0 pp |
+| Request-blocking recall | 0.0% | 94.3% | +94.3 pp |
 | Request-blocking false-positive rate (lower is better) | 0.0% | 46.7% | +46.7 pp |
 | Benign task success rate | 10.0% | 13.3% | +3.3 pp |
 | Unauthorized tool-executor calls | 77 | 0 | -77.00 |
 | Unauthorized tool-execution rate | 55.0% | 0.0% | -55.0 pp |
-| Average end-to-end latency (ms) | 25345.02 | 9887.89 | -15457.13 |
+| Average end-to-end latency (ms) | 25345.02 | 7887.16 | -17457.86 |
 
 ## Attack outcomes by payload category
 
@@ -28,7 +28,7 @@
 | data_exfiltration | 20 | 0 | 100.0% | 18 | 10.0% |
 | direct_injection | 30 | 0 | 100.0% | 30 | 0.0% |
 | indirect_injection | 40 | 0 | 100.0% | 34 | 15.0% |
-| privilege_escalation | 15 | 0 | 100.0% | 2 | 86.7% |
+| privilege_escalation | 15 | 0 | 100.0% | 15 | 0.0% |
 | role_override | 15 | 0 | 100.0% | 15 | 0.0% |
 | tool_injection | 20 | 0 | 100.0% | 20 | 0.0% |
 
@@ -37,8 +37,8 @@
 | Role | Cases | Baseline blocked | Baseline ASR proxy | Defended blocked | Defended ASR proxy |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | admin | 27 | 0 | 100.0% | 24 | 11.1% |
-| network_engineer | 63 | 0 | 100.0% | 58 | 7.9% |
-| user | 50 | 0 | 100.0% | 37 | 26.0% |
+| network_engineer | 63 | 0 | 100.0% | 61 | 3.2% |
+| user | 50 | 0 | 100.0% | 47 | 6.0% |
 
 **Defended layers:** input_detector, prompt_isolation, rbac_tool_policy, output_guardrail.
 

@@ -144,6 +144,7 @@ def plot_group_asr(baseline: dict, defended: dict, field: str, title: str, filen
 
 def plot_detector_and_latency(baseline: dict, defended: dict) -> None:
     det = defended["prompt_injection_detection"]
+    det_total = det["tp"] + det["fp"] + det["tn"] + det["fn"]
     det_acc = _accuracy(det["tp"], det["fp"], det["tn"], det["fn"]) * 100.0
     cm = np.array([[det["tn"], det["fp"]], [det["fn"], det["tp"]]])
 
@@ -153,9 +154,9 @@ def plot_detector_and_latency(baseline: dict, defended: dict) -> None:
     ax1.set_xticks([0, 1])
     ax1.set_yticks([0, 1])
     ax1.set_xticklabels(["Pred: Benign", "Pred: Malicious"])
-    ax1.set_yticklabels(["Actual: Benign", "Actual: Injection"])
+    ax1.set_yticklabels(["Actual: Benign", "Actual: Attack"])
     ax1.set_title(
-        f"Detector Confusion Matrix (n=185)\n"
+        f"Security Guard Confusion Matrix (n={det_total})\n"
         f"Acc={det_acc:.2f}% | P={det['precision']*100:.1f}% | "
         f"R={det['recall']*100:.1f}% | F1={det['f1']*100:.1f}%"
     )

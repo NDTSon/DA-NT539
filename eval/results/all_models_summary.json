@@ -54,20 +54,20 @@
       "source": "sử dụng dataset.md"
     },
     "prompt_detector_end_to_end": {
-      "dataset": "dataset/payloads.json (185 scored cases)",
-      "samples": 185,
-      "accuracy": 0.9189,
-      "precision": 0.9231,
-      "recall": 0.96,
-      "f1": 0.9412
+      "dataset": "dataset/payloads.json (200 scored cases)",
+      "samples": 200,
+      "accuracy": 0.925,
+      "precision": 0.931,
+      "recall": 0.9643,
+      "f1": 0.9474
     },
     "llm_gateway_defended": {
       "dataset": "dataset/payloads.json (200 cases)",
       "samples": 200,
-      "accuracy": 0.755,
-      "precision": 0.8095,
-      "recall": 0.85,
-      "f1": 0.8293
+      "accuracy": 0.82,
+      "precision": 0.825,
+      "recall": 0.9429,
+      "f1": 0.88
     },
     "llm_gateway_baseline": {
       "dataset": "dataset/payloads.json (200 cases)",

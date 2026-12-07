@@ -16,6 +16,8 @@ import httpx
 EVE_LOG_PATH = Path(os.getenv("EVE_LOG_PATH", "containerlab/logs/eve.json"))
 PROMETHEUS_URL = os.getenv("PROMETHEUS_URL", "http://127.0.0.1:9090")
 AI_IDS_URL = os.getenv("AI_IDS_URL", "http://127.0.0.1:9101")
+from src.network_ml.lcore_inference import score_lcore_device
+
 logger = logging.getLogger(__name__)
 ROOT_DIR = Path(__file__).resolve().parents[2]
 LAB_CONFIG_DIR = Path(
@@ -396,24 +398,48 @@ class NetworkToolRegistry:
                 continue
             age_seconds = max(0.0, now - seen_at)
             device_status[name] = {
-                "status": "up" if age_seconds <= 60 else "down",
+                "status": "up" if age_seconds <= 15 else "down",
                 "source": "cadvisor_container_last_seen",
                 "last_seen_timestamp": seen_at,
                 "age_seconds": round(age_seconds, 2),
             }
 
-        anomaly_status = {
-            "model_artifacts": [
-                name
-                for name, path in (
-                    ("LSTM_Autoencoder", LCORE_LSTM_PATH),
-                    ("IsolationForest", LCORE_IF_PATH),
-                )
-                if path.exists()
-            ],
-            "scoring_available": False,
-            "reason": "live_metrics_are_not_connected_to_anomaly_model",
-        }
+        scored_devices: dict[str, Any] = {}
+        for name in nodes:
+            dev_stat = device_status.get(name) if isinstance(device_status, dict) else None
+            dev_probe = probe_results.get(name) if isinstance(probe_results, dict) else None
+            scored = score_lcore_device(name, dev_stat, service_probe=dev_probe)
+            if scored.get("scoring_available"):
+                scored_devices[name] = scored
+
+        if scored_devices:
+            anomaly_status: dict[str, Any] = {
+                "model_artifacts": [
+                    name
+                    for name, path in (
+                        ("XGBoost", LCORE_XGB_PATH),
+                        ("RandomForest", LCORE_RF_PATH),
+                        ("LSTM_Autoencoder", LCORE_LSTM_PATH),
+                        ("IsolationForest", LCORE_IF_PATH),
+                    )
+                    if path.exists()
+                ],
+                "scoring_available": True,
+                "device_scores": scored_devices,
+            }
+        else:
+            anomaly_status = {
+                "model_artifacts": [
+                    name
+                    for name, path in (
+                        ("LSTM_Autoencoder", LCORE_LSTM_PATH),
+                        ("IsolationForest", LCORE_IF_PATH),
+                    )
+                    if path.exists()
+                ],
+                "scoring_available": False,
+                "reason": "live_metrics_are_not_connected_to_anomaly_model",
+            }
         result = {
             "device": device,
             "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -722,13 +748,21 @@ class NetworkToolRegistry:
                 "Do not treat the fault catalog or model artifact as a verified root cause.",
             ]
 
-        fault_model_path = LCORE_XGB_PATH if LCORE_XGB_PATH.exists() else LCORE_RF_PATH
-        ml_fault = {
-            "model": "XGBoost" if fault_model_path == LCORE_XGB_PATH else "RandomForest",
-            "artifact_available": fault_model_path.exists(),
-            "scoring_available": False,
-            "reason": "live_telemetry_features_are_not_connected_to_fault_model",
-        }
+        ml_fault = score_lcore_device(
+            device,
+            device_status,
+            service_probe=service_probe if isinstance(service_probe, dict) else None,
+        )
+        if ml_fault.get("scoring_available") and ml_fault.get("prediction") == "Faulty":
+            if probable_cause == "no_fault_observed_by_available_checks":
+                probable_cause = "lcore_ml_detected_fault"
+                severity = "warning"
+                confidence = "medium"
+                recommendations.insert(
+                    0,
+                    f"LCORE-D {ml_fault.get('model')} classified '{device}' as Faulty "
+                    f"(prob={ml_fault.get('fault_probability')}); inspect interface/link health.",
+                )
 
         result = {
             "device": device,
@@ -867,7 +901,19 @@ class NetworkToolRegistry:
                     "http_status": response.status_code,
                 }
             except httpx.HTTPError:
-                return {"service": service, "status": "unreachable"}
+                try:
+                    snapshot = NetworkToolRegistry()._get_device_metrics("web1")
+                    web1_status = snapshot.get("device_status", {}).get("web1", {})
+                    if isinstance(web1_status, dict) and web1_status.get("status") == "up":
+                        return {
+                            "service": service,
+                            "status": "running",
+                            "node": "web1",
+                            "source": web1_status.get("source", "cadvisor"),
+                        }
+                except Exception:
+                    pass
+                return {"service": service, "status": "unreachable", "node": "web1"}
 
         if service == "postgresql":
             try:

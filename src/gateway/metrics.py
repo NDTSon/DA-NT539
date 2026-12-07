@@ -55,6 +55,12 @@ LAST_DIAGNOSIS = Gauge(
     ["device", "category", "severity"],
     registry=REGISTRY,
 )
+ACTIVE_FAULT_ALERTS = Gauge(
+    "network_agent_active_fault_alerts",
+    "Active automatic fault alerts per device (live probe + LCORE-D ML).",
+    ["device", "severity", "source"],
+    registry=REGISTRY,
+)
 
 
 def update_device_snapshot(snapshot: dict[str, object]) -> None:
@@ -126,7 +132,18 @@ def record_last_diagnosis(
     ).set(timestamp)
 
 
+def update_active_alerts(alerts: list[dict[str, object]]) -> None:
+    ACTIVE_FAULT_ALERTS.clear()
+    for alert in alerts:
+        ACTIVE_FAULT_ALERTS.labels(
+            device=str(alert.get("device", "unknown")),
+            severity=str(alert.get("severity", "warning")),
+            source=str(alert.get("source", "live_monitor")),
+        ).set(1)
+
+
 __all__ = [
+    "ACTIVE_FAULT_ALERTS",
     "CONTENT_TYPE_LATEST",
     "MONITOR_REFRESH_SUCCESS",
     "REGISTRY",
@@ -134,5 +151,6 @@ __all__ = [
     "TICKET_RESPONSE_DURATION",
     "record_last_diagnosis",
     "render_metrics",
+    "update_active_alerts",
     "update_device_snapshot",
 ]
