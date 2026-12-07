@@ -24,7 +24,22 @@ wait_for_http() {
 wait_for_http "http://${host_gateway}:8082/"
 wait_for_http "http://grafana:3000/api/health"
 
+attempt=0
+while [ "$attempt" -lt 60 ]; do
+  if identity="$(curl -fsS --max-time 2 http://172.30.30.4:8000/auth/whoami 2>/dev/null)" \
+    && printf '%s' "$identity" | grep -Eq '"role"[[:space:]]*:[[:space:]]*"admin"'; then
+    break
+  fi
+  attempt=$((attempt + 1))
+  sleep 1
+done
+if [ "$attempt" -ge 60 ]; then
+  printf 'API did not identify ids-admin as admin at 172.30.30.6.\n' >&2
+  exit 1
+fi
+
 export CHROME_NO_SANDBOX=1
 exec /usr/local/lib/ids-lab/desktop-init.sh \
   "http://${host_gateway}:8082" \
-  "http://grafana:3000"
+  "http://grafana:3000" \
+  "http://172.30.30.4:8000/"

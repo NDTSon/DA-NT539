@@ -42,12 +42,9 @@ if ip -4 -o addr show dev eth1 | grep -q '10.10.10.10/'; then
 fi
 if [ "$#" -gt 0 ]; then
   nt101_url="$1"
+  shift
 fi
 
-if [ "$#" -gt 1 ]; then
-  google-chrome "$nt101_url" "$2" >/tmp/browser.log 2>&1 &
-else
-  google-chrome "$nt101_url" >/tmp/browser.log 2>&1 &
-fi
+google-chrome "$nt101_url" "$@" >/tmp/browser.log 2>&1 &
 
 websockify --web=/usr/share/novnc 0.0.0.0:6080 127.0.0.1:5900 >/tmp/websockify.log 2>&1 &

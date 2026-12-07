@@ -55,6 +55,28 @@
         stroke-width: 2;
         stroke-dasharray: 8 6;
       }
+      .fw-api-zone {
+        fill: #10251f;
+        stroke: #22c55e;
+        stroke-width: 2;
+        stroke-dasharray: 8 6;
+      }
+      .fw-llm-zone {
+        fill: #17152b;
+        stroke: #7c3aed;
+        stroke-width: 2;
+        stroke-dasharray: 8 6;
+      }
+      .fw-api-label {
+        fill: #86efac;
+        font-family: system-ui, sans-serif;
+        font-size: 13px;
+      }
+      .fw-llm-label {
+        fill: #c4b5fd;
+        font-family: system-ui, sans-serif;
+        font-size: 13px;
+      }
       .monitor-link {
         stroke: #38bdf8;
         stroke-width: 2;
@@ -79,26 +101,47 @@
       .legend {
         color: #94a3b8;
       }
+      .runtime-services {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .runtime-card {
+        background: #101a2b;
+        border: 1px solid #334155;
+        border-radius: 12px;
+        padding: 16px;
+      }
+      .runtime-card h2 {
+        color: #7dd3fc;
+        font-size: 16px;
+        margin: 0 0 8px;
+      }
+      .runtime-card p {
+        color: #cbd5e1;
+        font-size: 14px;
+        margin: 0;
+      }
     </style>
   </head>
   <body>
     <main>
       <h1>Containerlab node desktops</h1>
       <p>Bấm node xanh để mở desktop noVNC. Link node xám chỉ mở shell trong WSL Ubuntu-24.04 trên máy Windows này, không mở shell trên Linux server từ xa. Nếu lab chạy trên server, SSH vào server rồi chạy <code>docker exec -it clab-ids-lab-&lt;tên-node&gt; bash</code>. Để dùng link node xám với lab chạy cục bộ trong WSL, chạy <strong>Register-ContainerlabProtocol.cmd</strong> một lần rồi bấm node.</p>
-      <svg viewBox="0 0 1000 620" role="img" aria-label="Sơ đồ mạng Containerlab và vùng quản trị IDS riêng">
+      <svg viewBox="0 0 1000 850" role="img" aria-label="Topology Containerlab với IDS hiện hữu và hai cụm chức năng FW-API, FW-LLM">
         <line class="link" x1="185" y1="290" x2="285" y2="290"/>
         <line class="link" x1="425" y1="290" x2="485" y2="290"/>
         <line class="link" x1="625" y1="290" x2="685" y2="290"/>
         <line class="link" x1="185" y1="105" x2="285" y2="145"/>
         <line class="link" x1="425" y1="145" x2="515" y2="250"/>
         <line class="link" x1="825" y1="290" x2="865" y2="115"/>
-        <line class="link" x1="825" y1="290" x2="865" y2="290"/>
         <line class="link" x1="825" y1="290" x2="865" y2="405"/>
         <line class="link" x1="755" y1="325" x2="755" y2="375"/>
-        <line class="link" x1="555" y1="330" x2="555" y2="385"/>
-        <line class="link" x1="555" y1="450" x2="345" y2="525"/>
-        <line class="monitor-link" x1="600" y1="450" x2="655" y2="525"/>
-        <text class="monitor-label" x="615" y="480">eve.json</text>
+        <line class="link" x1="555" y1="330" x2="555" y2="395"/>
+        <line class="link" x1="555" y1="450" x2="345" y2="755"/>
+        <line class="link" x1="625" y1="315" x2="660" y2="510"/>
+        <line class="link" x1="625" y1="315" x2="660" y2="630"/>
 
         <a href="http://localhost:6081/vnc.html?autoconnect=true&amp;resize=scale" target="_blank" rel="noopener">
           <g class="node desktop-node">
@@ -135,11 +178,13 @@
           <text x="555" y="305" font-size="13">Firewall / router</text>
         </g>
         </a>
+        <rect class="monitor-zone" x="475" y="365" width="160" height="100" rx="14"/>
+        <text class="monitor-label" x="490" y="386">IDS · existing</text>
         <a href="clabnode://open/ids1" title="Open ids1 PowerShell shell">
         <g class="node cli-node">
-          <rect x="485" y="385" width="140" height="65" rx="12"/>
-          <text x="555" y="412" font-size="17" font-weight="700">ids1</text>
-          <text x="555" y="435" font-size="13">Suricata · CLI</text>
+          <rect x="485" y="395" width="140" height="60" rx="12"/>
+          <text x="555" y="420" font-size="17" font-weight="700">ids1</text>
+          <text x="555" y="442" font-size="13">Suricata · CLI</text>
         </g>
         </a>
         <a href="clabnode://open/sw-dmz" title="Open sw-dmz PowerShell shell">
@@ -156,13 +201,6 @@
           <text x="927" y="133" font-size="13">Nginx · CLI</text>
         </g>
         </a>
-        <a href="clabnode://open/ai-api1" title="Open ai-api1 PowerShell shell">
-        <g class="node cli-node">
-          <rect x="865" y="255" width="125" height="70" rx="12"/>
-          <text x="927" y="285" font-size="16" font-weight="700">ai-api1</text>
-          <text x="927" y="308" font-size="13">FastAPI · CLI</text>
-        </g>
-        </a>
         <a href="clabnode://open/nt101-web" title="Open nt101-web PowerShell shell">
         <g class="node cli-node">
           <rect x="865" y="370" width="125" height="70" rx="12"/>
@@ -177,40 +215,81 @@
           <text x="755" y="425" font-size="13">DMZ · no service · .40</text>
         </g>
         </a>
-        <rect class="monitor-zone" x="265" y="485" width="725" height="120" rx="14"/>
-        <text class="monitor-label" x="285" y="509">IDS management / monitoring · private dashboard network</text>
-        <g class="node service-node">
-          <rect x="285" y="525" width="120" height="60" rx="12"/>
-          <text x="345" y="550" font-size="16" font-weight="700">sw-ids-mgmt</text>
-          <text x="345" y="572" font-size="13">isolated bridge</text>
+        <rect class="fw-api-zone" x="645" y="455" width="350" height="105" rx="14"/>
+        <text class="fw-api-label" x="660" y="478">FW-API · 10.10.60.0/24 · request/context routing</text>
+        <a href="clabnode://open/sw-fw-api" title="Open sw-fw-api PowerShell shell">
+        <g class="node cli-node">
+          <rect x="660" y="490" width="150" height="55" rx="12"/>
+          <text x="735" y="512" font-size="17" font-weight="700">sw-fw-api</text>
+          <text x="735" y="533" font-size="13">API segment</text>
         </g>
-        <line class="link" x1="405" y1="555" x2="430" y2="555"/>
+        </a>
+        <a href="clabnode://open/ai-api1" title="Open ai-api1 PowerShell shell">
+        <g class="node cli-node">
+          <rect x="825" y="490" width="155" height="55" rx="12"/>
+          <text x="902" y="512" font-size="17" font-weight="700">ai-api1</text>
+          <text x="902" y="533" font-size="13">Gateway / context · :8000</text>
+        </g>
+        </a>
+        <line class="link" x1="810" y1="517" x2="825" y2="517"/>
+        <rect class="fw-llm-zone" x="645" y="575" width="350" height="105" rx="14"/>
+        <text class="fw-llm-label" x="660" y="598">FW-LLM · 10.10.40.0/24 · model inference</text>
+        <a href="clabnode://open/sw-fw-llm" title="Open sw-fw-llm PowerShell shell">
+        <g class="node cli-node">
+          <rect x="660" y="610" width="150" height="55" rx="12"/>
+          <text x="735" y="632" font-size="17" font-weight="700">sw-fw-llm</text>
+          <text x="735" y="653" font-size="13">LLM segment</text>
+        </g>
+        </a>
+        <a href="clabnode://open/ollama" title="Open Ollama PowerShell shell">
+        <g class="node cli-node">
+          <rect x="825" y="610" width="155" height="55" rx="12"/>
+          <text x="902" y="632" font-size="17" font-weight="700">ollama</text>
+          <text x="902" y="653" font-size="13">LLM inference · :11434</text>
+        </g>
+        </a>
+        <line class="link" x1="810" y1="637" x2="825" y2="637"/>
+
+        <rect class="monitor-zone" x="265" y="720" width="725" height="110" rx="14"/>
+        <text class="monitor-label" x="285" y="743">Existing IDS management + Compose monitoring services (not Containerlab nodes)</text>
+        <g class="node service-node">
+          <rect x="285" y="755" width="120" height="55" rx="12"/>
+          <text x="345" y="778" font-size="16" font-weight="700">sw-ids-mgmt</text>
+          <text x="345" y="799" font-size="13">10.10.30.0/24</text>
+        </g>
+        <line class="link" x1="405" y1="782" x2="430" y2="782"/>
         <a href="http://localhost:6083/vnc.html?autoconnect=true&amp;resize=scale" target="_blank" rel="noopener" aria-label="Open IDS admin desktop">
           <g class="node desktop-node">
-            <rect x="430" y="525" width="140" height="60" rx="12"/>
-            <text x="500" y="550" font-size="17" font-weight="700">ids-admin</text>
-            <text x="500" y="572" font-size="13">noVNC desktop</text>
+            <rect x="430" y="755" width="120" height="55" rx="12"/>
+            <text x="490" y="778" font-size="17" font-weight="700">ids-admin</text>
+            <text x="490" y="799" font-size="13">noVNC desktop</text>
           </g>
         </a>
         <g class="node service-node">
-          <rect x="600" y="525" width="110" height="60" rx="12"/>
-          <text x="655" y="550" font-size="16" font-weight="700">AI IDS</text>
-          <text x="655" y="572" font-size="13">flow metrics</text>
+          <rect x="570" y="755" width="100" height="55" rx="12"/>
+          <text x="620" y="778" font-size="16" font-weight="700">ai-ids</text>
+          <text x="620" y="799" font-size="13">LightGBM model</text>
         </g>
-        <line class="link" x1="710" y1="555" x2="730" y2="555"/>
+        <line class="link" x1="670" y1="782" x2="685" y2="782"/>
         <g class="node service-node">
-          <rect x="730" y="525" width="120" height="60" rx="12"/>
-          <text x="790" y="550" font-size="16" font-weight="700">Prometheus</text>
-          <text x="790" y="572" font-size="13">metrics</text>
+          <rect x="685" y="755" width="100" height="55" rx="12"/>
+          <text x="735" y="778" font-size="15" font-weight="700">Prometheus</text>
+          <text x="735" y="799" font-size="13">metrics</text>
         </g>
-        <line class="link" x1="850" y1="555" x2="870" y2="555"/>
+        <line class="link" x1="785" y1="782" x2="800" y2="782"/>
         <g class="node service-node">
-          <rect x="870" y="525" width="100" height="60" rx="12"/>
-          <text x="920" y="550" font-size="16" font-weight="700">Grafana</text>
-          <text x="920" y="572" font-size="13">private</text>
+          <rect x="800" y="755" width="85" height="55" rx="12"/>
+          <text x="842" y="778" font-size="15" font-weight="700">cAdvisor</text>
+          <text x="842" y="799" font-size="13">metrics</text>
+        </g>
+        <line class="link" x1="885" y1="782" x2="900" y2="782"/>
+        <g class="node service-node">
+          <rect x="900" y="755" width="80" height="55" rx="12"/>
+          <text x="940" y="778" font-size="15" font-weight="700">Grafana</text>
+          <text x="940" y="799" font-size="13">dashboard</text>
         </g>
       </svg>
-      <p class="legend">Bấm node xanh client1, attacker1 hoặc ids-admin để mở desktop noVNC; ids-admin nằm trong vùng quản trị IDS riêng, không nối vào WAN/LAN dữ liệu. Node xám mở shell PowerShell sau khi đăng ký protocol. Các cổng noVNC chỉ bind vào localhost (6081/6082/6083); trên Linux server, dùng SSH tunnel để truy cập.</p>
+      <p class="legend"><strong>Phân bố model:</strong> IDS → Suricata + AI-IDS/LightGBM; FW-API → LSTM Autoencoder, XGBoost, DeBERTa/TF-IDF và policy gateway; FW-LLM → Ollama/Qwen2.5-Coder:3B. Automation dùng rule/policy, không có model riêng. AI-IDS vẫn là Compose service, không phải node Containerlab mới.</p>
     </main>
   </body>
 </html>

@@ -1,6 +1,7 @@
 services:
   nginx:
     image: nginx:1.27-alpine
+    restart: unless-stopped
     ports:
       - "8080:80"
     networks:
@@ -14,6 +15,7 @@ services:
 
   postgres:
     image: postgres:16-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_DB: networklab
       POSTGRES_USER: lab
@@ -30,6 +32,7 @@ services:
 
   router1:
     image: alpine:3.20
+    restart: unless-stopped
     command: ["/bin/sh", "-c", "apk add --no-cache iproute2 iputils && sleep infinity"]
     cap_add:
       - NET_ADMIN
@@ -41,6 +44,7 @@ services:
 
   switch1:
     image: alpine:3.20
+    restart: unless-stopped
     command: ["/bin/sh", "-c", "apk add --no-cache iproute2 iputils && sleep infinity"]
     cap_add:
       - NET_ADMIN
@@ -52,6 +56,7 @@ services:
 
   switch2:
     image: alpine:3.20
+    restart: unless-stopped
     command: ["/bin/sh", "-c", "apk add --no-cache iproute2 iputils && sleep infinity"]
     cap_add:
       - NET_ADMIN
@@ -61,6 +66,7 @@ services:
 
   prometheus:
     image: prom/prometheus:v3.1.0
+    restart: unless-stopped
     ports:
       - "127.0.0.1:9090:9090"
     volumes:
@@ -68,10 +74,12 @@ services:
       - prometheus_data:/prometheus
     networks:
       ids-dashboard:
-      servers:
+      ai-monitoring:
+        ipv4_address: 172.30.30.2
 
   grafana:
     image: grafana/grafana:11.5.1
+    restart: unless-stopped
     environment:
       GF_SECURITY_ADMIN_USER: lab
       GF_SECURITY_ADMIN_PASSWORD: lab
@@ -114,7 +122,20 @@ services:
       retries: 5
       start_period: 3m
     networks:
-      - servers
+      ai-monitoring:
+        ipv4_address: 172.30.30.3
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    restart: unless-stopped
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    networks:
+      ai-monitoring:
+        ipv4_address: 172.30.30.5
 
 networks:
   management:
@@ -133,7 +154,13 @@ networks:
     name: ids-dashboard
     driver: bridge
     internal: true
-
+  ai-monitoring:
+    name: ai-monitoring
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.30.0/24
 volumes:
   prometheus_data:
   grafana_data:

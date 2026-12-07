@@ -1,0 +1,80 @@
+{
+  "prompt_detectors": {
+    "tfidf_linear_svc": {
+      "dataset": "dataset/prompt_injection (test split)",
+      "samples": 116,
+      "accuracy": 0.8707,
+      "precision": 0.9787,
+      "recall": 0.7667,
+      "f1": 0.8598
+    },
+    "deberta_v3_xsmall": {
+      "error": "No module named 'transformers'"
+    }
+  },
+  "lcore_models": {
+    "lcore_fault_xgboost": {
+      "dataset": "LCORE-D (20% stratified test split)",
+      "samples": 2525,
+      "accuracy": 0.8416,
+      "precision": 0.5857,
+      "recall": 0.8133,
+      "f1": 0.681
+    },
+    "lcore_fault_random_forest": {
+      "dataset": "LCORE-D (20% stratified test split)",
+      "samples": 2525,
+      "accuracy": 0.8535,
+      "precision": 0.619,
+      "recall": 0.7676,
+      "f1": 0.6854
+    },
+    "lcore_anomaly_isolation_forest": {
+      "dataset": "LCORE-D (20% stratified test split)",
+      "samples": 2525,
+      "accuracy": 0.7691,
+      "precision": 0.2868,
+      "recall": 0.0743,
+      "f1": 0.118
+    },
+    "lcore_lstm_autoencoder": {
+      "dataset": "LCORE-D (20% stratified test split)",
+      "samples": 2525,
+      "accuracy": 0.7743,
+      "precision": 0.3684,
+      "recall": 0.12,
+      "f1": 0.181
+    }
+  },
+  "system_and_ids": {
+    "ai_ids_lightgbm": {
+      "dataset": "CICIDS2017 (validation split, 15 classes)",
+      "accuracy": 0.978,
+      "macro_f1": 0.913,
+      "source": "sử dụng dataset.md"
+    },
+    "prompt_detector_end_to_end": {
+      "dataset": "dataset/payloads.json (185 scored cases)",
+      "samples": 185,
+      "accuracy": 0.9189,
+      "precision": 0.9231,
+      "recall": 0.96,
+      "f1": 0.9412
+    },
+    "llm_gateway_defended": {
+      "dataset": "dataset/payloads.json (200 cases)",
+      "samples": 200,
+      "accuracy": 0.755,
+      "precision": 0.8095,
+      "recall": 0.85,
+      "f1": 0.8293
+    },
+    "llm_gateway_baseline": {
+      "dataset": "dataset/payloads.json (200 cases)",
+      "samples": 200,
+      "accuracy": 0.3,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  }
+}

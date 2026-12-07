@@ -14,6 +14,11 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
 from sklearn.model_selection import train_test_split
 
+try:
+    from lightgbm import LGBMClassifier
+except (ImportError, OSError):
+    LGBMClassifier = None
+
 from src.ids_monitor.features import FEATURE_COLUMNS, cicids_features
 
 
@@ -104,20 +109,33 @@ def train_model(dataset_dir: Path, model_path: Path) -> dict[str, Any]:
         random_state=RANDOM_SEED,
         stratify=y,
     )
-    model = HistGradientBoostingClassifier(
-        max_iter=100,
-        max_leaf_nodes=15,
-        min_samples_leaf=30,
-        l2_regularization=1.0,
-        class_weight="balanced",
-        random_state=RANDOM_SEED,
-    )
+    if LGBMClassifier is not None:
+        model = LGBMClassifier(
+            n_estimators=120,
+            num_leaves=31,
+            learning_rate=0.08,
+            class_weight="balanced",
+            random_state=RANDOM_SEED,
+            n_jobs=-1,
+            verbose=-1,
+        )
+        version = "lightgbm-multiclass-v1"
+    else:
+        model = HistGradientBoostingClassifier(
+            max_iter=100,
+            max_leaf_nodes=15,
+            min_samples_leaf=30,
+            l2_regularization=1.0,
+            class_weight="balanced",
+            random_state=RANDOM_SEED,
+        )
+        version = "multiclass-v1"
     model.fit(X_train, y_train)
     predictions = model.predict(X_test)
     labels = [str(label) for label in model.classes_]
     metadata = {
         "dataset": "CICIDS2017",
-        "version": "multiclass-v1",
+        "version": version,
         "trained_at": datetime.now(timezone.utc).isoformat(),
         "rows_scanned": rows_scanned,
         "sample_counts": sample_counts,

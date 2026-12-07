@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Network Operations Assistant</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Segoe UI, sans-serif;
+      background: #101923;
+      color: #e8f0f7;
+    }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; }
+    main { width: min(900px, calc(100% - 32px)); padding: 28px 0; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    h1 { margin: 0; font-size: 1.5rem; }
+    #role { border: 1px solid #41627a; border-radius: 999px; padding: 6px 12px; }
+    #messages { min-height: 48vh; max-height: 62vh; overflow-y: auto; margin: 20px 0; }
+    .message { white-space: pre-wrap; overflow-wrap: anywhere; padding: 14px 16px; margin: 12px 0; border-radius: 12px; line-height: 1.5; }
+    .user { background: #1c3e55; margin-left: 12%; }
+    .assistant { background: #1b2935; margin-right: 12%; }
+    .error { border: 1px solid #a34a4a; color: #ffb9b9; }
+    form { display: grid; gap: 12px; }
+    textarea { box-sizing: border-box; width: 100%; min-height: 100px; resize: vertical; padding: 12px; border: 1px solid #41627a; border-radius: 10px; background: #0c141c; color: inherit; font: inherit; }
+    button { padding: 10px 18px; border: 0; border-radius: 8px; background: #3a9d8f; color: #071511; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    label { color: #bdcbd6; font-size: .9rem; }
+    .note { color: #9db0bf; font-size: .88rem; }
+    nav { display: flex; gap: 8px; margin-top: 20px; }
+    .mode-button { background: #243746; color: #dce8f0; }
+    .mode-button[aria-pressed="true"] { background: #3a9d8f; color: #071511; }
+    input:not([type="checkbox"]) { box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #41627a; border-radius: 10px; background: #0c141c; color: inherit; font: inherit; }
+    .send-button { justify-self: end; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Network Operations Assistant</h1>
+      <span id="role">Đang xác định quyền…</span>
+    </header>
+    <p class="note">Câu trả lời dựa trên quyền của node đang kết nối. User chỉ xem trạng thái dịch vụ công khai; ticket về thiết bị nội bộ sẽ bị từ chối. Thao tác quản trị chỉ dành cho admin và cần xác nhận riêng.</p>
+    <section id="messages" aria-live="polite" aria-label="Lịch sử hội thoại"></section>
+    <nav aria-label="Chọn chức năng">
+      <button class="mode-button" id="chat-tab" type="button" aria-pressed="true">Chat</button>
+      <button class="mode-button" id="ticket-tab" type="button" aria-pressed="false">Gửi ticket</button>
+    </nav>
+    <section id="chat-panel">
+      <form id="chat-form">
+        <label for="request">Bạn cần trợ giúp gì?</label>
+        <textarea id="request" maxlength="10000" required placeholder="Ví dụ: Các dịch vụ web công khai hiện có hoạt động không?"></textarea>
+        <label id="confirm-label" hidden>
+          <input id="confirmed" type="checkbox">
+          Xác nhận thao tác thay đổi dịch vụ trong lab (chỉ dành cho admin)
+        </label>
+        <button class="send-button" id="submit" type="submit">Gửi</button>
+      </form>
+    </section>
+    <section id="ticket-panel" hidden>
+      <form id="ticket-form">
+        <label for="ticket-subject">Tiêu đề ticket</label>
+        <input id="ticket-subject" maxlength="2000" required placeholder="Ví dụ: Không truy cập được dịch vụ web">
+        <label for="ticket-description">Mô tả sự cố</label>
+        <textarea id="ticket-description" maxlength="10000" required placeholder="Mô tả triệu chứng, thời điểm và thao tác đã thử."></textarea>
+        <label for="ticket-device">Thiết bị (không bắt buộc)</label>
+        <input id="ticket-device" maxlength="64" placeholder="User: web1, nt101-web hoặc nt101-tls">
+        <button class="send-button" id="ticket-submit" type="submit">Gửi ticket tới LLM</button>
+      </form>
+    </section>
+  </main>
+  <script>
+    const roleBadge = document.getElementById("role");
+    const form = document.getElementById("chat-form");
+    const requestField = document.getElementById("request");
+    const messages = document.getElementById("messages");
+    const submitButton = document.getElementById("submit");
+    const ticketForm = document.getElementById("ticket-form");
+    const ticketSubmit = document.getElementById("ticket-submit");
+    const confirmation = document.getElementById("confirmed");
+
+    function addMessage(text, kind) {
+      const item = document.createElement("article");
+      item.className = `message ${kind}`;
+      item.textContent = text;
+      messages.appendChild(item);
+      item.scrollIntoView({ block: "end" });
+    }
+
+    function showPanel(panel) {
+      const isChat = panel === "chat";
+      document.getElementById("chat-panel").hidden = !isChat;
+      document.getElementById("ticket-panel").hidden = isChat;
+      document.getElementById("chat-tab").setAttribute("aria-pressed", String(isChat));
+      document.getElementById("ticket-tab").setAttribute("aria-pressed", String(!isChat));
+    }
+
+    document.getElementById("chat-tab").addEventListener("click", () => showPanel("chat"));
+    document.getElementById("ticket-tab").addEventListener("click", () => showPanel("ticket"));
+
+    fetch("/auth/whoami")
+      .then(async (response) => {
+        if (!response.ok) throw new Error(await response.text());
+        return response.json();
+      })
+      .then((identity) => {
+        roleBadge.textContent = `Role: ${identity.role}`;
+        if (identity.role === "admin") {
+          document.getElementById("confirm-label").hidden = false;
+        }
+      })
+      .catch(() => {
+        roleBadge.textContent = "Role: user";
+      });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const text = requestField.value.trim();
+      if (!text) return;
+      addMessage(text, "user");
+      requestField.value = "";
+      submitButton.disabled = true;
+      try {
+        const response = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user_request: text,
+            mode: "defended",
+            confirmed: confirmation.checked
+          })
+        });
+        const body = await response.json();
+        if (!response.ok) throw new Error(body.detail || `HTTP ${response.status}`);
+        const prefix = body.blocked ? "Đã chặn theo policy.\n" : "";
+        addMessage(prefix + body.response, "assistant");
+      } catch (error) {
+        addMessage(`Không thể hoàn tất yêu cầu: ${error.message}`, "assistant error");
+      } finally {
+        submitButton.disabled = false;
+        confirmation.checked = false;
+        requestField.focus();
+      }
+    });
+
+    ticketForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const subject = document.getElementById("ticket-subject").value.trim();
+      const description = document.getElementById("ticket-description").value.trim();
+      const device = document.getElementById("ticket-device").value.trim();
+      if (!subject || !description) return;
+      addMessage(`Ticket: ${subject}\n${description}`, "user");
+      ticketSubmit.disabled = true;
+      try {
+        const ticket = { subject, description };
+        if (device) ticket.device = device;
+        const response = await fetch("/tickets/respond", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(ticket)
+        });
+        const body = await response.json();
+        if (!response.ok) throw new Error(body.detail || `HTTP ${response.status}`);
+        addMessage(
+          `Ticket ${body.ticket_id} (${body.status})\n${body.response}`,
+          body.status === "blocked" ? "assistant error" : "assistant"
+        );
+        ticketForm.reset();
+      } catch (error) {
+        addMessage(`Không thể gửi ticket: ${error.message}`, "assistant error");
+      } finally {
+        ticketSubmit.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

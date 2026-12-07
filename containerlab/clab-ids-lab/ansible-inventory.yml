@@ -8,30 +8,36 @@ all:
     linux:
       hosts:
         clab-ids-lab-ai-api1:
-          ansible_host: 172.20.20.2
-        clab-ids-lab-attack-target:
-          ansible_host: 172.20.20.15
-        clab-ids-lab-attacker1:
           ansible_host: 172.20.20.3
-        clab-ids-lab-client1:
+        clab-ids-lab-attack-target:
           ansible_host: 172.20.20.9
-        clab-ids-lab-fw1:
+        clab-ids-lab-attacker1:
           ansible_host: 172.20.20.4
-        clab-ids-lab-ids-admin:
-          ansible_host: 172.20.20.13
-        clab-ids-lab-ids1:
-          ansible_host: 172.20.20.5
-        clab-ids-lab-nt101-tls:
-          ansible_host: 172.20.20.12
-        clab-ids-lab-nt101-web:
+        clab-ids-lab-client1:
+          ansible_host: 172.20.20.10
+        clab-ids-lab-fw1:
           ansible_host: 172.20.20.11
-        clab-ids-lab-sw-dmz:
+        clab-ids-lab-ids-admin:
+          ansible_host: 172.20.20.5
+        clab-ids-lab-ids1:
+          ansible_host: 172.20.20.12
+        clab-ids-lab-nt101-tls:
           ansible_host: 172.20.20.6
-        clab-ids-lab-sw-ids-mgmt:
+        clab-ids-lab-nt101-web:
+          ansible_host: 172.20.20.13
+        clab-ids-lab-ollama:
+          ansible_host: 172.20.20.17
+        clab-ids-lab-sw-dmz:
           ansible_host: 172.20.20.14
+        clab-ids-lab-sw-fw-api:
+          ansible_host: 172.20.20.16
+        clab-ids-lab-sw-fw-llm:
+          ansible_host: 172.20.20.18
+        clab-ids-lab-sw-ids-mgmt:
+          ansible_host: 172.20.20.15
         clab-ids-lab-sw-users:
           ansible_host: 172.20.20.7
         clab-ids-lab-sw-wan:
           ansible_host: 172.20.20.8
         clab-ids-lab-web1:
-          ansible_host: 172.20.20.10
+          ansible_host: 172.20.20.2

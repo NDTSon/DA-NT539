@@ -3,57 +3,72 @@ ai-api1:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.2
+    hostname: 172.20.20.3
 attack-target:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.15
+    hostname: 172.20.20.9
 attacker1:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.3
+    hostname: 172.20.20.4
 client1:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.9
+    hostname: 172.20.20.10
 fw1:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.4
+    hostname: 172.20.20.11
 ids-admin:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.13
+    hostname: 172.20.20.5
 ids1:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.5
+    hostname: 172.20.20.12
 nt101-tls:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.12
+    hostname: 172.20.20.6
 nt101-web:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.11
+    hostname: 172.20.20.13
+ollama:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.17
 sw-dmz:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.6
+    hostname: 172.20.20.14
+sw-fw-api:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.16
+sw-fw-llm:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.18
 sw-ids-mgmt:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.14
+    hostname: 172.20.20.15
 sw-users:
     username: 
     password: 
@@ -68,4 +83,4 @@ web1:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.10
+    hostname: 172.20.20.2

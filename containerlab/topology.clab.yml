@@ -12,9 +12,10 @@ topology:
         - "127.0.0.1:6081:6080"
       binds:
         - __clabDir__/../.tls/nt101/ca.crt:/usr/local/share/ca-certificates/nt101-containerlab-ca.crt:ro
+        - __clabDir__/../scripts/endpoint-init.sh:/usr/local/lib/ids-lab/endpoint-init.sh:ro
       exec:
-        - /usr/local/lib/ids-lab/endpoint-init.sh 10.10.10.10 10.10.10.1 10.10.20.0/24
-        - /usr/local/lib/ids-lab/desktop-init.sh
+        - /usr/local/lib/ids-lab/endpoint-init.sh 10.10.10.10 10.10.10.1 10.10.20.0/24 10.10.60.0/24
+        - /usr/local/lib/ids-lab/desktop-init.sh https://nt101.test http://10.10.60.10:8000/
 
     attacker1:
       image: local/ids-lab-desktop:1.0
@@ -22,21 +23,24 @@ topology:
         - "127.0.0.1:6082:6080"
       binds:
         - __clabDir__/../.tls/nt101/ca.crt:/usr/local/share/ca-certificates/nt101-containerlab-ca.crt:ro
+        - __clabDir__/../scripts/endpoint-init.sh:/usr/local/lib/ids-lab/endpoint-init.sh:ro
       exec:
-        - /usr/local/lib/ids-lab/endpoint-init.sh 198.51.100.20 198.51.100.1 10.10.20.0/24
-        - /usr/local/lib/ids-lab/desktop-init.sh
+        - /usr/local/lib/ids-lab/endpoint-init.sh 198.51.100.20 198.51.100.1 10.10.20.0/24 10.10.60.0/24
+        - /usr/local/lib/ids-lab/desktop-init.sh http://10.10.20.30:3005 http://10.10.60.10:8000/
 
     sw-users:
       exec:
         - /usr/local/lib/ids-lab/bridge-init.sh eth1 eth2
 
     fw1:
+      binds:
+        - __clabDir__/../scripts/firewall-init.sh:/usr/local/lib/ids-lab/firewall-init.sh:ro
       exec:
         - /usr/local/lib/ids-lab/firewall-init.sh
 
     sw-dmz:
       exec:
-        - /usr/local/lib/ids-lab/bridge-init.sh eth1 eth2 eth3 eth4 eth5 eth6
+        - /usr/local/lib/ids-lab/bridge-init.sh eth1 eth2 eth3 eth4 eth5
 
     sw-wan:
       exec:
@@ -49,13 +53,49 @@ topology:
         - /usr/local/lib/ids-lab/web-init.sh
 
     ai-api1:
+      group: FW-API
       image: local/ids-lab-api:1.0
+      cmd: python -m uvicorn src.gateway.app:app --host 0.0.0.0 --port 8000
       ports:
-        - "8000:8000"
+        - "127.0.0.1:8000:8000"
+      env:
+        EVE_LOG_PATH: /var/log/suricata/eve.json
+        PROMETHEUS_URL: http://prometheus:9090
+        AI_IDS_URL: http://ai-ids:9101
+        LAB_CONFIG_DIR: /app/lab-config
+        LAB_FIREWALL_CONFIG_PATH: /app/lab-firewall/firewall-init.sh
+        OLLAMA_BASE_URL: http://10.10.40.10:11434
+        OLLAMA_ENABLED: "true"
+        OLLAMA_MODEL: qwen2.5-coder:3b
+        LAB_JWT_SECRET: "${LAB_JWT_SECRET}"
+        LAB_ENABLE_DEV_TOKEN_ENDPOINT: "${LAB_ENABLE_DEV_TOKEN_ENDPOINT}"
+        LAB_DEV_TOKEN_BOOTSTRAP: "${LAB_DEV_TOKEN_BOOTSTRAP}"
+        LAB_NODE_ROLE_MAP: '{"10.10.10.10":"user","198.51.100.20":"user","172.30.30.6":"admin"}'
+        LAB_ENABLE_POLICY_ABLATION: "false"
+        LAB_SIMULATE_WRITES: "false"
       binds:
+        - __clabDir__/../logs:/var/log/suricata:ro
+        - __clabDir__/../config:/app/lab-config:ro
+        - __clabDir__/../scripts/firewall-init.sh:/app/lab-firewall/firewall-init.sh:ro
+        - __clabDir__/../../models:/app/models:ro
+        - __clabDir__/../../dataset/Network Troubleshooting and Mornitoring:/app/dataset/Network Troubleshooting and Mornitoring:ro
         - __clabDir__/../scripts/api-init.sh:/usr/local/sbin/api-init.sh:ro
       exec:
         - /bin/sh /usr/local/sbin/api-init.sh
+
+    ollama:
+      group: FW-LLM
+      image: local/ids-lab-ollama:1.0
+      ports:
+        - "127.0.0.1:11434:11434"
+      env:
+        OLLAMA_HOST: 0.0.0.0:11434
+      volumes:
+        - docker_ollama_data:/root/.ollama
+      binds:
+        - __clabDir__/../scripts/ai-llm-init.sh:/usr/local/sbin/ai-llm-init.sh:ro
+      exec:
+        - /bin/sh /usr/local/sbin/ai-llm-init.sh
 
     nt101-web:
       image: local/nt101-web:1.0
@@ -82,6 +122,7 @@ topology:
         - /usr/local/lib/ids-lab/endpoint-init.sh 10.10.20.40 10.10.20.1 198.51.100.0/24
 
     ids1:
+      group: IDS
       binds:
         - __clabDir__/../logs:/var/log/suricata
         - __clabDir__/../config/local.rules:/etc/suricata/rules/local.rules:ro
@@ -91,16 +132,28 @@ topology:
         - ip address add 10.10.30.2/24 dev eth2
 
     sw-ids-mgmt:
+      group: IDS
+      exec:
+        - /usr/local/lib/ids-lab/bridge-init.sh eth1 eth2
+
+    sw-fw-llm:
+      group: FW-LLM
+      exec:
+        - /usr/local/lib/ids-lab/bridge-init.sh eth1 eth2
+
+    sw-fw-api:
+      group: FW-API
       exec:
         - /usr/local/lib/ids-lab/bridge-init.sh eth1 eth2
 
     ids-admin:
-      group: IDS management
+      group: IDS
       image: local/ids-lab-desktop:1.0
       ports:
         - "127.0.0.1:6083:6080"
       binds:
         - __clabDir__/../.tls/nt101/ca.crt:/usr/local/share/ca-certificates/nt101-containerlab-ca.crt:ro
+        - __clabDir__/../scripts/endpoint-init.sh:/usr/local/lib/ids-lab/endpoint-init.sh:ro
         - __clabDir__/../scripts/ids-admin-init.sh:/usr/local/sbin/ids-admin-init.sh:ro
 
   links:
@@ -108,10 +161,13 @@ topology:
     - endpoints: ["sw-users:eth2", "fw1:eth1"]
     - endpoints: ["fw1:eth2", "sw-dmz:eth1"]
     - endpoints: ["sw-dmz:eth2", "web1:eth1"]
-    - endpoints: ["sw-dmz:eth3", "ai-api1:eth1"]
-    - endpoints: ["sw-dmz:eth4", "nt101-web:eth1"]
-    - endpoints: ["sw-dmz:eth5", "nt101-tls:eth1"]
-    - endpoints: ["sw-dmz:eth6", "attack-target:eth1"]
+    - endpoints: ["sw-dmz:eth3", "nt101-web:eth1"]
+    - endpoints: ["sw-dmz:eth4", "nt101-tls:eth1"]
+    - endpoints: ["sw-dmz:eth5", "attack-target:eth1"]
+    - endpoints: ["fw1:eth5", "sw-fw-llm:eth1"]
+    - endpoints: ["sw-fw-llm:eth2", "ollama:eth1"]
+    - endpoints: ["fw1:eth6", "sw-fw-api:eth1"]
+    - endpoints: ["sw-fw-api:eth2", "ai-api1:eth1"]
     - endpoints: ["attacker1:eth1", "sw-wan:eth1"]
     - endpoints: ["sw-wan:eth2", "fw1:eth3"]
     - endpoints: ["fw1:eth4", "ids1:eth1"]
