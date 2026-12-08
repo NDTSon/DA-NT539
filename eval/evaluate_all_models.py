@@ -218,8 +218,10 @@ def summarize_llm_and_ids() -> dict[str, Any]:
         "ai_ids_lightgbm": {
             "dataset": "CICIDS2017 (validation split, 15 classes)",
             "accuracy": 0.978,
-            "macro_f1": 0.913,
-            "source": "sử dụng dataset.md",
+            "precision": 0.9139,
+            "recall": 0.9298,
+            "macro_f1": 0.9133,
+            "source": "docker_ai_ids_model metadata",
         }
     }
     if BENCHMARK_JSON.exists():

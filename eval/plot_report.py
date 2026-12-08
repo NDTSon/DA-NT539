@@ -223,7 +223,7 @@ def plot_all_models_comparison(baseline: dict, defended: dict) -> None:
         rb_def = defended["request_blocking"]
         rb_base = baseline["request_blocking"]
         entries = [
-            ("AI-IDS\n(LightGBM)", 97.8, None, None, 91.3),
+            ("AI-IDS\n(LightGBM)", 97.8, 91.4, 93.0, 91.3),
             ("Detector\n(End-to-End)", det_acc, det["precision"] * 100.0, det["recall"] * 100.0, det["f1"] * 100.0),
             ("LLM Gateway\n(Defended)", _accuracy(rb_def["tp"], rb_def["fp"], rb_def["tn"], rb_def["fn"]) * 100.0, rb_def["precision"] * 100.0, rb_def["recall"] * 100.0, rb_def["f1"] * 100.0),
             ("LLM Gateway\n(Baseline)", _accuracy(rb_base["tp"], rb_base["fp"], rb_base["tn"], rb_base["fn"]) * 100.0, None, rb_base["recall"] * 100.0, rb_base["f1"] * 100.0),
