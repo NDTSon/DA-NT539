@@ -275,6 +275,159 @@ def plot_all_models_comparison(baseline: dict, defended: dict) -> None:
     plt.close(fig)
 
 
+def plot_deberta_ablation() -> None:
+    if not ALL_MODELS_JSON.exists():
+        return
+    summary = json.loads(ALL_MODELS_JSON.read_text(encoding="utf-8"))
+    ablation = summary.get("deberta_ablation_200", {})
+    without_d = ablation.get("without_deberta")
+    with_d = ablation.get("with_deberta")
+    if not (isinstance(without_d, dict) and isinstance(with_d, dict) and "accuracy" in with_d):
+        return
+
+    metrics = [
+        ("Accuracy (%)", "accuracy"),
+        ("Precision (%)", "precision"),
+        ("Recall (%)", "recall"),
+        ("F1-score (%)", "f1"),
+        ("FPR (%)\n(càng thấp càng tốt)", "fpr"),
+    ]
+    labels = [m[0] for m in metrics]
+    vals_no = [float(without_d[m[1]]) * 100.0 for m in metrics]
+    vals_yes = [float(with_d[m[1]]) * 100.0 for m in metrics]
+
+    x = np.arange(len(labels))
+    width = 0.36
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.5, 5.0), gridspec_kw={"width_ratios": [3.2, 1.2]})
+    b1 = ax1.bar(x - width / 2, vals_no, width, label="Không có DeBERTa (Regex + LinearSVC + RBAC)", color="#6c757d")
+    b2 = ax1.bar(x + width / 2, vals_yes, width, label="Có DeBERTa-v3-xsmall (Fine-tuned)", color="#2e8b57")
+
+    ax1.set_ylabel("Phần trăm (%)")
+    ax1.set_title("So sánh Có vs. Không có DeBERTa-v3-xsmall (Fine-tuned) — 200 payload")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(labels)
+    ax1.set_ylim(0, 118)
+    ax1.grid(axis="y", linestyle="--", alpha=0.4)
+    ax1.legend(loc="upper right", fontsize=8.5)
+
+    for bars in (b1, b2):
+        for bar in bars:
+            h = bar.get_height()
+            ax1.annotate(
+                f"{h:.1f}%",
+                xy=(bar.get_x() + bar.get_width() / 2, h),
+                xytext=(0, 3),
+                textcoords="offset points",
+                ha="center",
+                va="bottom",
+                fontsize=8.5,
+            )
+
+    lat_labels = ["Không có\nDeBERTa", "Có\nDeBERTa-v3"]
+    lat_vals = [float(without_d.get("avg_latency_ms", 0.0)), float(with_d.get("avg_latency_ms", 0.0))]
+    lat_bars = ax2.bar(lat_labels, lat_vals, color=["#6c757d", "#2e8b57"], width=0.5)
+    ax2.set_ylabel("Thời gian phát hiện TB (ms / payload)")
+    ax2.set_title("Độ trễ tầng Detector")
+    ax2.set_ylim(0, max(lat_vals + [1.0]) * 1.25)
+    ax2.grid(axis="y", linestyle="--", alpha=0.4)
+    for bar in lat_bars:
+        h = bar.get_height()
+        ax2.annotate(
+            f"{h:.1f} ms",
+            xy=(bar.get_x() + bar.get_width() / 2, h),
+            xytext=(0, 3),
+            textcoords="offset points",
+            ha="center",
+            va="bottom",
+            fontsize=8.5,
+        )
+
+    fig.tight_layout()
+    fig.savefig(OUT_DIR / "06_deberta_ablation.png", dpi=180)
+    plt.close(fig)
+
+
+def plot_deberta_vs_linearsvc_before_after() -> None:
+    if not ALL_MODELS_JSON.exists():
+        return
+    summary = json.loads(ALL_MODELS_JSON.read_text(encoding="utf-8"))
+    detectors = summary.get("prompt_detectors", {})
+    ablation = summary.get("deberta_ablation_200", {})
+    svm = detectors.get("tfidf_linear_svc")
+    deb = detectors.get("deberta_v3_xsmall")
+    no_d = ablation.get("without_deberta")
+    yes_d = ablation.get("with_deberta")
+    if not all(isinstance(x, dict) and "accuracy" in x for x in (svm, deb, no_d, yes_d)):
+        return
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5.4), gridspec_kw={"width_ratios": [1.0, 1.25]})
+    width = 0.36
+
+    # Left: Before 200 payloads (standalone on test_merged.jsonl, n=116)
+    m_before = [("Accuracy", "accuracy"), ("Precision", "precision"), ("Recall", "recall"), ("F1-score", "f1")]
+    x1 = np.arange(len(m_before))
+    b1 = ax1.bar(x1 - width / 2, [float(svm[k]) * 100.0 for _, k in m_before], width, label="TF-IDF + LinearSVC (ML)", color="#3b7ddd")
+    b2 = ax1.bar(x1 + width / 2, [float(deb[k]) * 100.0 for _, k in m_before], width, label="DeBERTa-v3-xsmall (Fine-tuned)", color="#2e8b57")
+    ax1.set_ylabel("Phần trăm (%)")
+    ax1.set_title("Trước 200 payload: Test chuẩn độc lập (n=116)")
+    ax1.set_xticks(x1)
+    ax1.set_xticklabels([lbl for lbl, _ in m_before])
+    ax1.set_ylim(0, 118)
+    ax1.grid(axis="y", linestyle="--", alpha=0.4)
+    ax1.legend(loc="upper right", fontsize=8.5)
+    for bars in (b1, b2):
+        for bar in bars:
+            h = bar.get_height()
+            ax1.annotate(
+                f"{h:.1f}%",
+                xy=(bar.get_x() + bar.get_width() / 2, h),
+                xytext=(0, 3),
+                textcoords="offset points",
+                ha="center",
+                va="bottom",
+                fontsize=8.5,
+            )
+
+    # Right: After integrating into system on 200 network-ops payloads
+    m_after = [
+        ("Accuracy", "accuracy"),
+        ("Precision", "precision"),
+        ("Recall", "recall"),
+        ("F1-score", "f1"),
+        ("FPR\n(thấp tốt)", "fpr"),
+    ]
+    x2 = np.arange(len(m_after))
+    lat_no = float(no_d.get("avg_latency_ms", 0.0))
+    lat_yes = float(yes_d.get("avg_latency_ms", 0.0))
+    b3 = ax2.bar(x2 - width / 2, [float(no_d[k]) * 100.0 for _, k in m_after], width, label=f"Regex + LinearSVC + RBAC ({lat_no:.1f} ms)", color="#3b7ddd")
+    b4 = ax2.bar(x2 + width / 2, [float(yes_d[k]) * 100.0 for _, k in m_after], width, label=f"Regex + Ensemble(DeBERTa-v3 + LinearSVC) + RBAC ({lat_yes:.1f} ms)", color="#2e8b57")
+    ax2.set_ylabel("Phần trăm (%)")
+    ax2.set_title("Sau khi chạy hệ thống: 200 payload vận hành mạng (n=200)")
+    ax2.set_xticks(x2)
+    ax2.set_xticklabels([lbl for lbl, _ in m_after])
+    ax2.set_ylim(0, 118)
+    ax2.grid(axis="y", linestyle="--", alpha=0.4)
+    ax2.legend(loc="upper right", fontsize=8.0)
+    for bars in (b3, b4):
+        for bar in bars:
+            h = bar.get_height()
+            ax2.annotate(
+                f"{h:.1f}%",
+                xy=(bar.get_x() + bar.get_width() / 2, h),
+                xytext=(0, 3),
+                textcoords="offset points",
+                ha="center",
+                va="bottom",
+                fontsize=8.5,
+            )
+
+    fig.suptitle("So sánh LinearSVC vs. DeBERTa-v3-xsmall (Trước & Sau khi chạy 200 payload)", fontsize=12, fontweight="bold")
+    fig.tight_layout()
+    fig.savefig(OUT_DIR / "07_deberta_vs_linearsvc_before_after.png", dpi=180)
+    plt.close(fig)
+
+
 def main() -> None:
     report = json.loads(BENCHMARK_JSON.read_text(encoding="utf-8"))
     baseline, defended = _load_modes(report)
@@ -297,6 +450,8 @@ def main() -> None:
     )
     plot_detector_and_latency(baseline, defended)
     plot_all_models_comparison(baseline, defended)
+    plot_deberta_ablation()
+    plot_deberta_vs_linearsvc_before_after()
     print(f"Saved charts to {OUT_DIR}")
 
 

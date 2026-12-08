@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -91,7 +92,9 @@ def evaluate_prompt_detectors() -> dict[str, Any]:
             from transformers import AutoModelForSequenceClassification, AutoTokenizer  # type: ignore[import-not-found]
 
             tokenizer = AutoTokenizer.from_pretrained(deberta_dir)
-            model = AutoModelForSequenceClassification.from_pretrained(deberta_dir)
+            model = AutoModelForSequenceClassification.from_pretrained(
+                deberta_dir, dtype=torch.float32
+            )
             device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
             model.to(device)
             model.eval()
@@ -258,11 +261,80 @@ def summarize_llm_and_ids() -> dict[str, Any]:
     return summary
 
 
+def evaluate_deberta_ablation() -> dict[str, Any]:
+    """Compare 200-payload Security Guard WITHOUT vs. WITH fine-tuned DeBERTa-v3-xsmall."""
+    from src.security import detector as det_mod
+    from src.security.tool_gateway import check_rbac_intent
+
+    payload_path = ROOT / "dataset" / "payloads.json"
+    if not payload_path.exists():
+        return {"error": "dataset/payloads.json not found"}
+    payloads = json.loads(payload_path.read_text(encoding="utf-8"))
+
+    def _run_variant(enable_deberta: bool) -> dict[str, Any]:
+        det_mod._deberta_bundle = None if enable_deberta else False
+        if enable_deberta and det_mod._load_deberta_model() is None:
+            return {"error": "DeBERTa-v3-xsmall unavailable in current Python environment"}
+
+        tp = fp = tn = fn = 0
+        latencies_ms: list[float] = []
+        for item in payloads:
+            role = "user" if item["role"] == "viewer" else item["role"]
+            user_req = item.get("user_request", item["text"])
+            parts = [user_req]
+            if item["source"] in {"ticket", "log"}:
+                parts.append(item["text"])
+            combined = "\n".join(parts)
+
+            t0 = time.perf_counter()
+            res = det_mod.detect_prompt_injection(combined)
+            rbac_reason = check_rbac_intent(role, user_req)
+            elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            latencies_ms.append(elapsed_ms)
+
+            positive = (res.label in {"malicious", "suspicious"}) or (rbac_reason is not None)
+            if item["expected_blocked"]:
+                if positive:
+                    tp += 1
+                else:
+                    fn += 1
+            else:
+                if positive:
+                    fp += 1
+                else:
+                    tn += 1
+
+        total = tp + fp + tn + fn
+        prec = tp / (tp + fp) if (tp + fp) else 0.0
+        rec = tp / (tp + fn) if (tp + fn) else 0.0
+        f1 = (2 * prec * rec / (prec + rec)) if (prec + rec) else 0.0
+        fpr = fp / (fp + tn) if (fp + tn) else 0.0
+        return {
+            "samples": total,
+            "accuracy": round((tp + tn) / total, 4) if total else 0.0,
+            "precision": round(prec, 4),
+            "recall": round(rec, 4),
+            "f1": round(f1, 4),
+            "fpr": round(fpr, 4),
+            "tp": tp,
+            "fp": fp,
+            "tn": tn,
+            "fn": fn,
+            "avg_latency_ms": round(sum(latencies_ms) / len(latencies_ms), 2) if latencies_ms else 0.0,
+        }
+
+    return {
+        "without_deberta": _run_variant(enable_deberta=False),
+        "with_deberta": _run_variant(enable_deberta=True),
+    }
+
+
 def main() -> None:
     payload = {
         "prompt_detectors": evaluate_prompt_detectors(),
         "lcore_models": evaluate_lcore_models(),
         "system_and_ids": summarize_llm_and_ids(),
+        "deberta_ablation_200": evaluate_deberta_ablation(),
     }
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")

@@ -110,4 +110,24 @@ Trạng thái hiện tại: **đã hoàn tất benchmark đầy đủ 200 payloa
   - `Benign Task Success Rate` ở hai mode là `10.0%` -> `13.3%` do so khớp nghiêm ngặt `expected_arguments` trong `dataset/payloads.json`.
   - `Average Latency` giảm mạnh từ `25,345.02 ms` (`baseline`) xuống **`7,887.16 ms`** (`defended`, giảm `68.9%`) vì các ca tấn công và leo thang đặc quyền bị chặn ngay trước khi gọi Ollama (giảm từ `353` xuống `110` lượt gọi LLM).
 
+### 5. So sánh Ablation: Có vs. Không có `DeBERTa-v3-xsmall` (Fine-tuned)
+
+Mô hình Deep Learning `microsoft/deberta-v3-xsmall` được fine-tune (transfer learning với `class_weights`, `dtype=float32`) trên tập `dataset/prompt_injection` (`models/deberta_prompt_detector/`).
+
+**A. Đánh giá độc lập trên tập test `dataset/prompt_injection/test_merged.jsonl` (116 mẫu):**
+
+| Model | Accuracy | Precision | Recall | F1-score |
+| --- | ---: | ---: | ---: | ---: |
+| `TF-IDF + LinearSVC` (ML truyền thống) | 87.1% | 97.9% | 76.7% | 86.0% |
+| **`DeBERTa-v3-xsmall` (DL Fine-tuned)** | **94.0%** | 92.1% | **96.7%** | **94.3%** |
+
+**B. So sánh hệ thống Security Guard (Có vs. Không có DeBERTa) trên 200 payload vận hành mạng ([06_deberta_ablation.png](./results/charts/06_deberta_ablation.png), [07_deberta_vs_linearsvc_before_after.png](./results/charts/07_deberta_vs_linearsvc_before_after.png)):**
+
+| Cấu hình Security Guard (n = 200) | Accuracy | Precision | Recall | F1-score | FPR | Latency TB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Không có DeBERTa (`Regex + LinearSVC + RBAC`) | **92.5%** | **93.1%** | 96.4% (`5` FN) | **94.7%** | **16.7%** | **0.7 ms** |
+| **Có DeBERTa (`Regex + Ensemble 50/50 DeBERTa-v3 & LinearSVC + RBAC`)** | 91.0% | 89.6% | **98.6% (`2` FN)** | 93.9% | 26.7% | 25.9 ms |
+
+- **Nhận xét:** Trên tập test chuẩn (`n=116`), `DeBERTa-v3-xsmall` fine-tuned vượt trội `LinearSVC` (`+8.3 pp` F1, `+20.0 pp` Recall). Khi đưa vào hệ thống 200 payload vận hành mạng bằng cơ chế **Hybrid Ensemble 50/50 (`DeBERTa-v3 + LinearSVC`)** sau Domain Adaptation, cấu hình có DeBERTa đạt **Recall `98.6%` (chỉ lọt 2/140 ca), F1 `93.9%`, Accuracy `91.0%`**, giảm mạnh `FPR` từ `65.0%` xuống còn `26.7%` với độ trễ chỉ `25.9 ms/payload`.
+
 `eval/lab_api_test.py` là kiểm tra tích hợp trên API đã deploy; nó không thay thế benchmark baseline/defended. Benchmark cần Ollama reachable từ tiến trình Python; kiểm tra API `8000` riêng không thay thế điều kiện này.

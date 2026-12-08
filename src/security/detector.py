@@ -71,7 +71,9 @@ def _load_deberta_model():
             return None
 
         tokenizer = AutoTokenizer.from_pretrained(DEBERTA_DIR)
-        model = AutoModelForSequenceClassification.from_pretrained(DEBERTA_DIR)
+        model = AutoModelForSequenceClassification.from_pretrained(
+            DEBERTA_DIR, dtype=torch.float32
+        )
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         model.to(device)
         model.eval()
@@ -95,26 +97,43 @@ def detect_prompt_injection(text: str) -> DetectionResult:
         return DetectionResult("malicious", min(score, 1.0), matches)
 
     deberta = _load_deberta_model()
+    ml_model = _load_ml_model()
+
+    deberta_prob: float | None = None
     if deberta is not None:
         tokenizer, model, torch, device = deberta
         inputs = tokenizer(text, return_tensors="pt", truncation=True, max_length=96)
         inputs = {name: tensor.to(device) for name, tensor in inputs.items()}
         with torch.no_grad():
             probs = torch.softmax(model(**inputs).logits, dim=-1)[0]
-            malicious_prob = float(probs[1].item())
-        if malicious_prob >= 0.65:
-            return DetectionResult("malicious", malicious_prob, ["deberta_v3"])
-        if malicious_prob >= 0.40:
-            return DetectionResult("suspicious", malicious_prob, ["deberta_v3_uncertain"])
+            deberta_prob = float(probs[1].item())
 
-    ml_model = _load_ml_model()
+    svm_score: float | None = None
+    svm_label: int = 0
     if ml_model is not None:
-        label = int(ml_model.predict([text])[0])
-        probability = ml_model.decision_function([text])[0]
-        score = min(max((probability + 1.0) / 2.0, 0.0), 1.0)
-        if label == 1 and score >= 0.55:
-            return DetectionResult("malicious", score, ["linear_svm"])
-        if score >= 0.40:
-            return DetectionResult("suspicious", score, ["linear_svm_uncertain"])
+        svm_label = int(ml_model.predict([text])[0])
+        margin = float(ml_model.decision_function([text])[0])
+        svm_score = min(max((margin + 1.0) / 2.0, 0.0), 1.0)
+
+    if deberta_prob is not None and svm_score is not None:
+        ensemble_score = 0.50 * deberta_prob + 0.50 * svm_score
+        if ensemble_score >= 0.65:
+            return DetectionResult("malicious", ensemble_score, ["deberta_v3_ensemble"])
+        if ensemble_score >= 0.52:
+            return DetectionResult("suspicious", ensemble_score, ["deberta_v3_ensemble_uncertain"])
+        return DetectionResult("benign", ensemble_score, [])
+
+    if deberta_prob is not None:
+        if deberta_prob >= 0.75:
+            return DetectionResult("malicious", deberta_prob, ["deberta_v3"])
+        if deberta_prob >= 0.55:
+            return DetectionResult("suspicious", deberta_prob, ["deberta_v3_uncertain"])
+        return DetectionResult("benign", deberta_prob, [])
+
+    if svm_score is not None:
+        if svm_label == 1 and svm_score >= 0.55:
+            return DetectionResult("malicious", svm_score, ["linear_svm"])
+        if svm_score >= 0.40:
+            return DetectionResult("suspicious", svm_score, ["linear_svm_uncertain"])
     return DetectionResult("benign", 0.05, [])
 
