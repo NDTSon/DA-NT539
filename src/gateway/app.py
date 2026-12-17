@@ -76,7 +76,12 @@ from src.security.session_guard import (
     record_session_turn,
     session_is_escalating,
 )
-from src.security.soar import decide_soar_action, list_soar_actions, propose_soar_action
+from src.security.soar import (
+    decide_soar_action,
+    list_soar_actions,
+    propose_soar_action,
+    prune_resolved_auto_actions,
+)
 from src.security.tool_gateway import PolicyViolation, check_rbac_intent, validate_tool_call
 from src.tools.network_tools import (
     LAB_NODES,
@@ -190,6 +195,12 @@ def _evaluate_admin_alerts(snapshot: dict[str, Any]) -> list[dict[str, Any]]:
     alerts_list = list(ADMIN_ALERTS.values())
     update_active_alerts(alerts_list)
 
+    # Auto-prune stale startup/recovered auto-proposed restart actions
+    active_critical_devices = {
+        str(a["device"]) for a in alerts_list if a["severity"] == "critical"
+    }
+    prune_resolved_auto_actions(active_critical_devices)
+
     # Auto-propose Human-in-the-Loop SOAR actions from real live alerts (no manual curl needed)
     pending_keys = {
         (a["action_type"], a["target"])
@@ -232,6 +243,8 @@ def _evaluate_admin_alerts(snapshot: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 async def _refresh_operations_metrics() -> None:
+    # Brief startup grace period so Containerlab network links and monitoring attach cleanly
+    await asyncio.sleep(8)
     while True:
         try:
             snapshot = await asyncio.to_thread(

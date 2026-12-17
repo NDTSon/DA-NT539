@@ -119,5 +119,19 @@ def decide_soar_action(
     return asdict(action)
 
 
+def prune_resolved_auto_actions(active_fault_devices: set[str]) -> None:
+    """Remove stale auto-proposed pending restart actions once a device recovers."""
+    stale_ids = [
+        aid
+        for aid, act in _ACTIONS.items()
+        if act.status == "pending"
+        and act.proposed_by_role == "ai_monitor"
+        and act.action_type == "restart_service"
+        and act.target not in active_fault_devices
+    ]
+    for aid in stale_ids:
+        del _ACTIONS[aid]
+
+
 def clear_soar_actions() -> None:
     _ACTIONS.clear()
