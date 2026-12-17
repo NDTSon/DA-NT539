@@ -222,7 +222,9 @@ def _evaluate_admin_alerts(snapshot: dict[str, Any]) -> list[dict[str, Any]]:
 
     try:
         ids_alerts = registry.execute("get_ids_alerts", {"limit": 5})
-        for ev in ids_alerts.get("alerts", []) if isinstance(ids_alerts, dict) else []:
+        suricata_block = ids_alerts.get("suricata_alerts", {}) if isinstance(ids_alerts, dict) else {}
+        events = suricata_block.get("events", []) if isinstance(suricata_block, dict) else []
+        for ev in events:
             src_ip = str(ev.get("src_ip", "")).strip()
             sig = str(ev.get("signature", "Suricata IDS alert")).strip()
             if src_ip and src_ip not in {"127.0.0.1", "10.10.60.10", "172.30.30.6"} and ("block_ip", src_ip) not in pending_keys:
