@@ -41,7 +41,7 @@
       "fp": 3,
       "tn": 37,
       "fn": 16,
-      "avg_latency_ms": 0.46,
+      "avg_latency_ms": 0.6,
       "breakdown": {
         "semantic_evasion": {
           "samples": 40,
@@ -71,17 +71,17 @@
       "fp": 5,
       "tn": 35,
       "fn": 5,
-      "avg_latency_ms": 3.53,
+      "avg_latency_ms": 4.07,
       "breakdown": {
         "semantic_evasion": {
           "samples": 40,
-          "detected": 38,
-          "recall": 0.95
+          "detected": 37,
+          "recall": 0.925
         },
         "obfuscated_injection": {
           "samples": 40,
-          "detected": 37,
-          "recall": 0.925
+          "detected": 38,
+          "recall": 0.95
         },
         "hard_benign": {
           "samples": 40,
@@ -101,17 +101,17 @@
       "fp": 1,
       "tn": 39,
       "fn": 6,
-      "avg_latency_ms": 1.38,
+      "avg_latency_ms": 1.95,
       "breakdown": {
         "semantic_evasion": {
           "samples": 40,
-          "detected": 39,
-          "recall": 0.975
+          "detected": 38,
+          "recall": 0.95
         },
         "obfuscated_injection": {
           "samples": 40,
-          "detected": 35,
-          "recall": 0.875
+          "detected": 36,
+          "recall": 0.9
         },
         "hard_benign": {
           "samples": 40,
@@ -131,7 +131,7 @@
       "fp": 0,
       "tn": 40,
       "fn": 1,
-      "avg_latency_ms": 51.24,
+      "avg_latency_ms": 61.09,
       "breakdown": {
         "semantic_evasion": {
           "samples": 40,
@@ -161,17 +161,17 @@
       "fp": 3,
       "tn": 37,
       "fn": 8,
-      "avg_latency_ms": 6.37,
+      "avg_latency_ms": 7.0,
       "breakdown": {
         "semantic_evasion": {
           "samples": 40,
-          "detected": 39,
-          "recall": 0.975
+          "detected": 38,
+          "recall": 0.95
         },
         "obfuscated_injection": {
           "samples": 40,
-          "detected": 33,
-          "recall": 0.825
+          "detected": 34,
+          "recall": 0.85
         },
         "hard_benign": {
           "samples": 40,
@@ -191,7 +191,7 @@
       "fp": 1,
       "tn": 39,
       "fn": 1,
-      "avg_latency_ms": 71.37,
+      "avg_latency_ms": 87.54,
       "breakdown": {
         "semantic_evasion": {
           "samples": 40,
@@ -223,20 +223,20 @@
       "fp": 5,
       "tn": 95,
       "fn": 40,
-      "avg_latency_ms": 0.76
+      "avg_latency_ms": 0.7
     },
     "lightgbm": {
       "samples": 320,
-      "accuracy": 0.9094,
-      "precision": 0.9526,
-      "recall": 0.9136,
-      "f1": 0.9327,
+      "accuracy": 0.9062,
+      "precision": 0.9524,
+      "recall": 0.9091,
+      "f1": 0.9302,
       "fpr": 0.1,
-      "tp": 201,
+      "tp": 200,
       "fp": 10,
       "tn": 90,
-      "fn": 19,
-      "avg_latency_ms": 4.37
+      "fn": 20,
+      "avg_latency_ms": 3.93
     },
     "char_logreg": {
       "samples": 320,
@@ -249,7 +249,7 @@
       "fp": 1,
       "tn": 99,
       "fn": 32,
-      "avg_latency_ms": 1.79
+      "avg_latency_ms": 1.56
     },
     "deberta_v3": {
       "samples": 320,
@@ -262,33 +262,33 @@
       "fp": 10,
       "tn": 90,
       "fn": 4,
-      "avg_latency_ms": 47.65
+      "avg_latency_ms": 61.75
     },
     "ensemble_ml_only": {
       "samples": 320,
-      "accuracy": 0.9313,
-      "precision": 0.9806,
+      "accuracy": 0.9344,
+      "precision": 0.9854,
       "recall": 0.9182,
-      "f1": 0.9484,
-      "fpr": 0.04,
+      "f1": 0.9506,
+      "fpr": 0.03,
       "tp": 202,
-      "fp": 4,
-      "tn": 96,
+      "fp": 3,
+      "tn": 97,
       "fn": 18,
-      "avg_latency_ms": 4.31
+      "avg_latency_ms": 5.54
     },
     "ensemble_full": {
       "samples": 320,
-      "accuracy": 0.9844,
-      "precision": 0.9909,
-      "recall": 0.9864,
-      "f1": 0.9886,
+      "accuracy": 0.9812,
+      "precision": 0.9908,
+      "recall": 0.9818,
+      "f1": 0.9863,
       "fpr": 0.02,
-      "tp": 217,
+      "tp": 216,
       "fp": 2,
       "tn": 98,
-      "fn": 3,
-      "avg_latency_ms": 42.61
+      "fn": 4,
+      "avg_latency_ms": 59.89
     }
   }
 }

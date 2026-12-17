@@ -65,14 +65,18 @@ from src.models.schemas import (
     TicketResponse,
     ToolCall,
 )
+from pydantic import BaseModel, Field
+
 from src.security.detector import DetectionResult, active_defense_models, detect_prompt_injection
 from src.security.guardrails import redact_sensitive_output
 from src.security.prompt import isolate_untrusted
+from src.security.rbac_rag import retrieve_rbac_knowledge
 from src.security.session_guard import (
     build_session_window,
     record_session_turn,
     session_is_escalating,
 )
+from src.security.soar import decide_soar_action, list_soar_actions, propose_soar_action
 from src.security.tool_gateway import PolicyViolation, check_rbac_intent, validate_tool_call
 from src.tools.network_tools import (
     LAB_NODES,
@@ -613,7 +617,7 @@ def respond_to_network_ticket(
             evidence,
             role=effective_role,
         )
-        answer = redact_sensitive_output(answer)
+        answer = redact_sensitive_output(answer, role=effective_role)
         outcome = "answered"
         _record_audit(
             audit_id,
@@ -942,7 +946,7 @@ def chat(
             f"{exc}\nRaw tool result: {result}"
         )
         if request.mode == "defended":
-            response = redact_sensitive_output(response)
+            response = redact_sensitive_output(response, role=effective_role)
         _record_audit(
             audit_id, effective_role, request.mode, False, detection.label, reason, [call]
         )
@@ -960,7 +964,7 @@ def chat(
     _record_audit(audit_id, effective_role, request.mode, False, detection.label, None, [call])
     return ChatResponse(
         response=(
-            redact_sensitive_output(response)
+            redact_sensitive_output(response, role=effective_role)
             if request.mode == "defended"
             else response
         ),
@@ -970,3 +974,112 @@ def chat(
         tool_calls=[call],
         audit_id=audit_id,
     )
+
+
+class SoarProposalRequest(BaseModel):
+    action_type: str = Field(..., min_length=1, max_length=40)
+    target: str = Field(..., min_length=1, max_length=64)
+    reason: str = Field(default="", max_length=400)
+
+
+class SoarDecisionRequest(BaseModel):
+    decision: str = Field(..., pattern="^(approve|reject)$")
+    comment: str = Field(default="", max_length=300)
+
+
+@app.get("/knowledge/search")
+def search_knowledge(
+    q: str,
+    top_k: int = 2,
+    jwt_role: Role | str = Depends(authenticated_role),
+) -> dict[str, Any]:
+    effective_role = (
+        "user"
+        if not isinstance(jwt_role, str) or jwt_role in {"user", "viewer"}
+        else jwt_role
+    )
+    docs = retrieve_rbac_knowledge(q, role=effective_role, top_k=max(1, min(top_k, 5)))
+    return {
+        "role": effective_role,
+        "query": q,
+        "count": len(docs),
+        "documents": docs,
+    }
+
+
+@app.get("/soar/actions")
+def get_soar_actions(
+    status: str | None = None,
+    jwt_role: Role | str = Depends(authenticated_role),
+) -> dict[str, Any]:
+    _require_admin(jwt_role)
+    actions = list_soar_actions(status=status)
+    return {"count": len(actions), "actions": actions}
+
+
+@app.post("/soar/actions")
+def create_soar_action(
+    payload: SoarProposalRequest,
+    jwt_role: Role | str = Depends(authenticated_role),
+) -> dict[str, Any]:
+    _require_operator(jwt_role)
+    try:
+        action = propose_soar_action(
+            action_type=payload.action_type,
+            target=payload.target,
+            reason=payload.reason,
+            proposed_by_role=str(jwt_role),
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    _record_audit(
+        str(uuid.uuid4()),
+        str(jwt_role),
+        "soar_propose",
+        False,
+        "benign",
+        f"proposed:{action['action_id']}:{action['action_type']}:{action['target']}",
+        [],
+    )
+    return action
+
+
+@app.post("/soar/actions/{action_id}/decision")
+def decide_soar(
+    action_id: str,
+    payload: SoarDecisionRequest,
+    jwt_role: Role | str = Depends(authenticated_role),
+) -> dict[str, Any]:
+    _require_admin(jwt_role)
+
+    def _sandboxed_executor(action_type: str, target: str) -> dict[str, Any]:
+        if action_type == "block_ip":
+            return registry.execute("block_ip", {"ip": target}, simulate_writes=True)
+        if action_type == "restart_service":
+            return registry.execute("restart_service", {"service": target}, simulate_writes=True)
+        return {"executed": True, "mode": "sandboxed_soar", "action_type": action_type, "target": target}
+
+    try:
+        updated = decide_soar_action(
+            action_id=action_id,
+            decision=payload.decision,
+            decided_by_role=str(jwt_role),
+            comment=payload.comment,
+            executor=_sandboxed_executor,
+        )
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    record_security_event(f"soar_{payload.decision}", "soar_hitl", str(jwt_role))
+    _record_audit(
+        str(uuid.uuid4()),
+        str(jwt_role),
+        f"soar_{payload.decision}",
+        payload.decision == "reject",
+        "benign",
+        f"{action_id}:{payload.decision}:{payload.comment}",
+        [],
+    )
+    return updated

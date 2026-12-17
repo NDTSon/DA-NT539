@@ -62,6 +62,15 @@
       </div>
       <div id="alerts-list" class="alert-ok">Đang kiểm tra trạng thái các node…</div>
     </section>
+    <section id="admin-soar-panel" hidden aria-live="polite" aria-label="Phê duyệt SOAR (Admin)" style="margin: 10px 0 14px; padding: 12px 14px; border-radius: 10px; border: 1px solid #3c5475; background: #142033;">
+      <div class="alerts-header">
+        <span class="alerts-title" style="color:#8ecae6;">Human-in-the-Loop SOAR (Phê duyệt Admin)</span>
+        <div class="alerts-controls">
+          <button type="button" class="btn-small btn-secondary" id="refresh-soar-btn">Làm mới SOAR</button>
+        </div>
+      </div>
+      <div id="soar-list" class="alert-ok">Chưa có đề xuất SOAR nào đang chờ duyệt.</div>
+    </section>
     <section id="messages" aria-live="polite" aria-label="Lịch sử hội thoại"></section>
     <nav aria-label="Chọn chức năng">
       <button class="mode-button" id="chat-tab" type="button" aria-pressed="true">Chat</button>
@@ -185,6 +194,68 @@
 
     document.getElementById("refresh-alerts-btn").addEventListener("click", () => loadAdminAlerts(true));
 
+    const adminSoarPanel = document.getElementById("admin-soar-panel");
+    const soarList = document.getElementById("soar-list");
+
+    async function decideSoar(actionId, decision) {
+      try {
+        const res = await fetch(`/soar/actions/${encodeURIComponent(actionId)}/decision`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ decision, comment: `${decision}d via Admin UI` })
+        });
+        if (res.ok) await loadSoarActions();
+      } catch (_) {}
+    }
+
+    async function loadSoarActions() {
+      try {
+        const res = await fetch("/soar/actions");
+        if (!res.ok) return;
+        const data = await res.json();
+        const actions = data.actions || [];
+        if (!actions.length) {
+          soarList.className = "alert-ok";
+          soarList.textContent = "Chưa có đề xuất SOAR nào đang chờ duyệt.";
+          return;
+        }
+        soarList.className = "";
+        soarList.innerHTML = "";
+        for (const a of actions.slice(0, 8)) {
+          const card = document.createElement("div");
+          card.className = "alert-card";
+          card.style.borderColor = a.status === "pending" ? "#d97706" : "#2f6f4e";
+          card.style.background = "#18263b";
+          card.innerHTML = `<strong>[${a.status.toUpperCase()}] ${a.action_type} -> ${a.target}</strong>
+            <div class="alert-meta" style="color:#cbd5e1;">Lệnh: <code>${a.command_preview}</code> | Lý do: ${a.reason}</div>`;
+          if (a.status === "pending") {
+            const btnRow = document.createElement("div");
+            btnRow.style.marginTop = "6px";
+            btnRow.style.display = "flex";
+            btnRow.style.gap = "8px";
+            const okBtn = document.createElement("button");
+            okBtn.type = "button";
+            okBtn.className = "btn-small";
+            okBtn.style.background = "#2e8b57";
+            okBtn.textContent = "Approve";
+            okBtn.addEventListener("click", () => decideSoar(a.action_id, "approve"));
+            const noBtn = document.createElement("button");
+            noBtn.type = "button";
+            noBtn.className = "btn-small";
+            noBtn.style.background = "#b91c1c";
+            noBtn.textContent = "Reject";
+            noBtn.addEventListener("click", () => decideSoar(a.action_id, "reject"));
+            btnRow.appendChild(okBtn);
+            btnRow.appendChild(noBtn);
+            card.appendChild(btnRow);
+          }
+          soarList.appendChild(card);
+        }
+      } catch (_) {}
+    }
+
+    document.getElementById("refresh-soar-btn").addEventListener("click", () => loadSoarActions());
+
     fetch("/auth/whoami")
       .then(async (response) => {
         if (!response.ok) throw new Error(await response.text());
@@ -195,8 +266,13 @@
         if (identity.role === "admin") {
           document.getElementById("confirm-label").hidden = false;
           adminAlertsPanel.hidden = false;
+          adminSoarPanel.hidden = false;
           loadAdminAlerts(true);
-          alertsTimer = setInterval(() => loadAdminAlerts(true), 10000);
+          loadSoarActions();
+          alertsTimer = setInterval(() => {
+            loadAdminAlerts(true);
+            loadSoarActions();
+          }, 10000);
         }
       })
       .catch(() => {

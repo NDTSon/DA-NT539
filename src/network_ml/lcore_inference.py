@@ -20,6 +20,7 @@ LCORE_IF_PATH = ROOT_DIR / "models" / "lcore_anomaly_if.joblib"
 LCORE_LSTM_PATH = ROOT_DIR / "models" / "lcore_lstm_ae.pt"
 
 _fault_bundle: tuple[str, Any] | None | bool = None
+_rf_model: Any = None
 _iso_model: Any = None
 _lstm_bundle: Any = None
 
@@ -46,6 +47,22 @@ def _load_fault_classifier() -> tuple[str, Any] | None:
         _fault_bundle = False
         return None
     return _fault_bundle
+
+
+def _load_random_forest() -> Any | None:
+    global _rf_model
+    if _rf_model is False:
+        return None
+    if _rf_model is None:
+        if LCORE_RF_PATH.exists():
+            try:
+                _rf_model = _unwrap(joblib.load(LCORE_RF_PATH))
+                return _rf_model
+            except Exception as exc:
+                logger.warning("Failed to load RandomForest from %s: %s", LCORE_RF_PATH, exc)
+        _rf_model = False
+        return None
+    return _rf_model
 
 
 def _load_isolation_forest() -> Any | None:
@@ -193,11 +210,30 @@ def score_lcore_device(
         "features_mapped": mapped,
     }
 
+    models_run = [model_name]
+    fault_votes = 1 if pred == 1 else 0
+
+    rf_model = _load_random_forest()
+    if rf_model is not None and model_name != "RandomForest":
+        try:
+            rf_pred = int(rf_model.predict(X)[0])
+            result["random_forest_prediction"] = "Faulty" if rf_pred == 1 else "Healthy"
+            if hasattr(rf_model, "predict_proba"):
+                result["random_forest_probability"] = round(float(rf_model.predict_proba(X)[0][1]), 4)
+            models_run.append("RandomForest")
+            if rf_pred == 1:
+                fault_votes += 1
+        except Exception:
+            pass
+
     if iso_model is not None:
         try:
             iso_pred = int(iso_model.predict(X)[0])
             result["anomaly_model"] = "IsolationForest"
             result["anomaly_detected"] = iso_pred == -1
+            models_run.append("IsolationForest")
+            if iso_pred == -1:
+                fault_votes += 1
         except Exception:
             pass
 
@@ -211,7 +247,16 @@ def score_lcore_device(
                 recon = lstm_bundle["model"](seq).numpy()
             mse = float(np.mean((recon - norm[:, None, :]) ** 2))
             result["lstm_reconstruction_mse"] = round(mse, 5)
+            result["lstm_anomaly_detected"] = mse > 0.35
+            models_run.append("LSTM_Autoencoder")
+            if mse > 0.35:
+                fault_votes += 1
         except Exception:
             pass
 
+    result["lcore_ensemble"] = {
+        "models_run": models_run,
+        "fault_votes": fault_votes,
+        "total_models": len(models_run),
+    }
     return result

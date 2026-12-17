@@ -901,12 +901,12 @@
     },
     {
       "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "fieldConfig": { "defaults": { "decimals": 0, "min": 0, "unit": "short" }, "overrides": [] },
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 124 },
       "id": 30,
       "options": {
         "legend": {
-          "calcs": [],
+          "calcs": ["lastNotNull"],
           "displayMode": "table",
           "placement": "bottom",
           "showLegend": true
@@ -918,7 +918,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (outcome, layer, role) (increase(network_agent_llm_security_events_total[$__range]))",
+          "expr": "sum by (outcome, layer, role) (network_agent_llm_security_events_total)",
           "legendFormat": "{{outcome}} | {{layer}} ({{role}})",
           "refId": "A"
         }
