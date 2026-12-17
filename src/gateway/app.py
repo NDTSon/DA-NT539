@@ -189,6 +189,45 @@ def _evaluate_admin_alerts(snapshot: dict[str, Any]) -> list[dict[str, Any]]:
     ADMIN_ALERTS.update(active)
     alerts_list = list(ADMIN_ALERTS.values())
     update_active_alerts(alerts_list)
+
+    # Auto-propose Human-in-the-Loop SOAR actions from real live alerts (no manual curl needed)
+    pending_keys = {
+        (a["action_type"], a["target"])
+        for a in list_soar_actions(status="pending")
+    }
+    for alert in alerts_list:
+        dev = str(alert["device"])
+        if alert["severity"] == "critical" and ("restart_service", dev) not in pending_keys:
+            try:
+                propose_soar_action(
+                    action_type="restart_service",
+                    target=dev,
+                    reason=f"Auto-proposed by LCORE-D live monitor: {alert['probable_root_cause']}",
+                    proposed_by_role="ai_monitor",
+                )
+                pending_keys.add(("restart_service", dev))
+            except ValueError:
+                pass
+
+    try:
+        ids_alerts = registry.execute("get_ids_alerts", {"limit": 5})
+        for ev in ids_alerts.get("alerts", []) if isinstance(ids_alerts, dict) else []:
+            src_ip = str(ev.get("src_ip", "")).strip()
+            sig = str(ev.get("signature", "Suricata IDS alert")).strip()
+            if src_ip and src_ip not in {"127.0.0.1", "10.10.60.10", "172.30.30.6"} and ("block_ip", src_ip) not in pending_keys:
+                try:
+                    propose_soar_action(
+                        action_type="block_ip",
+                        target=src_ip,
+                        reason=f"Auto-proposed from Suricata IDS: {sig}",
+                        proposed_by_role="ai_ids",
+                    )
+                    pending_keys.add(("block_ip", src_ip))
+                except ValueError:
+                    pass
+    except Exception:
+        pass
+
     return alerts_list
 
 
