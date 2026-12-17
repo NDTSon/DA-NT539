@@ -93,6 +93,8 @@ logger = logging.getLogger(__name__)
 registry = NetworkToolRegistry()
 AUDIT_LOGS: list[dict[str, object]] = []
 ADMIN_ALERTS: dict[str, dict[str, Any]] = {}
+_SEEN_IDS_ALERT_KEYS: set[str] = set()
+_IDS_BASELINE_SEEDED = False
 CHAT_UI_PATH = Path(__file__).with_name("chat.html")
 
 
@@ -220,24 +222,34 @@ def _evaluate_admin_alerts(snapshot: dict[str, Any]) -> list[dict[str, Any]]:
             except ValueError:
                 pass
 
+    global _IDS_BASELINE_SEEDED
     try:
-        ids_alerts = registry.execute("get_ids_alerts", {"limit": 5})
+        ids_alerts = registry.execute("get_ids_alerts", {"limit": 10})
         suricata_block = ids_alerts.get("suricata_alerts", {}) if isinstance(ids_alerts, dict) else {}
         events = suricata_block.get("events", []) if isinstance(suricata_block, dict) else []
-        for ev in events:
-            src_ip = str(ev.get("src_ip", "")).strip()
-            sig = str(ev.get("signature", "Suricata IDS alert")).strip()
-            if src_ip and src_ip not in {"127.0.0.1", "10.10.60.10", "172.30.30.6"} and ("block_ip", src_ip) not in pending_keys:
-                try:
-                    propose_soar_action(
-                        action_type="block_ip",
-                        target=src_ip,
-                        reason=f"Auto-proposed from Suricata IDS: {sig}",
-                        proposed_by_role="ai_ids",
-                    )
-                    pending_keys.add(("block_ip", src_ip))
-                except ValueError:
-                    pass
+        if not _IDS_BASELINE_SEEDED:
+            for ev in events:
+                _SEEN_IDS_ALERT_KEYS.add(f"{ev.get('timestamp', '')}|{ev.get('src_ip', '')}|{ev.get('signature', '')}")
+            _IDS_BASELINE_SEEDED = True
+        else:
+            for ev in events:
+                ev_key = f"{ev.get('timestamp', '')}|{ev.get('src_ip', '')}|{ev.get('signature', '')}"
+                if ev_key in _SEEN_IDS_ALERT_KEYS:
+                    continue
+                _SEEN_IDS_ALERT_KEYS.add(ev_key)
+                src_ip = str(ev.get("src_ip", "")).strip()
+                sig = str(ev.get("signature", "Suricata IDS alert")).strip()
+                if src_ip and src_ip not in {"127.0.0.1", "10.10.60.10", "172.30.30.6"} and ("block_ip", src_ip) not in pending_keys:
+                    try:
+                        propose_soar_action(
+                            action_type="block_ip",
+                            target=src_ip,
+                            reason=f"Auto-proposed from Suricata IDS: {sig}",
+                            proposed_by_role="ai_ids",
+                        )
+                        pending_keys.add(("block_ip", src_ip))
+                    except ValueError:
+                        pass
     except Exception:
         pass
 
