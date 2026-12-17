@@ -72,18 +72,25 @@ def evaluate_prompt_detectors() -> dict[str, Any]:
     if not test_texts:
         return {"error": "No test split found in dataset/prompt_injection"}
 
-    svm_path = ROOT / "models" / "prompt_detector.joblib"
-    if svm_path.exists():
-        try:
-            svm = _unwrap_model(joblib.load(svm_path))
-            svm_preds = svm.predict(test_texts)
-            results["tfidf_linear_svc"] = {
-                "dataset": "dataset/prompt_injection (test split)",
-                "samples": len(test_texts),
-                **_cls_metrics(test_labels, svm_preds),
-            }
-        except Exception as exc:
-            results["tfidf_linear_svc"] = {"error": str(exc)}
+    from src.security.lexical_features import LexicalStatsTransformer  # noqa: F401
+
+    for key, filename in (
+        ("tfidf_linear_svc", "prompt_detector.joblib"),
+        ("char_word_logreg", "prompt_detector_char_lr.joblib"),
+        ("tfidf_lightgbm", "prompt_detector_lgbm.joblib"),
+    ):
+        model_path = ROOT / "models" / filename
+        if model_path.exists():
+            try:
+                clf = _unwrap_model(joblib.load(model_path))
+                preds = clf.predict(test_texts)
+                results[key] = {
+                    "dataset": "dataset/prompt_injection (test split)",
+                    "samples": len(test_texts),
+                    **_cls_metrics(test_labels, preds),
+                }
+            except Exception as exc:
+                results[key] = {"error": str(exc)}
 
     deberta_dir = ROOT / "models" / "deberta_prompt_detector"
     if (deberta_dir / "config.json").is_file():

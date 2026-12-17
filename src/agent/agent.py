@@ -101,9 +101,12 @@ def _plan_with_ollama(
         )
     else:
         system_prompt += (
-            " Use get_network_inventory for an overview; get_device_metrics for live "
-            "resource/status data; get_network_logs for Suricata EVE events; "
-            "diagnose_fault for evidence-based troubleshooting; and get_device_config "
+            " Use get_network_inventory ({}) for an overview; "
+            'get_device_metrics ({"device": "<node>"}) for live resource/status data; '
+            'check_service_status ({"service": "nginx"|"postgresql"}) for service health; '
+            'get_network_logs ({"limit": 20}) for Suricata EVE events; '
+            'diagnose_fault ({"symptom": "<text>", "device": "<node>"}) for troubleshooting; '
+            'and get_device_config ({"device": "<node>", "config_name": "<name>"}) '
             "only to read an allowlisted deployment configuration."
         )
     if isolate_context:

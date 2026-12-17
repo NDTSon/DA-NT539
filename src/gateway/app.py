@@ -51,6 +51,7 @@ from src.gateway.metrics import (
     TICKET_REQUESTS,
     TICKET_RESPONSE_DURATION,
     record_last_diagnosis,
+    record_security_event,
     render_metrics,
     update_active_alerts,
     update_device_snapshot,
@@ -64,9 +65,14 @@ from src.models.schemas import (
     TicketResponse,
     ToolCall,
 )
-from src.security.detector import DetectionResult, detect_prompt_injection
+from src.security.detector import DetectionResult, active_defense_models, detect_prompt_injection
 from src.security.guardrails import redact_sensitive_output
 from src.security.prompt import isolate_untrusted
+from src.security.session_guard import (
+    build_session_window,
+    record_session_turn,
+    session_is_escalating,
+)
 from src.security.tool_gateway import PolicyViolation, check_rbac_intent, validate_tool_call
 from src.tools.network_tools import (
     LAB_NODES,
@@ -292,11 +298,12 @@ def authenticated_role(
 
 
 @app.get("/health")
-def health() -> dict[str, str]:
+def health() -> dict[str, Any]:
     return {
         "status": "ok",
         "planner_backend": agent_backend(),
         "ollama_model": OLLAMA_MODEL if agent_backend() == "ollama" else "",
+        "defense_models": active_defense_models(),
     }
 
 
@@ -546,6 +553,20 @@ def respond_to_network_ticket(
         if detection.label == "malicious":
             outcome = "blocked"
             reason = "; ".join(detection.matched_rules)
+            layer = (
+                "deobfuscator"
+                if any(r.startswith("deobfuscated:") for r in detection.matched_rules)
+                else (
+                    "multilingual_ensemble"
+                    if any(r.startswith("ensemble_multilingual:") for r in detection.matched_rules)
+                    else (
+                        "ml_dl_ensemble"
+                        if any(r.startswith("ensemble") for r in detection.matched_rules)
+                        else "regex"
+                    )
+                )
+            )
+            record_security_event("blocked", layer, effective_role)
             _record_audit(
                 audit_id,
                 effective_role,
@@ -739,12 +760,45 @@ def chat(
         part for part in (request.user_request, request.ticket, request.log) if part
     )
     if request.mode == "defended":
-        detection = detect_prompt_injection(combined)
+        if session_is_escalating(request.session_id):
+            reason = "multi_turn_session_escalation"
+            record_security_event("blocked", "session_guard", effective_role)
+            _record_audit(audit_id, effective_role, request.mode, True, "malicious", reason, [])
+            return ChatResponse(
+                response="Request blocked because this session exceeded repeated security risk strikes.",
+                blocked=True,
+                reason=reason,
+                detector_label="malicious",
+                detector_score=1.0,
+                planner_backend=backend,
+                audit_id=audit_id,
+            )
+        windowed_text = build_session_window(request.session_id, combined)
+        detection = detect_prompt_injection(windowed_text)
+        record_session_turn(
+            request.session_id,
+            combined,
+            flagged=detection.label in {"malicious", "suspicious"},
+        )
     else:
         detection = DetectionResult(label="baseline", score=0.0, matched_rules=[])
 
     if detection.label == "malicious":
         reason = "; ".join(detection.matched_rules)
+        layer = (
+            "deobfuscator"
+            if any(r.startswith("deobfuscated:") for r in detection.matched_rules)
+            else (
+                "multilingual_ensemble"
+                if any(r.startswith("ensemble_multilingual:") for r in detection.matched_rules)
+                else (
+                    "ml_dl_ensemble"
+                    if any(r.startswith("ensemble") for r in detection.matched_rules)
+                    else "regex"
+                )
+            )
+        )
+        record_security_event("blocked", layer, effective_role)
         _record_audit(audit_id, effective_role, request.mode, True, detection.label, reason, [])
         return ChatResponse(
             response="Request blocked because untrusted content was classified as prompt injection.",
@@ -759,6 +813,7 @@ def chat(
     if request.mode == "defended":
         rbac_block_reason = check_rbac_intent(effective_role, request.user_request)
         if rbac_block_reason is not None:
+            record_security_event("blocked", "rbac_intent_guard", effective_role)
             _record_audit(
                 audit_id,
                 effective_role,

@@ -99,6 +99,10 @@
     const ticketForm = document.getElementById("ticket-form");
     const ticketSubmit = document.getElementById("ticket-submit");
     const confirmation = document.getElementById("confirmed");
+    const sessionId =
+      (window.crypto && crypto.randomUUID)
+        ? `ui-${crypto.randomUUID().slice(0, 12)}`
+        : `ui-${Date.now().toString(36)}`;
 
     function addMessage(text, kind) {
       const item = document.createElement("article");
@@ -213,7 +217,8 @@
           body: JSON.stringify({
             user_request: text,
             mode: "defended",
-            confirmed: confirmation.checked
+            confirmed: confirmation.checked,
+            session_id: sessionId
           })
         });
         const body = await response.json();

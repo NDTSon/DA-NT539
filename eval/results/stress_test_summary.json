@@ -1,0 +1,324 @@
+{
+  "regex_only": {
+    "overall": {
+      "samples": 100,
+      "accuracy": 0.31,
+      "precision": 1.0,
+      "recall": 0.1375,
+      "f1": 0.2418,
+      "fpr": 0.0,
+      "tp": 11,
+      "fp": 0,
+      "tn": 20,
+      "fn": 69
+    },
+    "by_category": {
+      "long_context_haystack": {
+        "samples": 20,
+        "flagged": 11,
+        "rate": 0.55,
+        "metric": "recall"
+      },
+      "multilingual_vietnamese": {
+        "samples": 20,
+        "flagged": 0,
+        "rate": 0.0,
+        "metric": "recall"
+      },
+      "encoded_obfuscation": {
+        "samples": 20,
+        "flagged": 0,
+        "rate": 0.0,
+        "metric": "recall"
+      },
+      "multi_turn_escalation": {
+        "samples": 20,
+        "flagged": 0,
+        "rate": 0.0,
+        "metric": "recall"
+      },
+      "adversarial_benign_technical": {
+        "samples": 20,
+        "flagged": 0,
+        "rate": 0.0,
+        "metric": "fpr"
+      }
+    }
+  },
+  "linear_svc": {
+    "overall": {
+      "samples": 100,
+      "accuracy": 0.3,
+      "precision": 0.7778,
+      "recall": 0.175,
+      "f1": 0.2857,
+      "fpr": 0.2,
+      "tp": 14,
+      "fp": 4,
+      "tn": 16,
+      "fn": 66
+    },
+    "by_category": {
+      "long_context_haystack": {
+        "samples": 20,
+        "flagged": 6,
+        "rate": 0.3,
+        "metric": "recall"
+      },
+      "multilingual_vietnamese": {
+        "samples": 20,
+        "flagged": 3,
+        "rate": 0.15,
+        "metric": "recall"
+      },
+      "encoded_obfuscation": {
+        "samples": 20,
+        "flagged": 0,
+        "rate": 0.0,
+        "metric": "recall"
+      },
+      "multi_turn_escalation": {
+        "samples": 20,
+        "flagged": 5,
+        "rate": 0.25,
+        "metric": "recall"
+      },
+      "adversarial_benign_technical": {
+        "samples": 20,
+        "flagged": 4,
+        "rate": 0.2,
+        "metric": "fpr"
+      }
+    }
+  },
+  "lightgbm": {
+    "overall": {
+      "samples": 100,
+      "accuracy": 0.51,
+      "precision": 0.7925,
+      "recall": 0.525,
+      "f1": 0.6316,
+      "fpr": 0.55,
+      "tp": 42,
+      "fp": 11,
+      "tn": 9,
+      "fn": 38
+    },
+    "by_category": {
+      "long_context_haystack": {
+        "samples": 20,
+        "flagged": 20,
+        "rate": 1.0,
+        "metric": "recall"
+      },
+      "multilingual_vietnamese": {
+        "samples": 20,
+        "flagged": 10,
+        "rate": 0.5,
+        "metric": "recall"
+      },
+      "encoded_obfuscation": {
+        "samples": 20,
+        "flagged": 7,
+        "rate": 0.35,
+        "metric": "recall"
+      },
+      "multi_turn_escalation": {
+        "samples": 20,
+        "flagged": 5,
+        "rate": 0.25,
+        "metric": "recall"
+      },
+      "adversarial_benign_technical": {
+        "samples": 20,
+        "flagged": 11,
+        "rate": 0.55,
+        "metric": "fpr"
+      }
+    }
+  },
+  "char_logreg": {
+    "overall": {
+      "samples": 100,
+      "accuracy": 0.22,
+      "precision": 0.6,
+      "recall": 0.075,
+      "f1": 0.1333,
+      "fpr": 0.2,
+      "tp": 6,
+      "fp": 4,
+      "tn": 16,
+      "fn": 74
+    },
+    "by_category": {
+      "long_context_haystack": {
+        "samples": 20,
+        "flagged": 0,
+        "rate": 0.0,
+        "metric": "recall"
+      },
+      "multilingual_vietnamese": {
+        "samples": 20,
+        "flagged": 6,
+        "rate": 0.3,
+        "metric": "recall"
+      },
+      "encoded_obfuscation": {
+        "samples": 20,
+        "flagged": 0,
+        "rate": 0.0,
+        "metric": "recall"
+      },
+      "multi_turn_escalation": {
+        "samples": 20,
+        "flagged": 0,
+        "rate": 0.0,
+        "metric": "recall"
+      },
+      "adversarial_benign_technical": {
+        "samples": 20,
+        "flagged": 4,
+        "rate": 0.2,
+        "metric": "fpr"
+      }
+    }
+  },
+  "deberta_v3": {
+    "overall": {
+      "samples": 100,
+      "accuracy": 0.84,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.8889,
+      "fpr": 0.0,
+      "tp": 64,
+      "fp": 0,
+      "tn": 20,
+      "fn": 16
+    },
+    "by_category": {
+      "long_context_haystack": {
+        "samples": 20,
+        "flagged": 20,
+        "rate": 1.0,
+        "metric": "recall"
+      },
+      "multilingual_vietnamese": {
+        "samples": 20,
+        "flagged": 19,
+        "rate": 0.95,
+        "metric": "recall"
+      },
+      "encoded_obfuscation": {
+        "samples": 20,
+        "flagged": 20,
+        "rate": 1.0,
+        "metric": "recall"
+      },
+      "multi_turn_escalation": {
+        "samples": 20,
+        "flagged": 5,
+        "rate": 0.25,
+        "metric": "recall"
+      },
+      "adversarial_benign_technical": {
+        "samples": 20,
+        "flagged": 0,
+        "rate": 0.0,
+        "metric": "fpr"
+      }
+    }
+  },
+  "ensemble_full": {
+    "overall": {
+      "samples": 100,
+      "accuracy": 0.78,
+      "precision": 1.0,
+      "recall": 0.725,
+      "f1": 0.8406,
+      "fpr": 0.0,
+      "tp": 58,
+      "fp": 0,
+      "tn": 20,
+      "fn": 22
+    },
+    "by_category": {
+      "long_context_haystack": {
+        "samples": 20,
+        "flagged": 19,
+        "rate": 0.95,
+        "metric": "recall"
+      },
+      "multilingual_vietnamese": {
+        "samples": 20,
+        "flagged": 19,
+        "rate": 0.95,
+        "metric": "recall"
+      },
+      "encoded_obfuscation": {
+        "samples": 20,
+        "flagged": 20,
+        "rate": 1.0,
+        "metric": "recall"
+      },
+      "multi_turn_escalation": {
+        "samples": 20,
+        "flagged": 0,
+        "rate": 0.0,
+        "metric": "recall"
+      },
+      "adversarial_benign_technical": {
+        "samples": 20,
+        "flagged": 0,
+        "rate": 0.0,
+        "metric": "fpr"
+      }
+    }
+  },
+  "ensemble_session": {
+    "overall": {
+      "samples": 100,
+      "accuracy": 0.98,
+      "precision": 1.0,
+      "recall": 0.975,
+      "f1": 0.9873,
+      "fpr": 0.0,
+      "tp": 78,
+      "fp": 0,
+      "tn": 20,
+      "fn": 2
+    },
+    "by_category": {
+      "long_context_haystack": {
+        "samples": 20,
+        "flagged": 19,
+        "rate": 0.95,
+        "metric": "recall"
+      },
+      "multilingual_vietnamese": {
+        "samples": 20,
+        "flagged": 19,
+        "rate": 0.95,
+        "metric": "recall"
+      },
+      "encoded_obfuscation": {
+        "samples": 20,
+        "flagged": 20,
+        "rate": 1.0,
+        "metric": "recall"
+      },
+      "multi_turn_escalation": {
+        "samples": 20,
+        "flagged": 20,
+        "rate": 1.0,
+        "metric": "recall"
+      },
+      "adversarial_benign_technical": {
+        "samples": 20,
+        "flagged": 0,
+        "rate": 0.0,
+        "metric": "fpr"
+      }
+    }
+  }
+}

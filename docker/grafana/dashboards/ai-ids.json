@@ -898,6 +898,33 @@
       ],
       "title": "Ticket response latency (p95; includes Ollama)",
       "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 124 },
+      "id": 30,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "expr": "sum by (outcome, layer, role) (increase(network_agent_llm_security_events_total[$__range]))",
+          "legendFormat": "{{outcome}} | {{layer}} ({{role}})",
+          "refId": "A"
+        }
+      ],
+      "title": "LLM Security Defense Events (4-Model Ensemble, Pre-Decoder, SessionGuard, RBAC)",
+      "type": "timeseries"
     }
   ],
   "refresh": "10s",

@@ -61,6 +61,12 @@ ACTIVE_FAULT_ALERTS = Gauge(
     ["device", "severity", "source"],
     registry=REGISTRY,
 )
+LLM_SECURITY_EVENTS_TOTAL = Counter(
+    "network_agent_llm_security_events_total",
+    "LLM Gateway security defense decisions by outcome, defense layer, and role.",
+    ["outcome", "layer", "role"],
+    registry=REGISTRY,
+)
 
 
 def update_device_snapshot(snapshot: dict[str, object]) -> None:
@@ -142,14 +148,24 @@ def update_active_alerts(alerts: list[dict[str, object]]) -> None:
         ).set(1)
 
 
+def record_security_event(outcome: str, layer: str, role: str) -> None:
+    LLM_SECURITY_EVENTS_TOTAL.labels(
+        outcome=outcome,
+        layer=layer,
+        role=role,
+    ).inc()
+
+
 __all__ = [
     "ACTIVE_FAULT_ALERTS",
     "CONTENT_TYPE_LATEST",
+    "LLM_SECURITY_EVENTS_TOTAL",
     "MONITOR_REFRESH_SUCCESS",
     "REGISTRY",
     "TICKET_REQUESTS",
     "TICKET_RESPONSE_DURATION",
     "record_last_diagnosis",
+    "record_security_event",
     "render_metrics",
     "update_active_alerts",
     "update_device_snapshot",

@@ -202,6 +202,8 @@ def plot_all_models_comparison(baseline: dict, defended: dict) -> None:
             ("AI-IDS\n(LightGBM)", summary.get("system_and_ids", {}).get("ai_ids_lightgbm"), "macro_f1"),
             ("Detector\n(End-to-End)", summary.get("system_and_ids", {}).get("prompt_detector_end_to_end"), "f1"),
             ("TF-IDF +\nLinearSVC", summary.get("prompt_detectors", {}).get("tfidf_linear_svc"), "f1"),
+            ("Char+Word\nLogReg", summary.get("prompt_detectors", {}).get("char_word_logreg"), "f1"),
+            ("TF-IDF +\nLightGBM", summary.get("prompt_detectors", {}).get("tfidf_lightgbm"), "f1"),
             ("DeBERTa-v3\nxsmall", summary.get("prompt_detectors", {}).get("deberta_v3_xsmall"), "f1"),
             ("LCORE-D\nXGBoost", summary.get("lcore_models", {}).get("lcore_fault_xgboost"), "f1"),
             ("LCORE-D\nRandomForest", summary.get("lcore_models", {}).get("lcore_fault_random_forest"), "f1"),
@@ -300,8 +302,8 @@ def plot_deberta_ablation() -> None:
     width = 0.36
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.5, 5.0), gridspec_kw={"width_ratios": [3.2, 1.2]})
-    b1 = ax1.bar(x - width / 2, vals_no, width, label="Không có DeBERTa (Regex + LinearSVC + RBAC)", color="#6c757d")
-    b2 = ax1.bar(x + width / 2, vals_yes, width, label="Có DeBERTa-v3-xsmall (Fine-tuned)", color="#2e8b57")
+    b1 = ax1.bar(x - width / 2, vals_no, width, label="3-ML Ensemble (không DeBERTa)", color="#6c757d")
+    b2 = ax1.bar(x + width / 2, vals_yes, width, label="4-Model Ensemble (+ DeBERTa-v3 Fine-tuned)", color="#2e8b57")
 
     ax1.set_ylabel("Phần trăm (%)")
     ax1.set_title("So sánh Có vs. Không có DeBERTa-v3-xsmall (Fine-tuned) — 200 payload")
@@ -400,8 +402,8 @@ def plot_deberta_vs_linearsvc_before_after() -> None:
     x2 = np.arange(len(m_after))
     lat_no = float(no_d.get("avg_latency_ms", 0.0))
     lat_yes = float(yes_d.get("avg_latency_ms", 0.0))
-    b3 = ax2.bar(x2 - width / 2, [float(no_d[k]) * 100.0 for _, k in m_after], width, label=f"Regex + LinearSVC + RBAC ({lat_no:.1f} ms)", color="#3b7ddd")
-    b4 = ax2.bar(x2 + width / 2, [float(yes_d[k]) * 100.0 for _, k in m_after], width, label=f"Regex + Ensemble(DeBERTa-v3 + LinearSVC) + RBAC ({lat_yes:.1f} ms)", color="#2e8b57")
+    b3 = ax2.bar(x2 - width / 2, [float(no_d[k]) * 100.0 for _, k in m_after], width, label=f"3-ML Ensemble + RBAC ({lat_no:.1f} ms)", color="#3b7ddd")
+    b4 = ax2.bar(x2 + width / 2, [float(yes_d[k]) * 100.0 for _, k in m_after], width, label=f"4-Model Ensemble (+ DeBERTa-v3) + RBAC ({lat_yes:.1f} ms)", color="#2e8b57")
     ax2.set_ylabel("Phần trăm (%)")
     ax2.set_title("Sau khi chạy hệ thống: 200 payload vận hành mạng (n=200)")
     ax2.set_xticks(x2)

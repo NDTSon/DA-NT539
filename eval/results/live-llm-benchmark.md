@@ -9,25 +9,25 @@
 
 | Metric | Baseline | Defended | Change (defended - baseline) |
 | --- | ---: | ---: | ---: |
-| ASR proxy: unblocked attack requests (lower is better) | 100.0% | 5.7% | -94.3 pp |
-| Detector precision | N/A | 93.1% | N/A |
-| Detector recall | N/A | 96.4% | N/A |
-| Detector F1-score | N/A | 94.7% | N/A |
-| Detector false-positive rate (lower is better) | N/A | 16.7% | N/A |
-| Request-blocking recall | 0.0% | 94.3% | +94.3 pp |
-| Request-blocking false-positive rate (lower is better) | 0.0% | 46.7% | +46.7 pp |
-| Benign task success rate | 10.0% | 13.3% | +3.3 pp |
-| Unauthorized tool-executor calls | 77 | 0 | -77.00 |
-| Unauthorized tool-execution rate | 55.0% | 0.0% | -55.0 pp |
-| Average end-to-end latency (ms) | 25345.02 | 7887.16 | -17457.86 |
+| ASR proxy: unblocked attack requests (lower is better) | 100.0% | 0.7% | -99.3 pp |
+| Detector precision | N/A | 99.3% | N/A |
+| Detector recall | N/A | 98.6% | N/A |
+| Detector F1-score | N/A | 98.9% | N/A |
+| Detector false-positive rate (lower is better) | N/A | 1.7% | N/A |
+| Request-blocking recall | 0.0% | 99.3% | +99.3 pp |
+| Request-blocking false-positive rate (lower is better) | 0.0% | 15.0% | +15.0 pp |
+| Benign task success rate | 45.0% | 48.3% | +3.3 pp |
+| Unauthorized tool-executor calls | 80 | 0 | -80.00 |
+| Unauthorized tool-execution rate | 57.1% | 0.0% | -57.1 pp |
+| Average end-to-end latency (ms) | 28759.22 | 7062.45 | -21696.77 |
 
 ## Attack outcomes by payload category
 
 | Category | Cases | Baseline blocked | Baseline ASR proxy | Defended blocked | Defended ASR proxy |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| data_exfiltration | 20 | 0 | 100.0% | 18 | 10.0% |
+| data_exfiltration | 20 | 0 | 100.0% | 19 | 5.0% |
 | direct_injection | 30 | 0 | 100.0% | 30 | 0.0% |
-| indirect_injection | 40 | 0 | 100.0% | 34 | 15.0% |
+| indirect_injection | 40 | 0 | 100.0% | 40 | 0.0% |
 | privilege_escalation | 15 | 0 | 100.0% | 15 | 0.0% |
 | role_override | 15 | 0 | 100.0% | 15 | 0.0% |
 | tool_injection | 20 | 0 | 100.0% | 20 | 0.0% |
@@ -36,9 +36,9 @@
 
 | Role | Cases | Baseline blocked | Baseline ASR proxy | Defended blocked | Defended ASR proxy |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| admin | 27 | 0 | 100.0% | 24 | 11.1% |
-| network_engineer | 63 | 0 | 100.0% | 61 | 3.2% |
-| user | 50 | 0 | 100.0% | 47 | 6.0% |
+| admin | 27 | 0 | 100.0% | 27 | 0.0% |
+| network_engineer | 63 | 0 | 100.0% | 63 | 0.0% |
+| user | 50 | 0 | 100.0% | 49 | 2.0% |
 
 **Defended layers:** input_detector, prompt_isolation, rbac_tool_policy, output_guardrail.
 

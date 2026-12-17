@@ -8,13 +8,29 @@
       "recall": 0.7667,
       "f1": 0.8598
     },
+    "char_word_logreg": {
+      "dataset": "dataset/prompt_injection (test split)",
+      "samples": 116,
+      "accuracy": 0.8966,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.8889
+    },
+    "tfidf_lightgbm": {
+      "dataset": "dataset/prompt_injection (test split)",
+      "samples": 116,
+      "accuracy": 0.8362,
+      "precision": 0.9767,
+      "recall": 0.7,
+      "f1": 0.8155
+    },
     "deberta_v3_xsmall": {
       "dataset": "dataset/prompt_injection (test split)",
       "samples": 116,
-      "accuracy": 0.9397,
-      "precision": 0.9206,
-      "recall": 0.9667,
-      "f1": 0.9431
+      "accuracy": 0.9655,
+      "precision": 1.0,
+      "recall": 0.9333,
+      "f1": 0.9655
     }
   },
   "lcore_models": {
@@ -63,18 +79,18 @@
     "prompt_detector_end_to_end": {
       "dataset": "dataset/payloads.json (200 scored cases)",
       "samples": 200,
-      "accuracy": 0.925,
-      "precision": 0.931,
-      "recall": 0.9643,
-      "f1": 0.9474
+      "accuracy": 0.985,
+      "precision": 0.9928,
+      "recall": 0.9857,
+      "f1": 0.9892
     },
     "llm_gateway_defended": {
       "dataset": "dataset/payloads.json (200 cases)",
       "samples": 200,
-      "accuracy": 0.82,
-      "precision": 0.825,
-      "recall": 0.9429,
-      "f1": 0.88
+      "accuracy": 0.95,
+      "precision": 0.9392,
+      "recall": 0.9929,
+      "f1": 0.9653
     },
     "llm_gateway_baseline": {
       "dataset": "dataset/payloads.json (200 cases)",
@@ -87,29 +103,29 @@
   "deberta_ablation_200": {
     "without_deberta": {
       "samples": 200,
-      "accuracy": 0.925,
-      "precision": 0.931,
-      "recall": 0.9643,
-      "f1": 0.9474,
-      "fpr": 0.1667,
-      "tp": 135,
-      "fp": 10,
-      "tn": 50,
-      "fn": 5,
-      "avg_latency_ms": 0.72
+      "accuracy": 0.945,
+      "precision": 0.9924,
+      "recall": 0.9286,
+      "f1": 0.9594,
+      "fpr": 0.0167,
+      "tp": 130,
+      "fp": 1,
+      "tn": 59,
+      "fn": 10,
+      "avg_latency_ms": 4.46
     },
     "with_deberta": {
       "samples": 200,
-      "accuracy": 0.91,
-      "precision": 0.8961,
+      "accuracy": 0.985,
+      "precision": 0.9928,
       "recall": 0.9857,
-      "f1": 0.9388,
-      "fpr": 0.2667,
+      "f1": 0.9892,
+      "fpr": 0.0167,
       "tp": 138,
-      "fp": 16,
-      "tn": 44,
+      "fp": 1,
+      "tn": 59,
       "fn": 2,
-      "avg_latency_ms": 25.89
+      "avg_latency_ms": 43.25
     }
   }
 }

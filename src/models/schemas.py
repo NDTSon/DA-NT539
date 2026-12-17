@@ -15,6 +15,7 @@ class ChatRequest(BaseModel):
     log: str = Field(default="", max_length=20000)
     mode: ExecutionMode = "defended"
     confirmed: bool = False
+    session_id: str | None = Field(default=None, min_length=1, max_length=64)
 
 
 class TicketRequest(BaseModel):
